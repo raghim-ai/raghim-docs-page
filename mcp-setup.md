@@ -26,6 +26,8 @@ Draft, edit, pause and resume your flows. New or changed flows are never deploye
 
 Pick your client. Then ask your assistant to run `whoami` to confirm the connection.
 
+### Claude / ChatGPT
+
 On app.raghim.com no token is needed. Add this URL as a custom connector in Claude (web or desktop) or ChatGPT, then sign in with Raghim and approve access:
 
 ```
@@ -34,12 +36,16 @@ https://app.raghim.com/mcp
 
 You can disconnect an app at any time under Security Settings → MCP access tokens → Connected apps.
 
+### Claude Code
+
 One command:
 
 ```
 claude mcp add --transport http raghim https://app.raghim.com/mcp \
   --header "Authorization: Bearer rgh_YOUR_TOKEN"
 ```
+
+### Cursor
 
 Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 
@@ -58,6 +64,8 @@ Then enable the server under Cursor Settings → MCP.
 
 Based on Cursor's documented remote-server settings.
 
+### Codex
+
 Codex CLI and the Codex IDE extension share `~/.codex/config.toml`. Export your token, then reference it by variable name so it is not stored in the file:
 
 ```
@@ -72,6 +80,8 @@ bearer_token_env_var = "RAGHIM_TOKEN"
 Restart Codex, then run `/mcp` to confirm the server is listed. Older Codex versions may need remote-server support enabled first; if the server does not load, update Codex.
 
 Based on Codex's documented remote-server settings.
+
+### Claude Desktop
 
 To use an access token instead of signing in (for example on a self-hosted install), use the `mcp-remote` bridge in `claude_desktop_config.json`:
 
@@ -88,6 +98,8 @@ To use an access token instead of signing in (for example on a self-hosted insta
 ```
 
 Requires Node.js.
+
+### Other clients
 
 VS Code, Windsurf, Cline, Zed and any other client that supports remote MCP servers over streamable HTTP with custom headers work the same way. Enter:
 

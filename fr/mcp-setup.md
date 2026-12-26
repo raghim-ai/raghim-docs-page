@@ -26,6 +26,8 @@ Créer des brouillons, modifier, mettre en pause et reprendre vos flux. Les flux
 
 Choisissez votre client. Demandez ensuite à votre assistant d’exécuter `whoami` pour confirmer la connexion.
 
+### Claude / ChatGPT
+
 Sur app.raghim.com, aucun jeton n’est nécessaire. Ajoutez cette URL comme connecteur personnalisé dans Claude (web ou bureau) ou ChatGPT, puis connectez-vous avec Raghim et approuvez l’accès :
 
 ```
@@ -34,12 +36,16 @@ https://app.raghim.com/mcp
 
 Vous pouvez déconnecter une application à tout moment sous Security Settings → MCP access tokens → Connected apps.
 
+### Claude Code
+
 Une seule commande :
 
 ```
 claude mcp add --transport http raghim https://app.raghim.com/mcp \
   --header "Authorization: Bearer rgh_YOUR_TOKEN"
 ```
+
+### Cursor
 
 Ajoutez à `~/.cursor/mcp.json` (ou `.cursor/mcp.json` dans un projet) :
 
@@ -58,6 +64,8 @@ Activez ensuite le serveur sous Cursor Settings → MCP.
 
 D’après les paramètres de serveur distant documentés par Cursor.
 
+### Codex
+
 Codex CLI et l’extension Codex pour IDE partagent `~/.codex/config.toml`. Exportez votre jeton, puis référencez-le par son nom de variable afin qu’il ne soit pas stocké dans le fichier :
 
 ```
@@ -72,6 +80,8 @@ bearer_token_env_var = "RAGHIM_TOKEN"
 Redémarrez Codex, puis exécutez `/mcp` pour vérifier que le serveur figure dans la liste. Les anciennes versions de Codex peuvent nécessiter l’activation préalable de la prise en charge des serveurs distants ; si le serveur ne se charge pas, mettez Codex à jour.
 
 D’après les paramètres de serveur distant documentés par Codex.
+
+### Claude Desktop
 
 Pour utiliser un jeton d’accès au lieu de vous connecter (par exemple sur une installation auto-hébergée), utilisez la passerelle `mcp-remote` dans `claude_desktop_config.json` :
 
@@ -88,6 +98,8 @@ Pour utiliser un jeton d’accès au lieu de vous connecter (par exemple sur une
 ```
 
 Nécessite Node.js.
+
+### Autres clients
 
 VS Code, Windsurf, Cline, Zed et tout autre client prenant en charge les serveurs MCP distants en streamable HTTP avec des en-têtes personnalisés fonctionnent de la même manière. Saisissez :
 

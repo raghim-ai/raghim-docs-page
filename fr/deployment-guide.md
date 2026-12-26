@@ -230,6 +230,7 @@ Configurez votre déploiement à l'aide de variables d'environnement et de fichi
 ### Variables d'Environnement
 
 |  Variable |  Description |  Valeur par défaut |
+| --- | --- | --- |
 |  `JWT_SECRET_KEY` |  Secret JWT pour l'authentification |  Généré |
 |  `POSTGRES_PASSWORD` |  Mot de passe de la base de données |  Généré |
 |  `REDIS_PASSWORD` |  Mot de passe du cache Redis |  Généré |

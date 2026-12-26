@@ -11,6 +11,7 @@ Configure your system using environment variables.
 License Note: The platform license is embedded in the compiled image. No license key environment variable is required.
 
 |  Variable |  Description |  Default |
+| --- | --- | --- |
 |  `JWT_SECRET_KEY` |  JWT secret for authentication |  Generated |
 |  `POSTGRES_PASSWORD` |  PostgreSQL database password |  Generated |
 |  `REDIS_PASSWORD` |  Redis cache password |  Generated |

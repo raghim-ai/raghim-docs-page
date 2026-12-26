@@ -459,6 +459,7 @@ Return license status and enabled feature flags for this deployment
 ## Error Codes
 
 |  Code |  Message |  Description |
+| --- | --- | --- |
 |  400 |  Bad Request |  Invalid request parameters |
 |  401 |  Unauthorized |  Authentication required |
 |  403 |  Forbidden |  Insufficient permissions |

@@ -395,6 +395,14 @@ document.addEventListener('DOMContentLoaded', function () {
         article.prepend(bar);
     }
 
+    // Phones show each table row as a block, so later cells need their column name
+    article.querySelectorAll('table').forEach(table => {
+        const names = Array.from(table.querySelectorAll('th'), th => th.textContent.trim());
+        table.querySelectorAll('tr').forEach(row => {
+            Array.from(row.children).forEach((cell, i) => { if (cell.tagName === 'TD') cell.dataset.label = names[i] || ''; });
+        });
+    });
+
     const blocks = article.querySelectorAll('pre');
     if (blocks.length) {
         const pane = el('aside', 'docs-pane');

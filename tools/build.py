@@ -83,14 +83,20 @@ def head(src, name, lang):
     return src.replace("\n</head>", block + "\n</head>")
 
 class Markdown(HTMLParser):
-    def __init__(self, base):
+    def __init__(self, base, tabs=None):
         super().__init__()
+        self.tabs, self.head_row = tabs or {}, False
         self.base, self.out, self.skip, self.pre, self.href, self.cells = base, [], 0, False, None, None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if self.skip or tag in ("script", "style", "nav", "button", "svg") or "page-nav" in (a.get("class") or ""):
             if tag not in ("br", "img", "input", "meta", "link", "hr"):
                 self.skip += 1
+            return
+        if tag == "table": self.head_row = True
+        panel = (a.get("id") or "")[4:] if "mcp-panel" in (a.get("class") or "") else ""
+        if panel in self.tabs:
+            self.out.append("\n\n### " + self.tabs[panel] + "\n\n")
             return
         if re.fullmatch(r"h[1-6]", tag): self.out.append("\n\n" + "#" * int(tag[1]) + " ")
         elif tag in ("p", "div", "section", "ul", "ol", "table"): self.out.append("\n\n")
@@ -100,7 +106,7 @@ class Markdown(HTMLParser):
         elif tag == "code" and not self.pre: self.out.append("`")
         elif tag == "a" and a.get("href"): self.href = a["href"]; self.out.append("[")
         elif tag == "tr": self.cells = 0; self.out.append("\n|")
-        elif tag in ("td", "th"): self.out.append(" ")
+        elif tag in ("td", "th"): self.cells += 1; self.out.append(" ")
     def handle_endtag(self, tag):
         if self.skip:
             self.skip -= 1
@@ -112,6 +118,8 @@ class Markdown(HTMLParser):
             if not re.match(r"[a-z]+:", h): h = self.base + h.lstrip("/")
             self.out.append(f"]({h})"); self.href = None
         elif tag in ("td", "th"): self.out.append(" |")
+        elif tag == "tr" and self.head_row:
+            self.out.append("\n|" + " --- |" * self.cells); self.head_row = False
     def handle_data(self, data):
         if not self.skip:
             self.out.append(data if self.pre else re.sub(r"\s+", " ", data))
@@ -156,8 +164,10 @@ for folder, lang in (("", "en"), ("fr/", "fr")):
     search_index(folder, lang)
     docs = {}
     for name in PAGES:
-        converter = Markdown(BASE + folder)
-        converter.feed(re.search(r"<main.*?</main>", read(f"{folder}{name}.html"), re.S)[0])
+        source = read(f"{folder}{name}.html")
+        tabs = {k: plain(v) for k, v in re.findall(r'<button[^>]*data-tab="([^"]+)"[^>]*>(.*?)</button>', source)}
+        converter = Markdown(BASE + folder, tabs)
+        converter.feed(re.search(r"<main.*?</main>", source, re.S)[0])
         docs[name] = converter.text()
         write(f"{folder}{name}.md", docs[name])
     fr = lang == "fr"

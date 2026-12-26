@@ -230,6 +230,7 @@ Configure your deployment using environment variables and configuration files.
 ### Environment Variables
 
 |  Variable |  Description |  Default |
+| --- | --- | --- |
 |  `JWT_SECRET_KEY` |  JWT secret for authentication |  Generated |
 |  `POSTGRES_PASSWORD` |  Database password |  Generated |
 |  `REDIS_PASSWORD` |  Redis cache password |  Generated |

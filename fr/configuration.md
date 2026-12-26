@@ -11,6 +11,7 @@ Configurez votre système à l’aide de variables d’environnement.
 Remarque sur la licence : la licence de la plateforme est intégrée à l’image compilée. Aucune variable d’environnement de clé de licence n’est requise.
 
 |  Variable |  Description |  Valeur par défaut |
+| --- | --- | --- |
 |  `JWT_SECRET_KEY` |  Secret JWT pour l'authentification |  Généré |
 |  `POSTGRES_PASSWORD` |  Mot de passe de la base de données PostgreSQL |  Généré |
 |  `REDIS_PASSWORD` |  Mot de passe du cache Redis |  Généré |

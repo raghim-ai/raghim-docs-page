@@ -459,6 +459,7 @@ Renvoyer l’état de la licence et les fonctionnalités activées pour ce dépl
 ## Codes d'Erreur
 
 |  Code |  Message |  Description |
+| --- | --- | --- |
 |  400 |  Mauvaise Requête |  Paramètres de requête invalides |
 |  401 |  Non Autorisé |  Authentification requise |
 |  403 |  Interdit |  Permissions insuffisantes |
