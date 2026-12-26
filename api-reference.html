@@ -14,6 +14,12 @@
     <meta property="og:description" content="Enterprise API reference for Raghim AI Enterprise Agent Platform - authentication, documents, chat, and live chat endpoints">
     <meta property="og:url" content="https://doc.raghim.com/api-reference.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/api-reference.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/api-reference.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/api-reference.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "API Reference - Raghim AI Enterprise Agent Platform", "headline": "API Reference - Raghim AI Enterprise Agent Platform", "description": "Enterprise API reference for Raghim AI Enterprise Agent Platform - authentication, documents, chat, and live chat endpoints", "inLanguage": "en", "url": "https://doc.raghim.com/api-reference.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Build"}, {"@type": "ListItem", "position": 3, "name": "API Reference - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/api-reference.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -21,7 +27,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.api_reference.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -72,13 +78,13 @@
                 <p class="page-subtitle" data-translate="api_reference.header.subtitle">Enterprise API documentation for Raghim AI Enterprise Agent Platform</p>
             </div>
 
-            <div class="warning-box" style="margin-top:1.5rem;">
+            <div data-translate="text.api_reference.t2" class="warning-box" style="margin-top:1.5rem;">
                 <strong>Note:</strong> Operation names on this page are placeholders. Exact routes and schemas are shared during technical onboarding. For working calls, see the <a href="api-quickstart.html">API Quickstart</a>.
             </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="api_reference.toc.title">API Endpoints</h3>
+                    <h3 id="api-endpoints" data-translate="api_reference.toc.title">API Endpoints</h3>
                     <ul class="toc">
                         <li><a href="#authentication" data-translate="api_reference.toc.authentication">Authentication</a></li>
                         <li><a href="#documents" data-translate="api_reference.toc.documents">Document Management</a></li>
@@ -104,14 +110,14 @@
 
                 <div class="content">
                     <section id="authentication">
-                        <h2 data-translate="api_reference.authentication.title">Authentication</h2>
+                        <h2 id="authentication-2" data-translate="api_reference.authentication.title">Authentication</h2>
                         <p data-translate="api_reference.authentication.subtitle">All API endpoints require authentication except for login and registration.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/token</span>
+                                    <span data-translate="text.api_reference.t3" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t4" class="path">/api/token</span>
                                 </div>
 
                                 <div class="endpoint-description">
@@ -137,8 +143,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;register-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t5" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t6" class="path">/api/&lt;register-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.authentication.register_desc">Register new user account</p>
@@ -156,8 +162,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;current-user-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t7" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t8" class="path">/api/&lt;current-user-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.authentication.me_desc">Get current user information</p>
@@ -172,11 +178,11 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;mfa-verify-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t9" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t10" class="path">/api/&lt;mfa-verify-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Verify a multi-factor authentication code and complete login</p>
+                                    <p data-translate="text.api_reference.t11">Verify a multi-factor authentication code and complete login</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.authentication.request_body">Request Body:</h4>
@@ -192,14 +198,14 @@
                     </section>
 
                     <section id="documents">
-                        <h2 data-translate="api_reference.documents.title">Document Management</h2>
+                        <h2 id="document-management" data-translate="api_reference.documents.title">Document Management</h2>
                         <p data-translate="api_reference.documents.subtitle">Upload, process, and manage documents in collections.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/documents/&lt;upload-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t12" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t13" class="path">/api/documents/&lt;upload-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.documents.upload_desc">Upload documents for processing</p>
@@ -226,8 +232,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/documents/&lt;collection-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t14" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t15" class="path">/api/documents/&lt;collection-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.documents.collections_desc">List all document collections</p>
@@ -249,14 +255,14 @@
                     </section>
 
                     <section id="chat">
-                        <h2 data-translate="api_reference.chat.title">Chat & AI</h2>
+                        <h2 id="chat-ai" data-translate="api_reference.chat.title">Chat & AI</h2>
                         <p data-translate="api_reference.chat.subtitle">Interact with AI models for question-answering and document analysis.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/chat/&lt;message-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t16" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t17" class="path">/api/chat/&lt;message-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.chat.chat_desc">Send message to AI chat interface</p>
@@ -283,14 +289,14 @@
                     </section>
 
                     <section id="live-chat">
-                        <h2 data-translate="api_reference.live_chat.title">Live Chat System</h2>
+                        <h2 id="live-chat-system" data-translate="api_reference.live_chat.title">Live Chat System</h2>
                         <p data-translate="api_reference.live_chat.subtitle">Real-time chat with agent handoff capabilities.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/live-chat/&lt;conversation-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t18" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t19" class="path">/api/live-chat/&lt;conversation-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.live_chat.sessions_desc">Get active chat sessions</p>
@@ -310,8 +316,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/live-chat/&lt;handoff-accept-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t20" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t21" class="path">/api/live-chat/&lt;handoff-accept-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.live_chat.accept_desc">Accept handoff request</p>
@@ -330,14 +336,14 @@
                     </section>
 
                     <section id="banking">
-                        <h2 data-translate="api_reference.banking.title">Banking Integration</h2>
+                        <h2 id="banking-integration" data-translate="api_reference.banking.title">Banking Integration</h2>
                         <p data-translate="api_reference.banking.subtitle">Specialized endpoints for financial document processing.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/banking/&lt;workflow-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t22" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t23" class="path">/api/banking/&lt;workflow-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.banking.process_desc">Process banking documents with encryption</p>
@@ -355,8 +361,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/banking/&lt;upload-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t24" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t25" class="path">/api/banking/&lt;upload-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.banking.upload_desc">Upload banking and financial documents for processing</p>
@@ -377,14 +383,14 @@
                     </section>
 
                     <section id="admin">
-                        <h2 data-translate="api_reference.admin.title">Admin Functions</h2>
+                        <h2 id="admin-functions" data-translate="api_reference.admin.title">Admin Functions</h2>
                         <p data-translate="api_reference.admin.subtitle">Administrative endpoints for system management.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/admin/&lt;user-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t26" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t27" class="path">/api/admin/&lt;user-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.admin.users_list_desc">List all users (admin only)</p>
@@ -393,8 +399,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/admin/&lt;user-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t28" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t29" class="path">/api/admin/&lt;user-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.admin.users_create_desc">Create new user (admin only)</p>
@@ -403,8 +409,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/admin/&lt;metrics-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t30" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t31" class="path">/api/admin/&lt;metrics-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.admin.metrics_desc">Get system metrics and statistics</p>
@@ -414,14 +420,14 @@
                     </section>
 
                     <section id="analytics">
-                        <h2 data-translate="api_reference.analytics.title">Analytics</h2>
+                        <h2 id="analytics-2" data-translate="api_reference.analytics.title">Analytics</h2>
                         <p data-translate="api_reference.analytics.subtitle">Analytics and reporting endpoints.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/analytics/&lt;usage-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t32" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t33" class="path">/api/analytics/&lt;usage-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.analytics.usage_desc">Get usage analytics</p>
@@ -432,14 +438,14 @@
                     </section>
 
                     <section id="widgets">
-                        <h2 data-translate="api_reference.widgets.title">Widgets</h2>
+                        <h2 id="widgets-2" data-translate="api_reference.widgets.title">Widgets</h2>
                         <p data-translate="api_reference.widgets.subtitle">Widget management and embedding endpoints.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/widgets/&lt;create-or-manage-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t34" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t35" class="path">/api/widgets/&lt;create-or-manage-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.widgets.create_desc">Create new chat widget</p>
@@ -457,8 +463,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/widgets/&lt;embed-code-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t36" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t37" class="path">/api/widgets/&lt;embed-code-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.widgets.embed_desc">Get widget embed code</p>
@@ -468,14 +474,14 @@
                     </section>
 
                     <section id="agent-flows">
-                        <h2 data-translate="api_reference.agent_flows.title">Agent Flows</h2>
+                        <h2 id="agent-flows-2" data-translate="api_reference.agent_flows.title">Agent Flows</h2>
                         <p data-translate="api_reference.agent_flows.subtitle">Create, trigger, and monitor agent flows — multi-step automated pipelines that combine RAG retrieval, tool execution, conditional logic, and human approval steps.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/agent/&lt;flows-list-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t38" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t39" class="path">/api/agent/&lt;flows-list-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.agent_flows.list_desc">List available agent flows for the authenticated user</p>
@@ -495,8 +501,8 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/agent/&lt;flow-run-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t40" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t41" class="path">/api/agent/&lt;flow-run-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
                                     <p data-translate="api_reference.agent_flows.run_desc">Trigger an agent flow run (streaming SSE response)</p>
@@ -514,38 +520,38 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/agent/&lt;flow-run-status-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t42" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t43" class="path">/api/agent/&lt;flow-run-status-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Check the status of a running or completed flow run</p>
+                                    <p data-translate="text.api_reference.t44">Check the status of a running or completed flow run</p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="mcp-tools">
-                        <h2 data-translate="api_reference.mcp_tools.title">MCP Tools</h2>
+                        <h2 id="mcp-tools-2" data-translate="api_reference.mcp_tools.title">MCP Tools</h2>
                         <p data-translate="api_reference.mcp_tools.subtitle">Manage Model Context Protocol (MCP) server configurations and available tool registrations.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;mcp-server-list-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t45" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t46" class="path">/api/&lt;mcp-server-list-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>List configured MCP servers and their available tools</p>
+                                    <p data-translate="text.api_reference.t47">List configured MCP servers and their available tools</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;mcp-server-configure-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t48" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t49" class="path">/api/&lt;mcp-server-configure-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Register or update an MCP server configuration</p>
+                                    <p data-translate="text.api_reference.t50">Register or update an MCP server configuration</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.authentication.request_body">Request Body:</h4>
@@ -561,17 +567,17 @@
                     </section>
 
                     <section id="voice">
-                        <h2 data-translate="api_reference.voice.title">Voice</h2>
+                        <h2 id="voice-2" data-translate="api_reference.voice.title">Voice</h2>
                         <p data-translate="api_reference.voice.subtitle">Speech-to-text transcription and text-to-speech synthesis endpoints.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/voice/&lt;transcription-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t51" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t52" class="path">/api/voice/&lt;transcription-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Transcribe audio to text (speech-to-text)</p>
+                                    <p data-translate="text.api_reference.t53">Transcribe audio to text (speech-to-text)</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.documents.request">Request:</h4>
@@ -588,11 +594,11 @@
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/voice/&lt;synthesis-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t54" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t55" class="path">/api/voice/&lt;synthesis-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Synthesise text to audio (text-to-speech)</p>
+                                    <p data-translate="text.api_reference.t56">Synthesise text to audio (text-to-speech)</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.authentication.request_body">Request Body:</h4>
@@ -608,27 +614,27 @@
                     </section>
 
                     <section id="organizations">
-                        <h2 data-translate="api_reference.organizations.title">Organizations</h2>
+                        <h2 id="organizations-2" data-translate="api_reference.organizations.title">Organizations</h2>
                         <p data-translate="api_reference.organizations.subtitle">Multi-tenant organization management, member invites, role assignment, and team sub-grouping.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;organization-list-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t57" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t58" class="path">/api/&lt;organization-list-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>List organizations the current user belongs to</p>
+                                    <p data-translate="text.api_reference.t59">List organizations the current user belongs to</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;organization-invite-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t60" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t61" class="path">/api/&lt;organization-invite-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Invite a user to an organization with a specified role</p>
+                                    <p data-translate="text.api_reference.t62">Invite a user to an organization with a specified role</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.authentication.request_body">Request Body:</h4>
@@ -644,64 +650,64 @@
                     </section>
 
                     <section id="conversations">
-                        <h2 data-translate="api_reference.conversations.title">Conversations</h2>
+                        <h2 id="conversations-2" data-translate="api_reference.conversations.title">Conversations</h2>
                         <p data-translate="api_reference.conversations.subtitle">Retrieve and manage conversation history and transcripts.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/conversations/&lt;list-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t63" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t64" class="path">/api/conversations/&lt;list-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>List conversations for the authenticated user</p>
+                                    <p data-translate="text.api_reference.t65">List conversations for the authenticated user</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method delete">DELETE</span>
-                                    <span class="path">/api/conversations/&lt;delete-operation&gt;/{conversation_id}</span>
+                                    <span data-translate="text.api_reference.t66" class="method delete">DELETE</span>
+                                    <span data-translate="text.api_reference.t67" class="path">/api/conversations/&lt;delete-operation&gt;/{conversation_id}</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Delete a conversation and its message history</p>
+                                    <p data-translate="text.api_reference.t68">Delete a conversation and its message history</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;feedback-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t69" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t70" class="path">/api/&lt;feedback-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Capture a user rating or correction on an AI response</p>
+                                    <p data-translate="text.api_reference.t71">Capture a user rating or correction on an AI response</p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="connectors">
-                        <h2 data-translate="api_reference.connectors.title">External Connectors</h2>
+                        <h2 id="external-connectors" data-translate="api_reference.connectors.title">External Connectors</h2>
                         <p data-translate="api_reference.connectors.subtitle">OAuth-based connections to third-party cloud storage and SaaS data sources.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;connector-list-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t72" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t73" class="path">/api/&lt;connector-list-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>List configured external connectors for an organization</p>
+                                    <p data-translate="text.api_reference.t74">List configured external connectors for an organization</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;connector-authorize-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t75" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t76" class="path">/api/&lt;connector-authorize-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Begin an OAuth authorization flow for a supported connector</p>
+                                    <p data-translate="text.api_reference.t77">Begin an OAuth authorization flow for a supported connector</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.authentication.response">Response:</h4>
@@ -717,125 +723,125 @@
                     </section>
 
                     <section id="approvals">
-                        <h2 data-translate="api_reference.approvals.title">Approval Workflows</h2>
+                        <h2 id="approval-workflows" data-translate="api_reference.approvals.title">Approval Workflows</h2>
                         <p data-translate="api_reference.approvals.subtitle">Approval policies and pending-request queues for gating sensitive automated actions.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;approval-list-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t78" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t79" class="path">/api/&lt;approval-list-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>List pending approval requests</p>
+                                    <p data-translate="text.api_reference.t80">List pending approval requests</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;approval-decision-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t81" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t82" class="path">/api/&lt;approval-decision-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Approve or reject a pending action</p>
+                                    <p data-translate="text.api_reference.t83">Approve or reject a pending action</p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="billing">
-                        <h2 data-translate="api_reference.billing.title">Billing</h2>
+                        <h2 id="billing-2" data-translate="api_reference.billing.title">Billing</h2>
                         <p data-translate="api_reference.billing.subtitle">Subscription tier, credit balance, and billing-portal access.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/billing/&lt;status-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t84" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t85" class="path">/api/billing/&lt;status-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Retrieve current subscription tier and credit balance</p>
+                                    <p data-translate="text.api_reference.t86">Retrieve current subscription tier and credit balance</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/&lt;billing-portal-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t87" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t88" class="path">/api/&lt;billing-portal-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Generate a billing-portal access link</p>
+                                    <p data-translate="text.api_reference.t89">Generate a billing-portal access link</p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="sso">
-                        <h2 data-translate="api_reference.sso.title">Single Sign-On (SSO)</h2>
+                        <h2 id="single-sign-on-sso" data-translate="api_reference.sso.title">Single Sign-On (SSO)</h2>
                         <p data-translate="api_reference.sso.subtitle">OpenID Connect (OIDC) based SSO login initiation and callback handling.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;sso-login-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t90" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t91" class="path">/api/&lt;sso-login-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Initiate OIDC login — redirects to the configured identity provider</p>
+                                    <p data-translate="text.api_reference.t92">Initiate OIDC login — redirects to the configured identity provider</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;sso-callback-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t93" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t94" class="path">/api/&lt;sso-callback-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>OIDC callback — processes identity provider response and creates session</p>
+                                    <p data-translate="text.api_reference.t95">OIDC callback — processes identity provider response and creates session</p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="compliance-consent">
-                        <h2 data-translate="api_reference.compliance_consent.title">Compliance & Consent</h2>
+                        <h2 id="compliance-consent-2" data-translate="api_reference.compliance_consent.title">Compliance & Consent</h2>
                         <p data-translate="api_reference.compliance_consent.subtitle">User consent record management and compliance audit data access.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method post">POST</span>
-                                    <span class="path">/api/consent/&lt;record-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t96" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t97" class="path">/api/consent/&lt;record-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Record user consent for a given policy version</p>
+                                    <p data-translate="text.api_reference.t98">Record user consent for a given policy version</p>
                                 </div>
                             </div>
 
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/&lt;audit-export-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t99" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t100" class="path">/api/&lt;audit-export-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Retrieve compliance audit logs and data access records (admin only)</p>
+                                    <p data-translate="text.api_reference.t101">Retrieve compliance audit logs and data access records (admin only)</p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
                     <section id="license">
-                        <h2 data-translate="api_reference.license.title">License</h2>
+                        <h2 id="license-2" data-translate="api_reference.license.title">License</h2>
                         <p data-translate="api_reference.license.subtitle">Check platform license status and active feature entitlements.</p>
 
                         <div class="endpoint-group">
                             <div class="endpoint-card">
                                 <div class="endpoint-header">
-                                    <span class="method get">GET</span>
-                                    <span class="path">/api/license/&lt;status-operation&gt;</span>
+                                    <span data-translate="text.api_reference.t102" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t103" class="path">/api/license/&lt;status-operation&gt;</span>
                                 </div>
                                 <div class="endpoint-description">
-                                    <p>Return license status and enabled feature flags for this deployment</p>
+                                    <p data-translate="text.api_reference.t104">Return license status and enabled feature flags for this deployment</p>
                                 </div>
                                 <div class="endpoint-body">
                                     <h4 data-translate="api_reference.authentication.response">Response:</h4>
@@ -851,7 +857,7 @@
                     </section>
 
                     <section id="error-codes">
-                        <h2 data-translate="api_reference.error_codes.title">Error Codes</h2>
+                        <h2 id="error-codes-2" data-translate="api_reference.error_codes.title">Error Codes</h2>
                         <div class="error-codes-table">
                             <table>
                                 <thead>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite the shared nav and prev/next links on every page. Edit SECTIONS to add a page, then run: python3 tools/build-nav.py && python3 tools/build-search-index.py"""
+"""Rewrite the shared nav and prev/next links on every page. Edit SECTIONS to add a page, then run: python3 tools/build.py"""
 import re, glob
 SECTIONS = [
  ("use","Use Raghim",[("what-is-raghim.html","What is Raghim?","nav.what_is"),("using-raghim.html","Using the App","nav.using_app"),("first-flow.html","Your First Flow","nav.first_flow")]),

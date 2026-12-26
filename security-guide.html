@@ -17,6 +17,12 @@
     <meta property="og:description" content="Security guide for Raghim AI Enterprise Agent Platform - authentication, encryption, and compliance">
     <meta property="og:url" content="https://doc.raghim.com/security-guide.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/security-guide.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/security-guide.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/security-guide.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Security Guide - Raghim AI Enterprise Agent Platform", "headline": "Security Guide - Raghim AI Enterprise Agent Platform", "description": "Security guide for Raghim AI Enterprise Agent Platform - authentication, encryption, and compliance", "inLanguage": "en", "url": "https://doc.raghim.com/security-guide.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Security"}, {"@type": "ListItem", "position": 3, "name": "Security Guide - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/security-guide.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text">Raghim AI Enterprise</span>
+                    <span data-translate="text.security_guide.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -75,13 +81,13 @@
                 <p class="page-subtitle" data-translate="security_guide.header.subtitle">Comprehensive security guide for Raghim AI Enterprise Agent Platform</p>
             </div>
 
-            <div class="info-box" style="margin-top:1.5rem;">
+            <div data-translate="text.security_guide.t2" class="info-box" style="margin-top:1.5rem;">
                             <strong>Security Flow:</strong> Identity controls -> Data protections -> Network controls -> Audit/retention -> Audit review.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="security_guide.toc.title">Security Topics</h3>
+                    <h3 id="security-topics" data-translate="security_guide.toc.title">Security Topics</h3>
                     <ul class="toc">
                         <li><a href="#authentication" data-translate="security_guide.toc.authentication">Authentication</a></li>
                         <li><a href="#authorization" data-translate="security_guide.toc.authorization">Authorization</a></li>
@@ -97,12 +103,12 @@
 
                 <div class="content">
                     <section id="authentication">
-                        <h2 data-translate="security_guide.authentication.title">Authentication</h2>
+                        <h2 id="authentication-2" data-translate="security_guide.authentication.title">Authentication</h2>
                         <p data-translate="security_guide.authentication.subtitle">Secure authentication mechanisms to protect access to your Raghim AI Enterprise system.</p>
 
                         <div class="security-grid">
                             <div class="security-card">
-                                <h3 data-translate="security_guide.authentication.jwt.title">JWT Token Authentication</h3>
+                                <h3 id="jwt-token-authentication" data-translate="security_guide.authentication.jwt.title">JWT Token Authentication</h3>
                                 <ul>
                                     <li data-translate="security_guide.authentication.jwt.items.secure">Secure token-based authentication</li>
                                     <li data-translate="security_guide.authentication.jwt.items.expiration">Sessions last 60 minutes by default; each organisation can set its own timeout</li>
@@ -112,7 +118,7 @@
 
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.authentication.mfa.title">Multi-Factor Authentication</h3>
+                                <h3 id="multi-factor-authentication" data-translate="security_guide.authentication.mfa.title">Multi-Factor Authentication</h3>
                                 <ul>
                                     <li data-translate="security_guide.authentication.mfa.items.totp">TOTP-based MFA support</li>
                                     <li data-translate="security_guide.authentication.mfa.items.email">Backup recovery codes</li>
@@ -121,16 +127,16 @@
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.authentication.sso.title">Single Sign-On (SSO)</h3>
+                                <h3 id="single-sign-on-sso" data-translate="security_guide.authentication.sso.title">Single Sign-On (SSO)</h3>
                                 <ul>
                                     <li data-translate="security_guide.authentication.sso.items.oauth">OpenID Connect (OIDC) / OAuth 2.0</li>
                                     <li data-translate="security_guide.authentication.sso.items.custom">OIDC-compatible identity providers (Okta, Azure AD, Google Workspace, etc.)</li>
                                 </ul>
-                                <p style="margin-top:0.5rem;font-size:0.9em;color:var(--text-muted,#666);">SAML-based identity providers are on the product roadmap. Current SSO support requires an OIDC-compatible identity provider.</p>
+                                <p data-translate="text.security_guide.t3" style="margin-top:0.5rem;font-size:0.9em;color:var(--text-muted,#666);">SAML-based identity providers are on the product roadmap. Current SSO support requires an OIDC-compatible identity provider.</p>
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.authentication.session.title">Session Management</h3>
+                                <h3 id="session-management" data-translate="security_guide.authentication.session.title">Session Management</h3>
                                 <ul>
                                     <li data-translate="security_guide.authentication.session.items.secure_handling">Secure session handling</li>
                                     <li data-translate="security_guide.authentication.session.items.timeout">Automatic session timeout</li>
@@ -141,29 +147,29 @@
                     </section>
 
                     <section id="authorization">
-                        <h2 data-translate="security_guide.authorization.title">Authorization</h2>
+                        <h2 id="authorization-2" data-translate="security_guide.authorization.title">Authorization</h2>
                         <p data-translate="security_guide.authorization.subtitle">Role-based access control and permission management.</p>
 
                         <div class="integration-section">
-<h3 data-translate="security_guide.authorization.roles.title">Organisation Roles</h3>
+<h3 id="organisation-roles" data-translate="security_guide.authorization.roles.title">Organisation Roles</h3>
 <ul>
-<li data-translate="security_guide.authorization.roles.owner"><strong>Owner:</strong> organisation, members and billing; chooses the Auditors</li>
-<li data-translate="security_guide.authorization.roles.admin"><strong>Admin:</strong> members, widgets, collections and support dashboard</li>
-<li data-translate="security_guide.authorization.roles.member"><strong>Member:</strong> works with document collections</li>
-<li data-translate="security_guide.authorization.roles.widget"><strong>Widget creator:</strong> manages chat widgets</li>
-<li data-translate="security_guide.authorization.roles.viewer"><strong>Viewer:</strong> no management permissions</li>
-<li data-translate="security_guide.authorization.roles.auditor"><strong>Auditor:</strong> a separate permission, granted only by the owner, to read and export the organisation’s audit log and archived staff chats. A role alone, including admin, does not give this access.</li>
+<li><strong data-translate="text.security_guide.t4">Owner:</strong> <span data-translate="text.security_guide.l1">organisation, members and billing; chooses the Auditors</span></li>
+<li><strong data-translate="text.security_guide.t5">Admin:</strong> <span data-translate="text.security_guide.l2">members, widgets, collections and support dashboard</span></li>
+<li><strong data-translate="text.security_guide.t6">Member:</strong> <span data-translate="text.security_guide.l3">works with document collections</span></li>
+<li><strong data-translate="text.security_guide.t7">Widget creator:</strong> <span data-translate="text.security_guide.l4">manages chat widgets</span></li>
+<li><strong data-translate="text.security_guide.t8">Viewer:</strong> <span data-translate="text.security_guide.l5">no management permissions</span></li>
+<li><strong data-translate="text.security_guide.t9">Auditor:</strong> <span data-translate="text.security_guide.l6">a separate permission, granted only by the owner, to read and export the organisation’s audit log and archived staff chats. A role alone, including admin, does not give this access.</span></li>
 </ul>
 </div>
                     </section>
 
                     <section id="encryption">
-                        <h2 data-translate="security_guide.encryption.title">Data Encryption</h2>
+                        <h2 id="data-encryption" data-translate="security_guide.encryption.title">Data Encryption</h2>
                         <p data-translate="security_guide.encryption.subtitle">How credentials and traffic are protected, and what you should protect yourself.</p>
 
                         <div class="security-grid">
                             <div class="security-card">
-                                <h3 data-translate="security_guide.encryption.rest.title">Data at Rest</h3>
+                                <h3 id="data-at-rest" data-translate="security_guide.encryption.rest.title">Data at Rest</h3>
                                 <ul>
                                     <li data-translate="security_guide.encryption.rest.items.aes">Encrypted storage of sensitive credentials and secrets</li>
                                     <li data-translate="security_guide.encryption.rest.items.storage">Server secrets are kept in plain text in .env and secrets/: restrict access to them</li>
@@ -172,7 +178,7 @@
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.encryption.transit.title">Data in Transit</h3>
+                                <h3 id="data-in-transit" data-translate="security_guide.encryption.transit.title">Data in Transit</h3>
                                 <ul>
                                     <li data-translate="security_guide.encryption.transit.items.tls">TLS through the built-in reverse proxy (TLS_MODE: internal, custom or auto)</li>
                                     <li data-translate="security_guide.encryption.transit.items.https">TLS_MODE=off serves plain HTTP: use it only behind your own TLS terminator</li>
@@ -181,7 +187,7 @@
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.encryption.client.title">Credential & Secret Encryption</h3>
+                                <h3 id="credential-secret-encryption" data-translate="security_guide.encryption.client.title">Credential & Secret Encryption</h3>
                                 <ul>
                                     <li data-translate="security_guide.encryption.client.items.browser">OAuth tokens and connector credentials encrypted at rest</li>
                                     <li data-translate="security_guide.encryption.client.items.e2e">Configurable, environment-scoped encryption keys</li>
@@ -191,7 +197,7 @@
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.encryption.keys.title">Key Management</h3>
+                                <h3 id="key-management" data-translate="security_guide.encryption.keys.title">Key Management</h3>
                                 <ul>
                                     <li data-translate="security_guide.encryption.keys.items.storage">Secure key storage</li>
                                     <li data-translate="security_guide.encryption.keys.items.escrow">Keys configured per-environment, never checked into code</li>
@@ -202,11 +208,11 @@
                     </section>
 
                     <section id="network-security">
-                        <h2 data-translate="security_guide.network.title">Network Security</h2>
+                        <h2 id="network-security-2" data-translate="security_guide.network.title">Network Security</h2>
                         <p data-translate="security_guide.network.subtitle">Network-level security controls and protection mechanisms.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.network.firewall.title">Firewall Configuration</h3>
+                            <h3 id="firewall-configuration" data-translate="security_guide.network.firewall.title">Firewall Configuration</h3>
                             <div class="code-block">
                                 <pre><code># Recommended firewall rules
 - Allow HTTPS (443) from trusted networks
@@ -217,15 +223,15 @@
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.network.ip_controls.title">IP Access Controls</h3>
+                            <h3 id="ip-access-controls" data-translate="security_guide.network.ip_controls.title">IP Access Controls</h3>
                             <ul>
-                                <li data-translate="security_guide.network.ip_controls.rate"><strong>Rate Limiting:</strong> limits sign-in attempts and widget requests to curb abuse</li>
-                                <li data-translate="security_guide.network.ip_controls.widget"><strong>Widget Domain Restrictions:</strong> Restrict embeddable widgets to approved domains</li>
+                                <li><strong data-translate="text.security_guide.t10">Rate Limiting:</strong> <span data-translate="text.security_guide.l7">limits sign-in attempts and widget requests to curb abuse</span></li>
+                                <li><strong data-translate="text.security_guide.t11">Widget Domain Restrictions:</strong> <span data-translate="text.security_guide.l8">Restrict embeddable widgets to approved domains</span></li>
                             </ul>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.network.cors.title">CORS Configuration</h3>
+                            <h3 id="cors-configuration" data-translate="security_guide.network.cors.title">CORS Configuration</h3>
                             <div class="code-block">
                                 <pre><code># Secure CORS settings
 Access-Control-Allow-Origin: https://yourdomain.com
@@ -237,12 +243,12 @@ Access-Control-Max-Age: 86400</code></pre>
                     </section>
 
                     <section id="audit-logging">
-                        <h2 data-translate="security_guide.audit.title">Audit Logging</h2>
+                        <h2 id="audit-logging-2" data-translate="security_guide.audit.title">Audit Logging</h2>
                         <p data-translate="security_guide.audit.subtitle">A signed audit trail you can verify.</p>
 
                         <div class="security-grid">
 <div class="security-card">
-<h3 data-translate="security_guide.audit.trail.integrity.title">Integrity</h3>
+<h3 id="integrity" data-translate="security_guide.audit.trail.integrity.title">Integrity</h3>
 <ul>
 <li data-translate="security_guide.audit.trail.integrity.chain">Entries are signed with AUDIT_HMAC_KEY and chained</li>
 <li data-translate="security_guide.audit.trail.integrity.verify">The chain is verified every day</li>
@@ -251,7 +257,7 @@ Access-Control-Max-Age: 86400</code></pre>
 </ul>
 </div>
 <div class="security-card">
-<h3 data-translate="security_guide.audit.trail.content.title">What Is Recorded</h3>
+<h3 id="what-is-recorded" data-translate="security_guide.audit.trail.content.title">What Is Recorded</h3>
 <ul>
 <li data-translate="security_guide.audit.trail.content.events">Sign-ins, permission and configuration changes, data access and tool calls</li>
 <li data-translate="security_guide.audit.trail.content.refs">Chat entries hold references (documents, model, fingerprints), not the message text</li>
@@ -259,7 +265,7 @@ Access-Control-Max-Age: 86400</code></pre>
 </ul>
 </div>
 <div class="security-card">
-<h3 data-translate="security_guide.audit.trail.access.title">Access and Retention</h3>
+<h3 id="access-and-retention" data-translate="security_guide.audit.trail.access.title">Access and Retention</h3>
 <ul>
 <li data-translate="security_guide.audit.trail.access.auditor">The organisation’s log export and archived staff chats require the Auditor permission</li>
 <li data-translate="security_guide.audit.trail.access.chats">Staff chats are archived for 7 years by default (adjustable)</li>
@@ -270,7 +276,7 @@ Access-Control-Max-Age: 86400</code></pre>
                     </section>
 
                     <section id="architecture">
-                        <h2 data-translate="security_guide.architecture.title">Security Architecture</h2>
+                        <h2 id="security-architecture" data-translate="security_guide.architecture.title">Security Architecture</h2>
                         <p data-translate="security_guide.architecture.subtitle">Multi-layered security approach ensuring comprehensive protection.</p>
                         
                         <div class="architecture-diagram">
@@ -353,24 +359,24 @@ Access-Control-Max-Age: 86400</code></pre>
                         </div>
                         
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.architecture.overview.title">Security Layer Overview</h3>
+                            <h3 id="security-layer-overview" data-translate="security_guide.architecture.overview.title">Security Layer Overview</h3>
                             <ul>
-                                <li data-translate="security_guide.architecture.overview.external"><strong>External Access Layer:</strong> Network security, DDoS protection, and access controls</li>
-                                <li data-translate="security_guide.architecture.overview.auth"><strong>Authentication & Authorization:</strong> Multi-factor authentication, RBAC, and device trust</li>
-                                <li data-translate="security_guide.architecture.overview.app"><strong>Application Security:</strong> Threat detection, credential encryption, and PII protection</li>
-                                <li data-translate="security_guide.architecture.overview.data"><strong>Data Protection:</strong> Secret encryption, signed audit logging and retention</li>
-                                <li data-translate="security_guide.architecture.overview.compliance"><strong>Compliance Support:</strong> Controls that support your own compliance work</li>
+                                <li><strong data-translate="text.security_guide.t12">External Access Layer:</strong> <span data-translate="text.security_guide.l9">Network security, DDoS protection, and access controls</span></li>
+                                <li><strong data-translate="text.security_guide.t13">Authentication & Authorization:</strong> <span data-translate="text.security_guide.l10">Multi-factor authentication, RBAC, and device trust</span></li>
+                                <li><strong data-translate="text.security_guide.t14">Application Security:</strong> <span data-translate="text.security_guide.l11">Threat detection, credential encryption, and PII protection</span></li>
+                                <li><strong data-translate="text.security_guide.t15">Data Protection:</strong> <span data-translate="text.security_guide.l12">Secret encryption, signed audit logging and retention</span></li>
+                                <li><strong data-translate="text.security_guide.t16">Compliance Support:</strong> <span data-translate="text.security_guide.l13">Controls that support your own compliance work</span></li>
                             </ul>
                         </div>
                     </section>
 
                     <section id="advanced-security">
-                        <h2 data-translate="security_guide.advanced.title">Advanced Security Features</h2>
+                        <h2 id="advanced-security-features" data-translate="security_guide.advanced.title">Advanced Security Features</h2>
                         <p data-translate="security_guide.advanced.subtitle">Enterprise-grade security capabilities for regulated industries.</p>
 
                         <div class="security-grid">
                             <div class="security-card">
-                                <h3 data-translate="security_guide.advanced.rls.title">External Database Connector Security</h3>
+                                <h3 id="external-database-connector-security" data-translate="security_guide.advanced.rls.title">External Database Connector Security</h3>
                                 <ul>
                                     <li data-translate="security_guide.advanced.rls.items.isolation">Row-level security enforcement on connected customer databases</li>
                                     <li data-translate="security_guide.advanced.rls.items.policies">Scoped, read-limited query access</li>
@@ -380,19 +386,19 @@ Access-Control-Max-Age: 86400</code></pre>
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.advanced.threat.title">Advanced Threat Detection</h3>
+                                <h3 id="advanced-threat-detection" data-translate="security_guide.advanced.threat.title">Advanced Threat Detection</h3>
                                 <ul>
                                     <li data-translate="security_guide.advanced.threat.items.ai">AI struggle detection algorithms</li>
                                     <li data-translate="security_guide.advanced.threat.items.suspicious">Suspicious activity monitoring</li>
                                     <li data-translate="security_guide.advanced.threat.items.escalation">Automated escalation triggers</li>
                                     <li data-translate="security_guide.advanced.threat.items.realtime">Real-time security event analysis</li>
-                                    <li>Prompt injection detection and input sanitisation</li>
-                                    <li>File upload malware scanning (ClamAV-compatible)</li>
+                                    <li data-translate="text.security_guide.t17">Prompt injection detection and input sanitisation</li>
+                                    <li data-translate="text.security_guide.t18">File upload malware scanning (ClamAV-compatible)</li>
                                 </ul>
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.advanced.banking.title">Banking & Financial Document Processing</h3>
+                                <h3 id="banking-financial-document-processing" data-translate="security_guide.advanced.banking.title">Banking & Financial Document Processing</h3>
                                 <ul>
                                     <li data-translate="security_guide.advanced.banking.items.client">PII scan before indexing, with a per-collection policy: allow (default), warn or block</li>
                                     <li data-translate="security_guide.advanced.banking.items.zero">Document-template based processing workflows</li>
@@ -401,7 +407,7 @@ Access-Control-Max-Age: 86400</code></pre>
                             </div>
 
                             <div class="security-card">
-                                <h3 data-translate="security_guide.advanced.database.title">Database Security</h3>
+                                <h3 id="database-security" data-translate="security_guide.advanced.database.title">Database Security</h3>
                                 <ul>
                                     <li data-translate="security_guide.advanced.database.items.permissions">Multi-level permission systems</li>
                                     <li data-translate="security_guide.advanced.database.items.logging">Security event logging</li>
@@ -413,11 +419,11 @@ Access-Control-Max-Age: 86400</code></pre>
                     </section>
 
                     <section id="compliance">
-                        <h2 data-translate="security_guide.compliance.title">Compliance & Standards</h2>
+                        <h2 id="compliance-standards" data-translate="security_guide.compliance.title">Compliance & Standards</h2>
                         <p data-translate="security_guide.compliance.subtitle">Controls that support your compliance work. We claim no certification or third-party audit; you are responsible for validating your deployment.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.compliance.pii.title">PII Detection & Handling</h3>
+                            <h3 id="pii-detection-handling" data-translate="security_guide.compliance.pii.title">PII Detection & Handling</h3>
                             <div class="code-block">
                                 <pre><code data-translate="security_guide.compliance.pii.block"># Documents: scanned before indexing
 - Card numbers, IBAN, bank codes
@@ -432,7 +438,7 @@ Access-Control-Max-Age: 86400</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.compliance.retention.title">Data Retention & Governance</h3>
+                            <h3 id="data-retention-governance" data-translate="security_guide.compliance.retention.title">Data Retention & Governance</h3>
                             <div class="code-block">
                                 <pre><code data-translate="security_guide.compliance.retention.block"># Retention
 - Archived staff chats: 7 years by default, set per organisation
@@ -444,7 +450,7 @@ Access-Control-Max-Age: 86400</code></pre>
                     </section>
 
                     <section id="security-certifications">
-                        <h2 data-translate="security_guide.testing.title">Keeping Your Deployment Secure</h2>
+                        <h2 id="keeping-your-deployment-secure" data-translate="security_guide.testing.title">Keeping Your Deployment Secure</h2>
                         <p data-translate="security_guide.testing.subtitle">A self-hosted install is run and monitored by you. Raghim has no access to it.</p>
 
                         <ul>
@@ -484,7 +490,7 @@ Access-Control-Max-Age: 86400</code></pre>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
+                <p data-translate="text.security_guide.t19">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

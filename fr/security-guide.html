@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="security_guide.meta.title">Guide de Sécurité - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Guide de sécurité de Raghim AI Enterprise Agent Platform - authentification, chiffrement et conformité">
+    <link rel="canonical" href="https://doc.raghim.com/fr/security-guide.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Security Guide - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Guide de sécurité de Raghim AI Enterprise Agent Platform - authentification, chiffrement et conformité">
+    <meta property="og:url" content="https://doc.raghim.com/fr/security-guide.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/security-guide.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/security-guide.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/security-guide.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Guide de Sécurité - Plateforme d'agents IA entreprise Raghim AI", "headline": "Guide de Sécurité - Plateforme d'agents IA entreprise Raghim AI", "description": "Guide de sécurité de Raghim AI Enterprise Agent Platform - authentification, chiffrement et conformité", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/security-guide.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Sécurité"}, {"@type": "ListItem", "position": 3, "name": "Guide de Sécurité - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/security-guide.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.security_guide.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link active" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="security_guide.header.title">Guide de Sécurité</h1>
+                <p class="page-subtitle" data-translate="security_guide.header.subtitle">Guide de sécurité complet pour le Plateforme d'agents IA entreprise Raghim AI</p>
+            </div>
+
+            <div data-translate="text.security_guide.t2" class="info-box" style="margin-top:1.5rem;"><strong>Parcours de sécurité :</strong> Contrôles d’identité -> Protection des données -> Contrôles réseau -> Audit/conservation -> Revue d’audit.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="security-topics" data-translate="security_guide.toc.title">Sujets de Sécurité</h3>
+                    <ul class="toc">
+                        <li><a href="#authentication" data-translate="security_guide.toc.authentication">Authentification</a></li>
+                        <li><a href="#authorization" data-translate="security_guide.toc.authorization">Autorisation</a></li>
+                        <li><a href="#encryption" data-translate="security_guide.toc.encryption">Chiffrement des Données</a></li>
+                        <li><a href="#network-security" data-translate="security_guide.toc.network_security">Sécurité Réseau</a></li>
+                        <li><a href="#audit-logging" data-translate="security_guide.toc.audit_logging">Journalisation d'Audit</a></li>
+                        <li><a href="#architecture" data-translate="security_guide.toc.architecture">Architecture de Sécurité</a></li>
+                        <li><a href="#advanced-security" data-translate="security_guide.toc.advanced_security">Sécurité Avancée</a></li>
+                        <li><a href="#compliance" data-translate="security_guide.toc.compliance">Conformité et Standards</a></li>
+                        <li><a href="#security-certifications" data-translate="security_guide.toc.security_certifications">Rester protégé</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="authentication">
+                        <h2 id="authentication-2" data-translate="security_guide.authentication.title">Authentification</h2>
+                        <p data-translate="security_guide.authentication.subtitle">Mécanismes d'authentification sécurisés pour protéger l'accès à votre système Raghim AI Entreprise.</p>
+
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <h3 id="jwt-token-authentication" data-translate="security_guide.authentication.jwt.title">Authentification par jeton JWT</h3>
+                                <ul>
+                                    <li data-translate="security_guide.authentication.jwt.items.secure">Authentification basée sur jeton sécurisée</li>
+                                    <li data-translate="security_guide.authentication.jwt.items.expiration">Les sessions durent 60 minutes par défaut ; chaque organisation peut fixer sa propre durée</li>
+                                    <li data-translate="security_guide.authentication.jwt.items.revocation">La déconnexion révoque le jeton</li>
+                                </ul>
+                            </div>
+
+
+                            <div class="security-card">
+                                <h3 id="multi-factor-authentication" data-translate="security_guide.authentication.mfa.title">Authentification Multi-Facteurs</h3>
+                                <ul>
+                                    <li data-translate="security_guide.authentication.mfa.items.totp">Prise en charge MFA basée sur TOTP</li>
+                                    <li data-translate="security_guide.authentication.mfa.items.email">Codes de récupération de secours</li>
+                                    <li data-translate="security_guide.authentication.mfa.items.require">Les organisations peuvent imposer la MFA</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="single-sign-on-sso" data-translate="security_guide.authentication.sso.title">Authentification unique (SSO)</h3>
+                                <ul>
+                                    <li data-translate="security_guide.authentication.sso.items.oauth">OpenID Connect (OIDC) / OAuth 2.0</li>
+                                    <li data-translate="security_guide.authentication.sso.items.custom">Fournisseurs d’identité compatibles OIDC (Okta, Azure AD, Google Workspace, etc.)</li>
+                                </ul>
+                                <p data-translate="text.security_guide.t3" style="margin-top:0.5rem;font-size:0.9em;color:var(--text-muted,#666);">Les fournisseurs d’identité basés sur SAML figurent sur la feuille de route du produit. La prise en charge actuelle du SSO nécessite un fournisseur d’identité compatible OIDC.</p>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="session-management" data-translate="security_guide.authentication.session.title">Gestion de Session</h3>
+                                <ul>
+                                    <li data-translate="security_guide.authentication.session.items.secure_handling">Gestion sécurisée des sessions</li>
+                                    <li data-translate="security_guide.authentication.session.items.timeout">Expiration automatique de session</li>
+                                    <li data-translate="security_guide.authentication.session.items.invalidation">Invalidation de session</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="authorization">
+                        <h2 id="authorization-2" data-translate="security_guide.authorization.title">Autorisation</h2>
+                        <p data-translate="security_guide.authorization.subtitle">Contrôle d'accès basé sur les rôles et gestion des permissions.</p>
+
+                        <div class="integration-section">
+<h3 id="organisation-roles" data-translate="security_guide.authorization.roles.title">Rôles dans l’organisation</h3>
+<ul>
+<li><strong data-translate="text.security_guide.t4">Propriétaire :</strong> <span data-translate="text.security_guide.l1">organisation, membres et facturation ; désigne les Auditeurs</span></li>
+<li><strong data-translate="text.security_guide.t5">Administrateur :</strong> <span data-translate="text.security_guide.l2">membres, widgets, collections et tableau de bord du support</span></li>
+<li><strong data-translate="text.security_guide.t6">Membre :</strong> <span data-translate="text.security_guide.l3">travaille avec les collections de documents</span></li>
+<li><strong data-translate="text.security_guide.t7">Créateur de widgets :</strong> <span data-translate="text.security_guide.l4">gère les widgets de chat</span></li>
+<li><strong data-translate="text.security_guide.t8">Lecteur :</strong> <span data-translate="text.security_guide.l5">aucune autorisation de gestion</span></li>
+<li><strong data-translate="text.security_guide.t9">Auditeur :</strong> <span data-translate="text.security_guide.l6">une autorisation distincte, accordée uniquement par le propriétaire, pour lire et exporter le journal d’audit de l’organisation et les conversations archivées du personnel. Un rôle seul, y compris administrateur, ne donne pas cet accès.</span></li>
+</ul>
+</div>
+                    </section>
+
+                    <section id="encryption">
+                        <h2 id="data-encryption" data-translate="security_guide.encryption.title">Chiffrement des Données</h2>
+                        <p data-translate="security_guide.encryption.subtitle">Comment les identifiants et le trafic sont protégés, et ce que vous devez protéger vous-même.</p>
+
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <h3 id="data-at-rest" data-translate="security_guide.encryption.rest.title">Données au Repos</h3>
+                                <ul>
+                                    <li data-translate="security_guide.encryption.rest.items.aes">Stockage chiffré des identifiants et secrets sensibles</li>
+                                    <li data-translate="security_guide.encryption.rest.items.storage">Les secrets du serveur sont en clair dans .env et secrets/ : restreignez-en l’accès</li>
+                                    <li data-translate="security_guide.encryption.rest.items.keymgmt">Les documents et la base de données ne sont pas chiffrés par l’application : utilisez le chiffrement de disque</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="data-in-transit" data-translate="security_guide.encryption.transit.title">Données en Transit</h3>
+                                <ul>
+                                    <li data-translate="security_guide.encryption.transit.items.tls">TLS via le proxy inverse intégré (TLS_MODE : internal, custom ou auto)</li>
+                                    <li data-translate="security_guide.encryption.transit.items.https">TLS_MODE=off sert en HTTP simple : à utiliser uniquement derrière votre propre terminaison TLS</li>
+                                    <li data-translate="security_guide.encryption.transit.items.api">Communication API sécurisée</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="credential-secret-encryption" data-translate="security_guide.encryption.client.title">Chiffrement des Identifiants et Secrets</h3>
+                                <ul>
+                                    <li data-translate="security_guide.encryption.client.items.browser">Jetons OAuth et identifiants de connecteurs chiffrés au repos</li>
+                                    <li data-translate="security_guide.encryption.client.items.e2e">Clés de chiffrement configurables, propres à chaque environnement</li>
+                                    <li data-translate="security_guide.encryption.client.items.zero">Échec explicite plutôt qu'un repli silencieux en clair</li>
+                                    <li data-translate="security_guide.encryption.client.items.keys">Isolation des secrets par organisation</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="key-management" data-translate="security_guide.encryption.keys.title">Gestion des Clés</h3>
+                                <ul>
+                                    <li data-translate="security_guide.encryption.keys.items.storage">Stockage sécurisé des clés</li>
+                                    <li data-translate="security_guide.encryption.keys.items.escrow">Clés configurées par environnement, jamais intégrées au code</li>
+                                    <li data-translate="security_guide.encryption.keys.items.recovery">Clés de secours prises en charge pour la continuité lors des migrations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="network-security">
+                        <h2 id="network-security-2" data-translate="security_guide.network.title">Sécurité Réseau</h2>
+                        <p data-translate="security_guide.network.subtitle">Contrôles de sécurité réseau et mécanismes de protection.</p>
+
+                        <div class="integration-section">
+                            <h3 id="firewall-configuration" data-translate="security_guide.network.firewall.title">Configuration du Pare-feu</h3>
+                            <div class="code-block">
+                                <pre><code># Recommended firewall rules
+- Allow HTTPS (443) from trusted networks
+- Allow SSH (22) from admin IPs only
+- Block all other incoming traffic
+- Put DDoS protection in front of internet-facing installs</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="ip-access-controls" data-translate="security_guide.network.ip_controls.title">Contrôles d'Accès IP</h3>
+                            <ul>
+                                <li><strong data-translate="text.security_guide.t10">Limitation de débit :</strong> <span data-translate="text.security_guide.l7">limite les tentatives de connexion et les requêtes des widgets pour freiner les abus</span></li>
+                                <li><strong data-translate="text.security_guide.t11">Restrictions de domaine des widgets :</strong> <span data-translate="text.security_guide.l8">Limiter les widgets intégrables aux domaines approuvés</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="cors-configuration" data-translate="security_guide.network.cors.title">Configuration CORS</h3>
+                            <div class="code-block">
+                                <pre><code># Secure CORS settings
+Access-Control-Allow-Origin: https://yourdomain.com
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Authorization, Content-Type
+Access-Control-Max-Age: 86400</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="audit-logging">
+                        <h2 id="audit-logging-2" data-translate="security_guide.audit.title">Journalisation d'Audit</h2>
+                        <p data-translate="security_guide.audit.subtitle">Un journal d’audit signé et vérifiable.</p>
+
+                        <div class="security-grid">
+<div class="security-card">
+<h3 id="integrity" data-translate="security_guide.audit.trail.integrity.title">Intégrité</h3>
+<ul>
+<li data-translate="security_guide.audit.trail.integrity.chain">Les entrées sont signées avec AUDIT_HMAC_KEY et chaînées</li>
+<li data-translate="security_guide.audit.trail.integrity.verify">La chaîne est vérifiée chaque jour</li>
+<li data-translate="security_guide.audit.trail.integrity.copy">Seconde copie facultative hors du serveur, proposée à l’installation</li>
+<li data-translate="security_guide.audit.trail.integrity.siem">Les événements peuvent être envoyés à votre SIEM par webhook (Admin > Paramètres système)</li>
+</ul>
+</div>
+<div class="security-card">
+<h3 id="what-is-recorded" data-translate="security_guide.audit.trail.content.title">Ce qui est enregistré</h3>
+<ul>
+<li data-translate="security_guide.audit.trail.content.events">Connexions, changements de droits et de configuration, accès aux données et appels d’outils</li>
+<li data-translate="security_guide.audit.trail.content.refs">Les entrées de chat contiennent des références (documents, modèle, empreintes), pas le texte des messages</li>
+<li data-translate="security_guide.audit.trail.content.mask">Les valeurs sensibles sont masquées dans les journaux et les dossiers de décision</li>
+</ul>
+</div>
+<div class="security-card">
+<h3 id="access-and-retention" data-translate="security_guide.audit.trail.access.title">Accès et conservation</h3>
+<ul>
+<li data-translate="security_guide.audit.trail.access.auditor">L’export du journal de l’organisation et les conversations archivées exigent la permission d’auditeur</li>
+<li data-translate="security_guide.audit.trail.access.chats">Les conversations du personnel sont archivées 7 ans par défaut (réglable)</li>
+<li data-translate="security_guide.audit.trail.access.logs">Les entrées de conformité et d’accès aux données sont conservées 7 ans, les événements de sécurité 1 an, les événements système 90 jours</li>
+</ul>
+</div>
+</div>
+                    </section>
+
+                    <section id="architecture">
+                        <h2 id="security-architecture" data-translate="security_guide.architecture.title">Architecture de Sécurité</h2>
+                        <p data-translate="security_guide.architecture.subtitle">Approche de sécurité multi-couches assurant une protection complète.</p>
+                        
+                        <div class="architecture-diagram">
+                            <div class="architecture-visual">
+                                <div class="arch-layer external-layer">
+                                    <h4 data-translate="security_guide.architecture.layers.external.title">Couche d'Accès Externe</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="security_guide.architecture.layers.external.items.tls">• Chiffrement HTTPS/TLS</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.ip">• Limitation du débit</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.ddos">• Pare-feu (votre infrastructure)</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="security_guide.architecture.layers.external.items.cors">• Configuration CORS</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.vpn">• Restrictions de domaine des widgets</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.geo">• Analyse antivirus des fichiers téléversés</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer auth-layer">
+                                    <h4 data-translate="security_guide.architecture.layers.auth.title">Authentification et Autorisation</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="security_guide.architecture.layers.auth.items.jwt">• Authentification par jeton JWT</p>
+                                            <p data-translate="security_guide.architecture.layers.auth.items.mfa">• Authentification multi-facteurs (MFA)</p>
+                                            <p data-translate="security_guide.architecture.layers.auth.items.sso">• SSO via OpenID Connect (OIDC)</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="security_guide.architecture.layers.auth.items.rbac">• Contrôle d'accès basé sur les rôles (RBAC)</p>
+                                            <p data-translate="security_guide.architecture.layers.auth.items.rls">• Reconnaissance et confiance des appareils</p>
+                                            <p data-translate="security_guide.architecture.layers.auth.items.session">• Gestion de session</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer app-layer">
+                                    <h4 data-translate="security_guide.architecture.layers.app.title">Couche de Sécurité Applicative</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="security_guide.architecture.layers.app.items.validation">• Validation et assainissement des entrées</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.threat">• Détection avancée des menaces</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.struggle">• Détection de lutte de l'IA</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.suspicious">• Surveillance des activités suspectes</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="security_guide.architecture.layers.app.items.client_encryption">• Stockage chiffré des identifiants</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.zero_knowledge">• Protection contre l'injection de prompt</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.pii">• Détection et masquage des données personnelles</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.banking">• Traitement de documents bancaires</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer data-layer">
+                                    <h4 data-translate="security_guide.architecture.layers.data.title">Couche de Protection des Données</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="security_guide.architecture.layers.data.items.aes">• Stockage chiffré des secrets</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.policies">• Politiques de sécurité de base de données</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.isolation">• Isolation des données multi-locataires</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.backup">• Sauvegarde et restauration automatisées</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="security_guide.architecture.layers.data.items.audit">• Journal d’audit signé</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.retention">• Politiques de rétention des données</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.regulatory">• Contrôles d’appui à vos travaux de conformité</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.monitoring">• Surveillance des événements de sécurité</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer compliance-layer">
+                                    <h4 data-translate="security_guide.architecture.layers.compliance.title">Appui à la conformité</h4>
+                                    <div class="arch-content">
+                                        <p data-translate="security_guide.architecture.layers.compliance.note">Des contrôles qui appuient votre programme de conformité. Aucune certification n’est revendiquée.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="integration-section">
+                            <h3 id="security-layer-overview" data-translate="security_guide.architecture.overview.title">Aperçu de la Couche de Sécurité</h3>
+                            <ul>
+                                <li><strong data-translate="text.security_guide.t12">Couche d’accès externe :</strong> <span data-translate="text.security_guide.l9">Sécurité réseau, protection DDoS et contrôles d’accès</span></li>
+                                <li><strong data-translate="text.security_guide.t13">Authentification et autorisation :</strong> <span data-translate="text.security_guide.l10">Authentification multifacteur, RBAC et confiance des appareils</span></li>
+                                <li><strong data-translate="text.security_guide.t14">Sécurité applicative :</strong> <span data-translate="text.security_guide.l11">Détection des menaces, chiffrement des identifiants et protection des données personnelles</span></li>
+                                <li><strong data-translate="text.security_guide.t15">Protection des données :</strong> <span data-translate="text.security_guide.l12">Chiffrement des secrets, journal d’audit signé et conservation</span></li>
+                                <li><strong data-translate="text.security_guide.t16">Aide à la conformité :</strong> <span data-translate="text.security_guide.l13">Des contrôles qui appuient vos propres travaux de conformité</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="advanced-security">
+                        <h2 id="advanced-security-features" data-translate="security_guide.advanced.title">Fonctionnalités de Sécurité Avancée</h2>
+                        <p data-translate="security_guide.advanced.subtitle">Capacités de sécurité de niveau entreprise pour les industries réglementées.</p>
+
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <h3 id="external-database-connector-security" data-translate="security_guide.advanced.rls.title">Sécurité des connecteurs de bases de données externes</h3>
+                                <ul>
+                                    <li data-translate="security_guide.advanced.rls.items.isolation">Application de la sécurité au niveau des lignes sur les bases de données clientes connectées</li>
+                                    <li data-translate="security_guide.advanced.rls.items.policies">Accès aux requêtes limité et circonscrit</li>
+                                    <li data-translate="security_guide.advanced.rls.items.filtering">Isolation des requêtes par client</li>
+                                    <li data-translate="security_guide.advanced.rls.items.boundaries">Isolation multi-tenant des données au niveau applicatif</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="advanced-threat-detection" data-translate="security_guide.advanced.threat.title">Détection Avancée des Menaces</h3>
+                                <ul>
+                                    <li data-translate="security_guide.advanced.threat.items.ai">Algorithmes de détection de lutte IA</li>
+                                    <li data-translate="security_guide.advanced.threat.items.suspicious">Surveillance des activités suspectes</li>
+                                    <li data-translate="security_guide.advanced.threat.items.escalation">Déclencheurs d'escalade automatisés</li>
+                                    <li data-translate="security_guide.advanced.threat.items.realtime">Analyse en temps réel des événements de sécurité</li>
+                                    <li data-translate="text.security_guide.t17">Détection des injections de prompt et assainissement des entrées</li>
+                                    <li data-translate="text.security_guide.t18">Analyse antimalware des fichiers téléversés (compatible ClamAV)</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="banking-financial-document-processing" data-translate="security_guide.advanced.banking.title">Traitement de documents bancaires et financiers</h3>
+                                <ul>
+                                    <li data-translate="security_guide.advanced.banking.items.client">Analyse des données personnelles avant indexation, avec une règle par collection : allow (par défaut), warn ou block</li>
+                                    <li data-translate="security_guide.advanced.banking.items.zero">Flux de traitement basés sur des modèles de documents</li>
+                                    <li data-translate="security_guide.advanced.banking.items.privacy">Prise en charge de l'intégration de flux réglementés</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="database-security" data-translate="security_guide.advanced.database.title">Sécurité de Base de Données</h3>
+                                <ul>
+                                    <li data-translate="security_guide.advanced.database.items.permissions">Systèmes d'autorisations multi-niveaux</li>
+                                    <li data-translate="security_guide.advanced.database.items.logging">Journalisation des événements de sécurité</li>
+                                    <li data-translate="security_guide.advanced.database.items.access">Contrôle d'accès basé sur l'équipe</li>
+                                    <li data-translate="security_guide.advanced.database.items.suspicious">Détection d'activités suspectes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="compliance">
+                        <h2 id="compliance-standards" data-translate="security_guide.compliance.title">Conformité et Standards</h2>
+                        <p data-translate="security_guide.compliance.subtitle">Des contrôles qui appuient vos travaux de conformité. Nous ne revendiquons aucune certification ni audit tiers ; la validation de votre déploiement vous revient.</p>
+
+                        <div class="integration-section">
+                            <h3 id="pii-detection-handling" data-translate="security_guide.compliance.pii.title">Détection et traitement des données personnelles</h3>
+                            <div class="code-block">
+                                <pre><code data-translate="security_guide.compliance.pii.block"># Documents : analysés avant indexation
+- Numéros de carte, IBAN, codes bancaires
+- Numéros d’identité nationale et de passeport
+- Règle par collection : allow (par défaut), warn ou block
+- Les documents ne sont pas anonymisés
+
+# Requêtes au modèle (LLM_PII_MASK_ENABLED, activé par défaut)
+- Numéros de carte, IBAN et d’identité, adresses e-mail, téléphones
+- Les noms et adresses ne sont pas masqués</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="data-retention-governance" data-translate="security_guide.compliance.retention.title">Conservation et gouvernance des données</h3>
+                            <div class="code-block">
+                                <pre><code data-translate="security_guide.compliance.retention.block"># Conservation
+- Conversations archivées du personnel : 7 ans par défaut, réglable par organisation
+- Journal d’audit : jusqu’à 7 ans selon le type d’événement
+- Conservation liée au consentement : courte par défaut (heures, pas années)
+- Fichiers de traitement temporaires : purgés automatiquement</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="security-certifications">
+                        <h2 id="keeping-your-deployment-secure" data-translate="security_guide.testing.title">Sécuriser votre déploiement</h2>
+                        <p data-translate="security_guide.testing.subtitle">Une installation auto-hébergée est exploitée et surveillée par vous. Raghim n’y a pas accès.</p>
+
+                        <ul>
+<li data-translate="security_guide.testing.operator.upgrade">Passez aux nouvelles versions</li>
+<li data-translate="security_guide.testing.operator.backup">Sauvegardez la base de données et gardez une copie hors du serveur</li>
+<li data-translate="security_guide.testing.operator.disk">Chiffrez le disque et restreignez l’accès à .env</li>
+<li data-translate="security_guide.testing.operator.monitor">Surveillez les journaux et les alertes d’audit</li>
+<li data-translate="security_guide.testing.operator.test">Menez vos propres tests de sécurité avant la mise en production</li>
+</ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="text.security_guide.t19">&copy; 2026 Raghim SARL. Tous droits réservés. Enterprise Agent Platform v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

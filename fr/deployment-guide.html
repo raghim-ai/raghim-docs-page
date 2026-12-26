@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="deployment_guide.meta.title">Guide de Déploiement - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <meta name="description" content="Guide de déploiement en entreprise de Raghim AI Enterprise Agent Platform - options de déploiement hors ligne et cloud">
+    <link rel="canonical" href="https://doc.raghim.com/fr/deployment-guide.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Deployment Guide - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Guide de déploiement en entreprise de Raghim AI Enterprise Agent Platform - options de déploiement hors ligne et cloud">
+    <meta property="og:url" content="https://doc.raghim.com/fr/deployment-guide.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/deployment-guide.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/deployment-guide.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/deployment-guide.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Guide de Déploiement - Plateforme d'agents IA entreprise Raghim AI", "headline": "Guide de Déploiement - Plateforme d'agents IA entreprise Raghim AI", "description": "Guide de déploiement en entreprise de Raghim AI Enterprise Agent Platform - options de déploiement hors ligne et cloud", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/deployment-guide.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Auto-hébergement"}, {"@type": "ListItem", "position": 3, "name": "Guide de Déploiement - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/deployment-guide.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.deployment_guide.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" class="active" aria-current="page" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="deployment_guide.header.title">Guide de Déploiement</h1>
+                <p class="page-subtitle" data-translate="deployment_guide.header.subtitle">Guide entreprise de déploiement de la plateforme d’agents IA Raghim AI</p>
+            </div>
+
+            <div data-translate="text.deployment_guide.t2" class="info-box" style="margin-top:1.5rem;"><strong>Parcours de déploiement :</strong> Choisir le mode de déploiement -> Configurer l’environnement -> Déployer -> Vérifier l’état -> Appliquer la procédure de retour arrière ou de correction.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="table-of-contents" data-translate="deployment_guide.toc.title">Table des Matières</h3>
+                    <ul class="toc">
+                        <li><a href="#prerequisites" data-translate="deployment_guide.toc.prerequisites">Prérequis</a></li>
+                        <li><a href="#architecture" data-translate="deployment_guide.toc.architecture">Architecture du Système</a></li>
+                        <li><a href="#offline-deployment" data-translate="deployment_guide.toc.offline">Déploiement du pack</a></li>
+                        <li><a href="#upgrade" data-translate="deployment_guide.toc.upgrade">Mise à niveau</a></li>
+                        <li><a href="#licensing" data-translate="deployment_guide.toc.licensing">Licence et activation</a></li>
+                        <li><a href="#network" data-translate="deployment_guide.toc.network">Réseau et connecteurs</a></li>
+                        <li><a href="#cloud-deployment" data-translate="deployment_guide.toc.cloud">Déploiement GPU</a></li>
+                        <li><a href="#configuration" data-translate="deployment_guide.toc.configuration">Configuration</a></li>
+                        <li><a href="#optional-services" data-translate="deployment_guide.toc.optional_services">Services optionnels</a></li>
+                        <li><a href="#verification" data-translate="deployment_guide.toc.verification">Vérification</a></li>
+                        <li><a href="#troubleshooting" data-translate="deployment_guide.toc.troubleshooting">Dépannage</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="prerequisites">
+                        <h2 id="prerequisites-2" data-translate="deployment_guide.prerequisites.title">Prérequis</h2>
+                        <div class="prerequisites-grid">
+                            <div class="prereq-card">
+                                <h3 id="system-requirements" data-translate="deployment_guide.prerequisites.system_requirements">Exigences Système</h3>
+                                <ul>
+                                    <li><strong data-translate="text.deployment_guide.t3">Système d’exploitation :</strong> <span data-translate="text.deployment_guide.l1">Linux 64 bits avec Docker (une version récente d’Ubuntu ou de Debian est recommandée)</span></li>
+                                    <li><strong data-translate="text.deployment_guide.t4">RAM :</strong> <span data-translate="text.deployment_guide.l2">16 Go minimum, 32 Go ou plus recommandés</span></li>
+                                    <li data-translate="deployment_guide.prerequisites.items.storage">Stockage : 100 Go+ d'espace disque libre (images de l'application environ 30 Go ; l'image vLLM et les poids du modèle, 8 à 50 Go selon le modèle, en plus)</li>
+                                    <li><strong data-translate="text.deployment_guide.t5">Processeur :</strong> <span data-translate="text.deployment_guide.l3">4 cœurs minimum, 8 cœurs recommandés</span></li>
+                                    <li><strong data-translate="text.deployment_guide.t6">GPU / VRAM :</strong> <span data-translate="text.deployment_guide.l4">GPU NVIDIA compatible CUDA pour le modèle de langage, sur cet hôte ou sur un autre serveur de votre réseau. 24 Go de VRAM ou plus recommandés ; 8 Go minimum pour les petits modèles quantifiés. Raghim exécute des modèles ouverts sur votre propre serveur vLLM ; il n’utilise pas de fournisseurs de modèles dans le cloud.</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="prereq-card">
+                                <h3 id="software-requirements" data-translate="deployment_guide.prerequisites.software_requirements">Exigences Logiciels</h3>
+                                <ul>
+                                    <li data-translate="deployment_guide.prerequisites.software.docker"><strong data-translate="text.deployment_guide.t7">Docker :</strong> 20.10+</li>
+                                    <li data-translate="deployment_guide.prerequisites.software.compose"><strong data-translate="text.deployment_guide.t8">Docker Compose :</strong> 2.0+</li>
+                                    <li><strong data-translate="text.deployment_guide.t9">Outils :</strong> <span data-translate="text.deployment_guide.l5">bash, openssl, curl et python3 (utilisés par les scripts d’installation et de mise à niveau)</span></li>
+                                    <li><strong data-translate="text.deployment_guide.t10">Accès au registre :</strong> <span data-translate="text.deployment_guide.l6">l’hôte doit pouvoir joindre Docker Hub pour télécharger les images à l’installation et à la mise à niveau</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="architecture">
+                        <h2 id="system-architecture" data-translate="deployment_guide.architecture.title">Architecture du Système</h2>
+                        <p data-translate="deployment_guide.architecture.subtitle">Comprendre l'architecture du système Raghim AI Entreprise pour un déploiement optimal.</p>
+                        
+                        <div class="architecture-diagram">
+                            <div class="architecture-visual">
+                                <div class="arch-layer external-layer">
+                                    <h4 data-translate="deployment_guide.architecture.layers.external.title">Couche d'Accès Externe</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="deployment_guide.architecture.layers.external.items.tls">• Chiffrement HTTPS/TLS</p>
+                                            <p data-translate="deployment_guide.architecture.layers.external.items.ip">• Limitation du débit</p>
+                                            <p data-translate="deployment_guide.architecture.layers.external.items.ddos">• Pare-feu (votre infrastructure)</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="deployment_guide.architecture.layers.external.items.cors">• Configuration CORS</p>
+                                            <p data-translate="deployment_guide.architecture.layers.external.items.vpn">• Restrictions de domaine des widgets</p>
+                                            <p data-translate="deployment_guide.architecture.layers.external.items.geo">• Analyse antivirus des fichiers téléversés</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer auth-layer">
+                                    <h4 data-translate="deployment_guide.architecture.layers.auth.title">Authentification et Autorisation</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="deployment_guide.architecture.layers.auth.items.jwt">• Authentification par jeton JWT</p>
+                                            <p data-translate="deployment_guide.architecture.layers.auth.items.mfa">• Authentification multi-facteurs (MFA)</p>
+                                            <p data-translate="deployment_guide.architecture.layers.auth.items.sso">• Authentification unique (SSO)</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="deployment_guide.architecture.layers.auth.items.rbac">• Contrôle d'accès basé sur les rôles (RBAC)</p>
+                                            <p data-translate="deployment_guide.architecture.layers.auth.items.rls">• Reconnaissance et confiance des appareils</p>
+                                            <p data-translate="deployment_guide.architecture.layers.auth.items.session">• Gestion de session</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer app-layer">
+                                    <h4 data-translate="deployment_guide.architecture.layers.app.title">Couche de Sécurité Applicative</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.validation">• Validation et assainissement des entrées</p>
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.threat">• Détection avancée des menaces</p>
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.struggle">• Détection de lutte de l'IA</p>
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.suspicious">• Surveillance des activités suspectes</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.client_encryption">• Stockage chiffré des identifiants</p>
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.zero_knowledge">• Protection contre l'injection de prompt</p>
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.pii">• Détection et masquage des données personnelles</p>
+                                            <p data-translate="deployment_guide.architecture.layers.app.items.banking">• Traitement de documents bancaires</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer data-layer">
+                                    <h4 data-translate="deployment_guide.architecture.layers.data.title">Couche de Protection des Données</h4>
+                                    <div class="arch-content">
+                                        <div class="arch-left">
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.aes">• Stockage chiffré des secrets</p>
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.policies">• Politiques de sécurité de base de données</p>
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.isolation">• Isolation des données multi-locataires</p>
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.backup">• Sauvegarde et restauration automatisées</p>
+                                        </div>
+                                        <div class="arch-right">
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.audit">• Journal d’audit signé</p>
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.retention">• Politiques de rétention des données</p>
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.regulatory">• Contrôles d’appui à vos travaux de conformité</p>
+                                            <p data-translate="deployment_guide.architecture.layers.data.items.monitoring">• Surveillance des événements de sécurité</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="arch-layer compliance-layer">
+                                    <h4 data-translate="deployment_guide.architecture.layers.compliance.title">Appui à la conformité</h4>
+                                    <div class="arch-content">
+                                        <p data-translate="deployment_guide.architecture.layers.compliance.note">Des contrôles qui appuient votre programme de conformité. Aucune certification n’est revendiquée.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="integration-section">
+                            <h3 id="architecture-overview" data-translate="deployment_guide.architecture.overview.title">Aperçu de l'Architecture</h3>
+                            <ul>
+                                <li><strong data-translate="text.deployment_guide.t11">Couche frontend :</strong> <span data-translate="text.deployment_guide.l7">Application React avec proxy Nginx</span></li>
+                                <li><strong data-translate="text.deployment_guide.t12">Couche backend :</strong> <span data-translate="text.deployment_guide.l8">Application Python basée sur FastAPI</span></li>
+                                <li><strong data-translate="text.deployment_guide.t13">Couche base de données :</strong> <span data-translate="text.deployment_guide.l9">PostgreSQL + Redis + pgvector</span></li>
+                                <li data-translate="deployment_guide.architecture.overview.ai">Couche IA : modèles ouverts servis par vLLM sur votre propre GPU</li>
+                                <li><strong data-translate="text.deployment_guide.t14">Couche de sécurité :</strong> <span data-translate="text.deployment_guide.l10">Sécurité à plusieurs niveaux avec chiffrement et contrôles d’accès</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="offline-deployment">
+                        <h2 id="package-deployment" data-translate="deployment_guide.offline.title">Déploiement du pack</h2>
+                        <p data-translate="deployment_guide.offline.subtitle">Un pack de déploiement autonome — une configuration Docker Compose et un petit ensemble de scripts d'installation/exploitation.</p>
+
+                        <div class="deployment-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h3 id="download-package" data-translate="deployment_guide.offline.steps.download.title">Télécharger le Package</h3>
+                                    <p data-translate="deployment_guide.offline.steps.download.desc">Après activation de votre licence, téléchargez le dernier paquet sur downloads.raghim.com :</p>
+                                    <p data-translate="common.download_package" class="latest-download"><a data-translate="text.deployment_guide.t15" class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Télécharger raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
+                                    <div class="code-block">
+                                        <pre><code># Extract the package
+unzip raghim-enterprise-2.0.1.zip
+cd raghim-enterprise-2.0.1</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step">
+<div class="step-number">2</div>
+<div class="step-content">
+<h3 id="load-the-model-weights-gpu-hosts" data-translate="deployment_guide.offline.steps.weights.title">Charger les poids du modèle (serveurs avec GPU)</h3>
+<p data-translate="deployment_guide.offline.steps.weights.desc">Le programme d’installation ne télécharge jamais de modèle, et le serveur de modèles ne démarre pas sans eux. Créez d’abord <code>.env</code>, vérifiez-y <code>VLLM_MODEL</code>, puis copiez ce modèle au format du cache Hugging Face dans le volume <code>vllm_models</code>. Faites de même pour <code>VLLM_TRAINING_MODEL</code> si vous entraînez des modèles. Le modèle d’embedding est déjà intégré à l’image applicative.</p>
+<div class="code-block">
+<pre><code>./install.sh --write-env-only          # writes .env, starts nothing
+grep -E '^VLLM_(TRAINING_)?MODEL=' .env
+
+# On a machine with internet access (Hugging Face CLI)
+HF_HOME=./hf hf download &lt;value-of-VLLM_MODEL&gt;
+
+# On the server, after copying the ./hf folder there
+docker volume create docker-compose_vllm_models
+docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine cp -a /src/hub /cache/</code></pre>
+</div>
+<p data-translate="deployment_guide.offline.steps.weights.note">Si votre modèle ne renvoie pas de texte de raisonnement séparé, définissez <code>VLLM_REASONING_PARSER=</code> (vide) dans <code>.env</code>, sinon les réponses sont vides.</p>
+</div>
+</div>
+
+<div class="step">
+<div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h3 id="run-the-installer" data-translate="deployment_guide.offline.steps.installer.title">Exécuter l'installateur</h3>
+                                    <p data-translate="deployment_guide.offline.steps.installer.desc">Exécutez <code>install.sh</code>, qui détecte automatiquement votre configuration réseau, génère un <code>.env</code> sécurisé avec des secrets générés, télécharge les images de conteneurs requises et démarre la pile.</p>
+                                    <div class="code-block">
+                                        <pre><code>./install.sh</code></pre>
+                                    </div>
+                                    <div class="info-box">
+                                        <strong data-translate="deployment_guide.offline.steps.installer.note_label">Remarque :</strong> <span data-translate="deployment_guide.offline.steps.installer.note">Au premier lancement, vous serez invité à vérifier la configuration d'environnement générée avant le démarrage de la pile.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h3 id="automated-ci-deployment" data-translate="deployment_guide.offline.steps.noninteractive.title">Déploiement automatisé / CI</h3>
+                                    <p data-translate="deployment_guide.offline.steps.noninteractive.desc">Pour les environnements CI/CD ou non surveillés, définissez votre configuration via des variables d'environnement avant l'exécution — le même script ignore les invites interactives lorsqu'il détecte un shell non interactif.</p>
+                                    <div class="code-block">
+                                        <pre><code># Automated deployment (non-interactive)
+./install.sh</code></pre>
+                                    </div>
+                                    <div class="warning-box">
+                                        <strong data-translate="deployment_guide.offline.steps.noninteractive.warning_label">Avertissement :</strong> <span data-translate="deployment_guide.offline.steps.noninteractive.warning">Le déploiement non interactif génère tout de même des secrets aléatoires forts, mais vérifiez le fichier .env résultant avant d'exposer le déploiement au trafic de production.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="upgrade">
+<h2 id="upgrade-2" data-translate="deployment_guide.upgrade.title">Mise à niveau</h2>
+<p data-translate="deployment_guide.upgrade.desc">Sauvegardez la base de données, puis lancez le script de mise à niveau depuis le dossier de la version avec la version voulue. Il télécharge les nouvelles images, redémarre la pile et attend le backend ; les migrations de base de données s’exécutent au démarrage.</p>
+<div class="code-block">
+<pre><code>./scripts/backup_now.sh
+./upgrade.sh &lt;version&gt;</code></pre>
+</div>
+</section>
+
+<section id="licensing">
+                        <h2 id="licensing-activation" data-translate="deployment_guide.licensing.title">Licence et activation</h2>
+                        <p data-translate="deployment_guide.licensing.subtitle">Un nouveau déploiement démarre avec un essai d'évaluation limité dans le temps ; une licence déjà activée qui expire bénéficie d'une période de grâce de renouvellement distincte. L'application nécessite une licence activée une fois la fenêtre d'essai ou de grâce écoulée.</p>
+
+                        <div class="integration-section">
+                            <h3 id="how-it-works" data-translate="deployment_guide.licensing.how.title">Fonctionnement</h3>
+                            <ul>
+                                <li data-translate="deployment_guide.licensing.how.trial">Un déploiement tout neuf, jamais activé, fonctionne avec un court essai d'évaluation sans configuration requise — une fois celui-ci terminé sans licence activée, l'application nécessite une activation pour continuer à traiter les requêtes.</li>
+                                <li data-translate="deployment_guide.licensing.how.expiry">Un déploiement déjà activé dont la licence a expiré bénéficie d'une courte période de grâce de renouvellement distincte, et non d'un nouvel essai.</li>
+                                <li data-translate="deployment_guide.licensing.how.offline">L'activation fonctionne dans des environnements entièrement hors ligne / isolés : le déploiement génère une demande d'activation spécifique au système, que vous échangez contre un fichier de licence signé — aucune connexion internet persistante n'est requise pour le fonctionnement continu.</li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="getting-a-license" data-translate="deployment_guide.licensing.get.title">Obtenir une licence</h3>
+                            <p><span data-translate="text.deployment_guide.l11">Activez ou achetez une licence sur</span> <a data-translate="text.deployment_guide.t16" href="https://www.raghim.com/login">raghim.com</a><span data-translate="text.deployment_guide.l12">, ou contactez</span> <a data-translate="text.deployment_guide.t17" href="mailto:sales@raghim.com">sales@raghim.com</a><span data-translate="text.deployment_guide.l13">. Le tableau de bord administrateur affiche à tout moment l’état de votre licence et le temps d’essai ou de grâce restant.</span></p>
+                        </div>
+                    </section>
+
+                    <section id="network">
+                        <h2 id="network-connectors" data-translate="deployment_guide.network.title">Réseau et connecteurs</h2>
+                        <p data-translate="deployment_guide.network.intro">La version auto-hébergée ne nécessite aucune connexion à Internet en fonctionnement. L’installation et la mise à niveau nécessitent l’accès à Docker Hub pour télécharger les images, et sur les serveurs GPU utilisant apt, le programme peut installer le NVIDIA Container Toolkit. L’application fonctionne sur un réseau Docker interne sans route vers l’extérieur, et le code refuse aussi les adresses externes.</p>
+                        <div class="prereq-card">
+                        <ul>
+                            <li data-translate="deployment_guide.network.egress">Pendant l'installation, l'installateur demande si l'application doit joindre d'autres systèmes (connecteurs, pages web publiques, ou services de votre réseau comme une base de données, un serveur mail, le SSO ou un serveur GPU séparé). La réponse est enregistrée dans EGRESS_NETWORK du fichier .env.</li>
+                        <li data-translate="deployment_guide.network.connectors">Les connecteurs (Google, Microsoft, Slack, WhatsApp) sont désactivés par défaut. Un administrateur de l'organisation active chacun dans les paramètres de sécurité et choisit s'il est visible par tous les membres ou seulement par les administrateurs. Ils utilisent les clés d'application de votre organisation, jamais celles de Raghim.</li>
+                        <li data-translate="deployment_guide.network.public_web">L'accès au web public (import de pages web et de sitemaps publics, envoi de webhooks vers des adresses publiques) est un interrupteur séparé, désactivé par défaut. Chaque changement de ces interrupteurs est enregistré dans le journal d'audit.</li>
+                        <li data-translate="deployment_guide.network.tls">Par défaut, HTTPS utilise un certificat créé sur votre serveur (TLS_MODE=internal). Utilisez TLS_MODE=custom pour votre propre certificat, ou TLS_MODE=auto pour Let’s Encrypt si le serveur est joignable depuis internet.</li>
+                        </ul>
+                        </div>
+                    </section>
+
+                    <section id="cloud-deployment">
+                        <h2 id="cloud-deployment-2" data-translate="deployment_guide.cloud.title">Déploiement Cloud</h2>
+                        <p data-translate="deployment_guide.cloud.subtitle">Déployez sur des plateformes cloud avec support GPU externe pour des performances accrues.</p>
+
+                        <div class="cloud-options">
+                            <div class="cloud-card">
+                                <h3 id="self-hosted-gpu-deployment" data-translate="deployment_guide.cloud.vastai.title">Déploiement GPU auto-hébergé</h3>
+                                <div class="deployment-steps">
+                                    <div class="step">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h4 data-translate="deployment_guide.cloud.vastai.steps.instance.title">Provisionner un hôte équipé d'un GPU</h4>
+                                            <ul>
+                                                <li data-translate="deployment_guide.cloud.vastai.steps.instance.gpu">Toute machine équipée d'un GPU NVIDIA — matériel local ou instance GPU cloud louée — exécutant le pack de déploiement standard</li>
+                                                <li data-translate="deployment_guide.cloud.vastai.steps.instance.image">Choisissez une image Linux récente avec le runtime NVIDIA Docker installé</li>
+                                                <li data-translate="deployment_guide.cloud.vastai.steps.instance.ssh">Configurez l'accès par clé SSH</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="step">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h4 data-translate="deployment_guide.cloud.vastai.steps.ssh.title">Démarrer le service d'inférence auto-hébergé</h4>
+                                            <p data-translate="deployment_guide.cloud.vastai.steps.ssh.desc"><code>./install.sh</code> détecte un GPU NVIDIA et démarre le serveur de modèles, une fois les poids chargés. Pour le démarrer manuellement :</p>
+                                            <div class="code-block">
+                                                <pre><code># Start the stack with the GPU profile
+docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu up -d
+# When EGRESS_NETWORK=true, also add:
+#   -f docker-compose/docker-compose.connectors.yml</code></pre>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="configuration">
+                        <h2 id="configuration-2" data-translate="deployment_guide.configuration.title">Configuration</h2>
+                        <p data-translate="deployment_guide.configuration.subtitle">Configurez votre déploiement à l'aide de variables d'environnement et de fichiers de configuration.</p>
+
+                        <div class="config-section">
+                            <h3 id="environment-variables" data-translate="deployment_guide.configuration.env.title">Variables d'Environnement</h3>
+                            <div class="config-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th data-translate="deployment_guide.configuration.env.table.variable">Variable</th>
+                                            <th data-translate="deployment_guide.configuration.env.table.description">Description</th>
+                                            <th data-translate="deployment_guide.configuration.env.table.default">Valeur par défaut</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>JWT_SECRET_KEY</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.jwt.desc">Secret JWT pour l'authentification</td>
+                                            <td data-translate="deployment_guide.configuration.env.generated">Généré</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>POSTGRES_PASSWORD</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.postgres.desc">Mot de passe de la base de données</td>
+                                            <td data-translate="deployment_guide.configuration.env.generated">Généré</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>REDIS_PASSWORD</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.redis.desc">Mot de passe du cache Redis</td>
+                                            <td data-translate="deployment_guide.configuration.env.generated">Généré</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>GPU_ENABLED</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.gpu.desc">Activer l'accélération GPU</td>
+                                            <td data-translate="deployment_guide.configuration.env.true">selon la détection du GPU</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>FRONTEND_URL</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.frontend.desc">URL d'accès Frontend</td>
+                                            <td><code>https://&lt;app-domain&gt;</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>API_URL</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.api.desc">URL de l'API Backend</td>
+                                            <td><code>https://&lt;api-domain&gt;</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>WIDGET_DOMAINS</code></td>
+                                            <td data-translate="deployment_guide.configuration.env.widget.desc">Domaines d'intégration du widget</td>
+                                            <td data-translate="deployment_guide.configuration.env.empty">Vide</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="config-section">
+                            <h3 id="model-configuration" data-translate="deployment_guide.configuration.models.title">Configuration des Modèles</h3>
+                            <div class="code-block">
+                                <pre><code># Models (override in .env)
+# The embedding model is bundled in the image and loaded offline
+VLLM_MODEL=&lt;model-name&gt;   # the installer writes a default; weights must be loaded first
+# The bundled vllm container, or a vLLM server elsewhere on your network (needs EGRESS_NETWORK=true)
+VLLM_BASE_URL=http://vllm:8000
+
+# Model server tuning
+VLLM_MAX_MODEL_LEN=12288
+VLLM_GPU_MEMORY_UTILIZATION=0.90</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section id="copy-tested-commands">
+<h2 id="manual-compose-commands" data-translate="deployment_guide.manual.title">Commandes Compose manuelles</h2>
+<p data-translate="deployment_guide.manual.desc">Installez avec <code>./install.sh</code>. Au quotidien, lancez ces commandes depuis le dossier de la version. Sur un serveur GPU, ajoutez <code>-f docker-compose/docker-compose.gpu.yml --profile gpu</code> ; si <code>EGRESS_NETWORK=true</code>, ajoutez <code>-f docker-compose/docker-compose.connectors.yml</code> à toute commande <code>up</code>.</p>
+<div class="code-block">
+<pre><code># Start or update the stack
+docker compose -f docker-compose/docker-compose.yml --env-file .env up -d
+
+# Check services
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
+curl -sk https://&lt;app-domain&gt;/api/health
+
+# Follow backend logs
+docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f backend</code></pre>
+</div>
+</section>
+
+                    <section id="optional-services">
+                        <h2 data-translate="text.deployment_guide.t18" id="optional-bundled-services">Services facultatifs et intégrés</h2>
+
+                        <div class="integration-section">
+                            <h3 data-translate="text.deployment_guide.t19" id="monitoring-stack">Pile de supervision</h3>
+                            <p data-translate="text.deployment_guide.t20">Le paquet de déploiement comprend une pile de supervision facultative (Prometheus, Grafana et exportateurs de métriques) activable via un profil Docker Compose. Ces services sont désactivés par défaut afin d’économiser les ressources sur les petits déploiements.</p>
+                            <div class="code-block">
+                                <pre><code># Enable monitoring stack (Prometheus + Grafana + exporters)
+docker compose -f docker-compose/docker-compose.yml --env-file .env --profile monitoring up -d
+
+# Check monitoring services
+docker ps | grep -E "raghim-prometheus|raghim-grafana"</code></pre>
+                            </div>
+                            <div data-translate="text.deployment_guide.t21" class="info-box"><strong>Remarque sur les ressources :</strong> La pile de supervision ajoute environ 2 à 4 Go de RAM. Vérifiez que votre hôte dispose d’une capacité suffisante avant de l’activer.</div>
+                        </div>
+
+                        <div class="integration-section">
+<h3 id="connectors" data-translate="deployment_guide.connectors.title">Connecteurs</h3>
+<p data-translate="deployment_guide.connectors.desc">Les connecteurs s’exécutent dans le backend ; il n’y a pas de conteneurs de connecteurs séparés. Les réglages se font dans l’application. En cas d’échec d’un connecteur, consultez les journaux du backend et du worker.</p>
+<div class="code-block">
+<pre><code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=50 backend worker</code></pre>
+</div>
+</div>
+                    </section>
+
+                    <section id="verification">
+                        <h2 id="deployment-verification" data-translate="deployment_guide.verification.title">Vérification du Déploiement</h2>
+                        <p data-translate="deployment_guide.verification.subtitle">Vérifiez que votre déploiement fonctionne correctement en utilisant les contrôles d'état fournis.</p>
+
+                        <div class="verification-steps">
+                            <div class="verification-step">
+                                <h3 id="health-check" data-translate="deployment_guide.verification.health.title">Contrôle d'État</h3>
+                                <div class="code-block">
+                                    <pre><code># Run comprehensive health check
+./scripts/health_check.sh</code></pre>
+                                </div>
+                                <p data-translate="deployment_guide.verification.health.desc">Ceci vérifiera tous les services et fournira des informations d'état.</p>
+                            </div>
+
+                            <div class="verification-step">
+                                <h3 id="service-status" data-translate="deployment_guide.verification.status.title">État des Services</h3>
+                                <div class="code-block">
+                                    <pre><code># Check running containers
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
+
+# View service logs
+docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="verification-step">
+                                <h3 id="access-urls" data-translate="deployment_guide.verification.urls.title">URLs d'Accès</h3>
+                                <div class="url-list">
+                                    <div class="url-item">
+                                        <strong data-translate="deployment_guide.verification.urls.frontend.label">Frontend :</strong> <code>https://&lt;app-domain&gt;</code>
+                                    </div>
+                                    <div class="url-item">
+                                        <strong data-translate="deployment_guide.verification.urls.api.label">API Backend :</strong> <code>https://&lt;api-domain&gt;</code>
+                                    </div>
+                                    <div class="url-item">
+                                        <strong data-translate="deployment_guide.verification.urls.health.label">Contrôle d’état :</strong> <code>https://&lt;api-domain&gt;/api/health</code>
+                                    </div>
+                                    <div class="url-item">
+                                        <strong data-translate="deployment_guide.verification.urls.worker.label">État du worker :</strong> <code>docker logs raghim-worker</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="troubleshooting">
+                        <h2 id="common-issues" data-translate="deployment_guide.troubleshooting.title">Problèmes Courants</h2>
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+                                <h3 id="connection-refused" data-translate="deployment_guide.troubleshooting.connection.title">Connexion Refusée</h3>
+                                <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptômes :</strong> <span data-translate="deployment_guide.troubleshooting.connection.symptoms">"Ce site est inaccessible" ou "ERR_CONNECTION_REFUSED"</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="deployment_guide.troubleshooting.connection.check_containers">Vérifiez si les conteneurs sont en cours d'exécution :</li>
+                                        <li data-translate="deployment_guide.troubleshooting.connection.firewall">Vérifiez les paramètres du pare-feu (ports 80, 443)</li>
+                                        <li data-translate="deployment_guide.troubleshooting.connection.external_ip">Utilisez l'IP externe pour les déploiements VM</li>
+                                        <li data-translate="deployment_guide.troubleshooting.connection.curl">Testez depuis le serveur :</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="gpu-not-detected" data-translate="deployment_guide.troubleshooting.gpu.title">GPU Non Détecté</h3>
+                                <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptômes :</strong> <span data-translate="deployment_guide.troubleshooting.gpu.symptoms">Réponses IA lentes, GPU non utilisé</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="deployment_guide.troubleshooting.gpu.nvidia">Installez le runtime NVIDIA Docker</li>
+                                        <li data-translate="deployment_guide.troubleshooting.gpu.env">Vérifiez <code>VLLM_BASE_URL</code> dans .env et que le conteneur vLLM tourne</li>
+                                        <li data-translate="deployment_guide.troubleshooting.gpu.cuda">Vérifiez l'installation CUDA</li>
+                                        <li data-translate="deployment_guide.troubleshooting.gpu.smi">Vérifiez la disponibilité du GPU : nvidia-smi</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="memory-issues" data-translate="deployment_guide.troubleshooting.memory.title">Problèmes de Mémoire</h3>
+                                <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptômes :</strong> <span data-translate="deployment_guide.troubleshooting.memory.symptoms">Erreurs de mémoire insuffisante, performances lentes</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="deployment_guide.troubleshooting.memory.increase_ram">Augmentez la RAM du système</li>
+                                        <li data-translate="deployment_guide.troubleshooting.memory.reduce_models">Réduisez <code>CELERY_CONCURRENCY</code> : chaque processus de traitement des documents charge sa propre copie du modèle d’embedding (environ 2,5 Go)</li>
+                                        <li data-translate="deployment_guide.troubleshooting.memory.lower_fraction">Réduisez <code>VLLM_GPU_MEMORY_UTILIZATION</code> ou <code>VLLM_MAX_MODEL_LEN</code>, ou utilisez un <code>VLLM_MODEL</code> plus petit</li>
+                                        <li data-translate="deployment_guide.troubleshooting.memory.smaller_models">Utilisez des modèles plus petits</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="database-connection" data-translate="deployment_guide.troubleshooting.db.title">Connexion Base de Données</h3>
+                                <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptômes :</strong> <span data-translate="deployment_guide.troubleshooting.db.symptoms">Erreurs de connexion à la base de données ou échecs de la recherche vectorielle</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="deployment_guide.troubleshooting.db.status">Vérifiez l’état du conteneur PostgreSQL : <code>docker logs raghim-postgres</code></li>
+                                        <li data-translate="deployment_guide.troubleshooting.db.credentials">Vérifiez les identifiants de la base de données dans .env</li>
+                                        <li data-translate="deployment_guide.troubleshooting.db.network">Vérifiez la connectivité réseau entre les conteneurs</li>
+                                        <li data-translate="deployment_guide.troubleshooting.db.logs">Consultez les journaux de la base de données : <code>docker ps | grep raghim-postgres</code></li>
+                                        <li data-translate="text.deployment_guide.t22">Remarque : pgvector est intégré à PostgreSQL — aucun conteneur ni port distinct n’est utilisé pour une base de données vectorielle</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="quick-start.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.quick_start">Démarrage rapide auto-hébergé</strong></a><a class="page-nav-next" href="configuration.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.configuration">Configuration</strong></a></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="text.deployment_guide.t23">&copy; 2026 Raghim SARL. Tous droits réservés. Enterprise Agent Platform v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

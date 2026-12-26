@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="troubleshooting.meta.title">Dépannage - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <meta name="description" content="Guide de dépannage de Raghim AI Enterprise Agent Platform : problèmes courants et solutions" data-translate="troubleshooting.meta.description">Guide de dépannage pour le Plateforme d'agents IA entreprise Raghim AI - problèmes courants et solutions
+    <link rel="canonical" href="https://doc.raghim.com/fr/troubleshooting.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Troubleshooting - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Guide de dépannage de Raghim AI Enterprise Agent Platform : problèmes courants et solutions">
+    <meta property="og:url" content="https://doc.raghim.com/fr/troubleshooting.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/troubleshooting.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/troubleshooting.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/troubleshooting.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Dépannage - Plateforme d'agents IA entreprise Raghim AI", "headline": "Dépannage - Plateforme d'agents IA entreprise Raghim AI", "description": "Guide de dépannage de Raghim AI Enterprise Agent Platform : problèmes courants et solutions", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/troubleshooting.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Auto-hébergement"}, {"@type": "ListItem", "position": 3, "name": "Dépannage - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/troubleshooting.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.troubleshooting.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" class="active" aria-current="page" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="troubleshooting.header.title">Guide de Dépannage</h1>
+                <p class="page-subtitle" data-translate="troubleshooting.header.subtitle">Problèmes courants et solutions pour le Plateforme d'agents IA entreprise Raghim AI</p>
+            </div>
+
+            <div data-translate="text.troubleshooting.t2" class="warning-box" style="margin-top:1.5rem;"><strong>Démarche de diagnostic :</strong> Reproduire -> vérifier l’état de santé -> isoler le service -> appliquer le correctif -> revérifier le comportement du point de terminaison.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="quick-links" data-translate="troubleshooting.toc.title">Liens Rapides</h3>
+                    <ul class="toc">
+                        <li><a href="#connection-issues" data-translate="troubleshooting.toc.connection_issues">Problèmes de Connexion</a></li>
+                        <li><a href="#performance-issues" data-translate="troubleshooting.toc.performance_issues">Problèmes de Performance</a></li>
+                        <li><a href="#deployment-issues" data-translate="troubleshooting.toc.deployment_issues">Problèmes de Déploiement</a></li>
+                        <li><a href="#database-issues" data-translate="troubleshooting.toc.database_issues">Problèmes de Base de Données</a></li>
+                        <li><a href="#gpu-issues" data-translate="troubleshooting.toc.gpu_issues">Problèmes GPU</a></li>
+                        <li><a href="#authentication-issues" data-translate="troubleshooting.toc.authentication_issues">Problèmes d'Authentification</a></li>
+                        <li><a href="#connector-issues" data-translate="troubleshooting.toc.connector_issues">Connector Issues</a></li>
+                        <li><a href="#diagnostic-tools" data-translate="troubleshooting.toc.diagnostic_tools">Outils de Diagnostic</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="connection-issues">
+                        <h2 id="connection-issues-2" data-translate="troubleshooting.connection_issues.title">Problèmes de Connexion</h2>
+                        
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+                                <h3 id="site-can-t-be-reached" data-translate="troubleshooting.connection_issues.site_cant_be_reached">Site Inaccessible</h3>
+                                <p><strong data-translate="text.troubleshooting.t3">Symptômes :</strong> <span data-translate="text.troubleshooting.l1">« Ce site est inaccessible » ou « ERR_CONNECTION_REFUSED »</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t4">Vérifiez que les conteneurs sont en cours d’exécution : <code>docker ps</code></li>
+                                        <li data-translate="text.troubleshooting.t5">Vérifiez les paramètres du pare-feu (ports 80, 443)</li>
+                                        <li data-translate="text.troubleshooting.t6">Utilisez l’adresse IP externe pour les déploiements sur VM</li>
+                                        <li data-translate="troubleshooting.r201.curl">Tester depuis le serveur : curl -k https://<app-domain>/api/health</li>
+                                        <li data-translate="text.troubleshooting.t7">Vérifiez la liaison Docker : assurez-vous que les conteneurs écoutent sur 0.0.0.0</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="api-not-responding" data-translate="troubleshooting.connection_issues.api_not_responding">API Ne Répond Pas</h3>
+                                <p><strong data-translate="text.troubleshooting.t8">Symptômes :</strong> <span data-translate="text.troubleshooting.l2">L’API du backend renvoie des délais d’expiration ou des erreurs de connexion</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t9">Vérifiez l’état du conteneur backend : <code>docker logs raghim-backend</code></li>
+                                        <li data-translate="text.troubleshooting.t10">Vérifiez les connexions à la base de données</li>
+                                        <li data-translate="text.troubleshooting.t11">Vérifiez les limites de ressources (CPU/mémoire)</li>
+                                        <li data-translate="text.troubleshooting.t12">Redémarrez le service backend</li>
+                                        <li data-translate="text.troubleshooting.t13">Vérifiez la connectivité réseau entre les conteneurs</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="websocket-connection-failed" data-translate="troubleshooting.connection_issues.websocket_connection_failed">Connexion WebSocket Échouée</h3>
+                                <p><strong data-translate="text.troubleshooting.t14">Symptômes :</strong> <span data-translate="text.troubleshooting.l3">Le chat en direct ou les fonctions en temps réel ne fonctionnent pas</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t15">Vérifiez la connexion WebSocket du chat en direct dans l’onglet réseau de votre navigateur</li>
+                                        <li data-translate="text.troubleshooting.t16">Vérifiez la configuration du proxy dans Nginx</li>
+                                        <li data-translate="text.troubleshooting.t17">Recherchez les erreurs WebSocket dans la console du navigateur</li>
+                                        <li data-translate="text.troubleshooting.t18">Assurez-vous que le navigateur prend en charge WebSocket</li>
+                                        <li data-translate="text.troubleshooting.t19">Vérifiez que le pare-feu autorise les ports WebSocket</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card" id="connector-issues">
+<h3 id="connector-failures" data-translate="troubleshooting.r201.connectors.title">Échecs de connecteurs</h3>
+<p><span data-translate="troubleshooting.r201.connectors.symptoms">Symptômes : les flux utilisant des connecteurs externes échouent, expirent ou renvoient des erreurs</span></p>
+<div class="solution">
+<h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+<ul>
+<li data-translate="troubleshooting.r201.connectors.logs">Consultez les journaux : <code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=100 backend worker</code></li>
+<li data-translate="troubleshooting.r201.connectors.egress">Définissez <code>EGRESS_NETWORK=true</code> dans .env et relancez <code>./install.sh</code> pour ouvrir une route vers l’extérieur</li>
+<li data-translate="troubleshooting.r201.connectors.admin">Vérifiez qu’un administrateur de l’organisation a activé le connecteur dans les paramètres de sécurité</li>
+</ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="performance-issues">
+                        <h2 id="performance-issues-2" data-translate="troubleshooting.performance_issues.title">Problèmes de Performance</h2>
+                        
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+                                <h3 id="slow-ai-responses" data-translate="troubleshooting.performance_issues.slow_ai_responses">Réponses IA Lentes</h3>
+                                <p><strong data-translate="text.troubleshooting.t20">Symptômes :</strong> <span data-translate="text.troubleshooting.l4">Les réponses de l’IA prennent plus de 10 secondes</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="troubleshooting.r201.vllm_ps">Vérifiez que le conteneur vLLM fonctionne : <code>docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps</code></li>
+                                        <li data-translate="text.troubleshooting.t21">Vérifiez la disponibilité du GPU : <code>nvidia-smi</code></li>
+                                        <li data-translate="text.troubleshooting.t22">Réduisez la taille du modèle ou utilisez des modèles quantifiés</li>
+                                        <li data-translate="text.troubleshooting.t23">Diminuez <code>VLLM_MAX_MODEL_LEN</code> si vous n’avez pas besoin de contextes longs</li>
+                                        <li data-translate="text.troubleshooting.t24">Préchargez les modèles auto-hébergés avant de servir du trafic</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="high-memory-usage" data-translate="troubleshooting.performance_issues.high_memory_usage">Utilisation Mémoire Élevée</h3>
+                                <p><strong data-translate="text.troubleshooting.t25">Symptômes :</strong> <span data-translate="text.troubleshooting.l5">Le système manque de mémoire</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t26">Diminuez <code>CELERY_CONCURRENCY</code> : chaque processus worker de traitement des documents charge sa propre copie du modèle d’embedding (environ 2,5 Go)</li>
+                                        <li data-translate="troubleshooting.r201.smaller">Utilisez un <code>VLLM_MODEL</code> plus petit</li>
+                                        <li data-translate="text.troubleshooting.t27">Augmentez la RAM du système</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="slow-document-processing" data-translate="troubleshooting.performance_issues.slow_document_processing">Traitement Documents Lent</h3>
+                                <p><strong data-translate="text.troubleshooting.t28">Symptômes :</strong> <span data-translate="text.troubleshooting.l6">L’import et le traitement des documents sont trop longs</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t29">Vérifiez l’état du conteneur pgvector</li>
+                                        <li data-translate="text.troubleshooting.t30">Vérifiez que le modèle d’embedding est chargé</li>
+                                        <li data-translate="text.troubleshooting.t31">Utilisez des modèles d’embedding plus rapides</li>
+                                        <li data-translate="text.troubleshooting.t32">Vérifiez les performances d’E/S du disque</li>
+                                        <li data-translate="text.troubleshooting.t33">Optimisez la stratégie de découpage</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="deployment-issues">
+                        <h2 id="deployment-issues-2" data-translate="troubleshooting.deployment_issues.title">Problèmes de Déploiement</h2>
+                        
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+                                <h3 id="docker-compose-fails" data-translate="troubleshooting.deployment_issues.docker_compose_fails">Docker Compose Échoue</h3>
+                                <p><strong data-translate="text.troubleshooting.t34">Symptômes :</strong> <span data-translate="text.troubleshooting.l7">Les conteneurs ne démarrent pas ou s’arrêtent immédiatement</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t35">Vérifiez la version de Docker : <code>docker --version</code></li>
+                                        <li data-translate="troubleshooting.r201.cver">Vérifiez la version de Docker Compose : <code>docker compose version</code></li>
+                                        <li data-translate="text.troubleshooting.t36">Vérifiez l’espace disque disponible</li>
+                                        <li data-translate="troubleshooting.r201.clogs">Consultez les journaux : <code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs</code></li>
+                                        <li data-translate="text.troubleshooting.t37">Vérifiez les conflits de ports</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="image-pull-failed" data-translate="troubleshooting.deployment_issues.image_loading_failed">Échec du téléchargement de l'image</h3>
+                                <p><strong data-translate="text.troubleshooting.t38">Symptômes :</strong> <code>install.sh</code> <span data-translate="text.troubleshooting.l8">ou</span> <code>docker compose up</code> <span data-translate="text.troubleshooting.l9">échoue lors du téléchargement des images de conteneurs</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="troubleshooting.r201.hub">Vérifiez que le serveur peut joindre Docker Hub (requis à l’installation et à la mise à niveau, pas en fonctionnement)</li>
+                                        <li data-translate="text.troubleshooting.t39">Vérifiez l’espace disque disponible</li>
+                                        <li data-translate="troubleshooting.r201.pull">Relancez <code>docker compose -f docker-compose/docker-compose.yml --env-file .env pull</code></li>
+                                        <li data-translate="text.troubleshooting.t40">Vérifiez l’état du démon Docker</li>
+                                        <li data-translate="text.troubleshooting.t41">Redémarrez le service Docker si nécessaire</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="environment-configuration" data-translate="troubleshooting.deployment_issues.environment_configuration">Configuration Environnement</h3>
+                                <p><strong data-translate="text.troubleshooting.t42">Symptômes :</strong> <span data-translate="text.troubleshooting.l10">Les services démarrent mais se comportent de façon inattendue</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t43">Vérifiez la syntaxe du fichier .env</li>
+                                        <li data-translate="text.troubleshooting.t44">Vérifiez que toutes les variables requises sont définies</li>
+                                        <li data-translate="text.troubleshooting.t45">Vérifiez les valeurs et les formats des variables</li>
+                                        <li data-translate="text.troubleshooting.t46">Utilisez le programme d’installation interactif pour une configuration correcte</li>
+                                        <li data-translate="text.troubleshooting.t47">Consultez la documentation des variables d’environnement</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 data-translate="text.troubleshooting.t48" id="document-processing-stalled">Traitement des documents bloqué</h3>
+                                <p data-translate="text.troubleshooting.t49"><strong>Symptômes :</strong> Les documents importés restent indéfiniment à l’état « processing »</p>
+                                <div class="solution">
+                                    <h4 data-translate="text.troubleshooting.t50">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t51">Vérifiez le conteneur worker : <code>docker logs raghim-worker</code></li>
+                                        <li data-translate="text.troubleshooting.t52">Vérifiez que le worker est en cours d’exécution : <code>docker ps | grep raghim-worker</code></li>
+                                        <li data-translate="text.troubleshooting.t53">Vérifiez la connectivité du worker à Redis (Celery utilise Redis comme broker)</li>
+                                        <li data-translate="text.troubleshooting.t54">Redémarrez le worker : <code>docker restart raghim-worker</code></li>
+                                        <li data-translate="text.troubleshooting.t55">Vérifiez dans les journaux du worker que le modèle d’embedding est disponible</li>
+                                        <li data-translate="text.troubleshooting.t56">Vérifiez l’espace disque disponible : <code>df -h</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="database-issues">
+                        <h2 id="database-issues-2" data-translate="troubleshooting.database_issues.title">Problèmes de Base de Données</h2>
+                        
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+                                <h3 id="postgresql-connection-failed" data-translate="troubleshooting.database_issues.postgresql_connection_failed">Connexion PostgreSQL Échouée</h3>
+                                <p><strong data-translate="text.troubleshooting.t57">Symptômes :</strong> <span data-translate="text.troubleshooting.l11">Erreurs de connexion à la base de données dans les journaux</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t58">Vérifiez le conteneur PostgreSQL : <code>docker logs raghim-postgres</code></li>
+                                        <li data-translate="text.troubleshooting.t59">Vérifiez les identifiants de la base de données dans .env</li>
+                                        <li data-translate="text.troubleshooting.t60">Vérifiez l’initialisation de la base de données</li>
+                                        <li data-translate="text.troubleshooting.t61">Vérifiez la connectivité réseau</li>
+                                        <li data-translate="text.troubleshooting.t62">Vérifiez l’espace disque de la base de données</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="redis-connection-issues" data-translate="troubleshooting.database_issues.redis_connection_issues">Problèmes Connexion Redis</h3>
+                                <p><strong data-translate="text.troubleshooting.t63">Symptômes :</strong> <span data-translate="text.troubleshooting.l12">Les opérations de cache échouent</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t64">Vérifiez le conteneur Redis : <code>docker logs raghim-redis</code></li>
+                                        <li data-translate="text.troubleshooting.t65">Vérifiez la configuration du mot de passe Redis</li>
+                                        <li data-translate="text.troubleshooting.t66">Vérifiez l’utilisation de la mémoire par Redis</li>
+                                        <li data-translate="text.troubleshooting.t67">Redémarrez le conteneur Redis</li>
+                                        <li data-translate="text.troubleshooting.t68">Vérifiez les paramètres de persistance de Redis</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="pgvector-vector-search-issues" data-translate="troubleshooting.database_issues.pgvector_issues">Problèmes pgvector / recherche vectorielle</h3>
+                                <p><strong data-translate="text.troubleshooting.t69">Symptômes :</strong> <span data-translate="text.troubleshooting.l13">La recherche vectorielle ne fonctionne pas ou ne renvoie aucun résultat</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t70">pgvector s’exécute dans PostgreSQL — vérifiez : <code>docker logs raghim-postgres</code></li>
+                                        <li data-translate="text.troubleshooting.t71">Vérifiez que PostgreSQL est en bon état : <code>docker ps | grep raghim-postgres</code></li>
+                                        <li data-translate="text.troubleshooting.t72">Vérifiez que l’extension pgvector est installée : connectez-vous à la base de données et exécutez <code>SELECT * FROM pg_extension WHERE extname = 'vector';</code></li>
+                                        <li data-translate="text.troubleshooting.t73">Vérifiez que le modèle d’embedding est chargé et accessible</li>
+                                        <li data-translate="text.troubleshooting.t74">Vérifiez l’initialisation des collections dans les journaux du backend : <code>docker logs raghim-backend</code></li>
+                                        <li data-translate="text.troubleshooting.t75">Remarque : il n’y a pas de conteneur de base de données vectorielle distinct — pgvector fait partie du service PostgreSQL</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="gpu-issues">
+                        <h2 id="gpu-issues-2" data-translate="troubleshooting.gpu_issues.title">Problèmes GPU</h2>
+                        
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+<h3 id="model-server-keeps-restarting" data-translate="troubleshooting.r201.vllm.title">Le serveur de modèles redémarre en boucle</h3>
+<p><span data-translate="troubleshooting.r201.vllm.symptoms">Symptômes : le conteneur raghim-vllm redémarre et le backend ne devient jamais opérationnel</span></p>
+<div class="solution">
+<h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+<ul>
+<li data-translate="troubleshooting.r201.vllm.logs">Lisez le journal : <code>docker logs raghim-vllm --tail 50</code></li>
+<li data-translate="troubleshooting.r201.vllm.weights">Modèle introuvable : chargez les poids de <code>VLLM_MODEL</code> dans le volume <code>vllm_models</code> (guide de déploiement)</li>
+</ul>
+</div>
+</div>
+
+                            <div class="issue-card">
+                                <h3 id="gpu-not-detected" data-translate="troubleshooting.gpu_issues.gpu_not_detected">GPU Non Détecté</h3>
+                                <p><strong data-translate="text.troubleshooting.t76">Symptômes :</strong> <span data-translate="text.troubleshooting.l14">Le système bascule sur le processeur</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t77">Installez le runtime NVIDIA Docker</li>
+                                        <li data-translate="text.troubleshooting.t78">Vérifiez la disponibilité du GPU : <code>nvidia-smi</code></li>
+                                        <li data-translate="text.troubleshooting.t79">Vérifiez l’installation de CUDA</li>
+                                        <li data-translate="text.troubleshooting.t80">Vérifiez <code>VLLM_BASE_URL</code> dans .env</li>
+                                        <li data-translate="troubleshooting.r201.cuda">Vérifiez le support GPU de Docker : <code>docker run --rm --gpus all nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="gpu-memory-issues" data-translate="troubleshooting.gpu_issues.gpu_memory_issues">Problèmes Mémoire GPU</h3>
+                                <p><strong data-translate="text.troubleshooting.t81">Symptômes :</strong> <span data-translate="text.troubleshooting.l15">Erreurs de mémoire CUDA insuffisante</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t82">Diminuez <code>VLLM_GPU_MEMORY_UTILIZATION</code> ou <code>VLLM_MAX_MODEL_LEN</code></li>
+                                        <li data-translate="text.troubleshooting.t83">Utilisez un <code>VLLM_MODEL</code> plus petit ou quantifié</li>
+                                        <li data-translate="text.troubleshooting.t84">Vérifiez l’utilisation de la mémoire GPU : <code>nvidia-smi</code></li>
+                                        <li data-translate="text.troubleshooting.t85">Redémarrez les conteneurs pour libérer la mémoire GPU</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="self-hosted-inference-service-not-starting" data-translate="troubleshooting.gpu_issues.external_gpu_connection">Le service d'inférence auto-hébergé ne démarre pas</h3>
+                                <p><strong data-translate="text.troubleshooting.t86">Symptômes :</strong> <span data-translate="text.troubleshooting.l16">Service LLM auto-hébergé inaccessible après activation du profil GPU</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="troubleshooting.r201.gpups">Vérifiez que le profil GPU fonctionne : <code>docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps</code></li>
+                                        <li data-translate="text.troubleshooting.t87">Vérifiez que le runtime NVIDIA Docker est installé et détecté</li>
+                                        <li data-translate="text.troubleshooting.t88">Vérifiez les paramètres du pare-feu</li>
+                                        <li data-translate="text.troubleshooting.t89">Vérifiez que <code>VLLM_BASE_URL</code> dans <code>.env</code> pointe vers le service vLLM</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="authentication-issues">
+                        <h2 id="authentication-issues-2" data-translate="troubleshooting.authentication_issues.title">Problèmes d'Authentification</h2>
+                        
+                        <div class="troubleshooting-grid">
+                            <div class="issue-card">
+                                <h3 id="login-failed" data-translate="troubleshooting.authentication_issues.login_failed">Connexion Échouée</h3>
+                                <p><strong data-translate="text.troubleshooting.t90">Symptômes :</strong> <span data-translate="text.troubleshooting.l17">Impossible de se connecter avec des identifiants valides</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t91">Vérifiez l’état du compte utilisateur dans la base de données</li>
+                                        <li data-translate="text.troubleshooting.t92">Vérifiez le hachage des mots de passe</li>
+                                        <li data-translate="text.troubleshooting.t93">Vérifiez la configuration du secret JWT</li>
+                                        <li data-translate="text.troubleshooting.t94">Consultez les journaux d’authentification</li>
+                                        <li data-translate="text.troubleshooting.t95">Réinitialisez le mot de passe de l’utilisateur si nécessaire</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="token-expired" data-translate="troubleshooting.authentication_issues.token_expired">Token Expiré</h3>
+                                <p><strong data-translate="text.troubleshooting.t96">Symptômes :</strong> <span data-translate="text.troubleshooting.l18">Erreurs « Token expired »</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t97">Vérifiez les paramètres d’expiration JWT</li>
+                                        <li data-translate="troubleshooting.r201.relogin">Reconnectez-vous (les sessions ne sont pas renouvelées)</li>
+                                        <li data-translate="text.troubleshooting.t98">Vérifiez la synchronisation de l’horloge système</li>
+                                        <li data-translate="text.troubleshooting.t99">Vérifiez la cohérence de la clé secrète JWT</li>
+                                        <li data-translate="troubleshooting.r201.timeout">Vérifiez la durée de session de l’organisation</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 id="permission-denied" data-translate="troubleshooting.authentication_issues.permission_denied">Permission Refusée</h3>
+                                <p><strong data-translate="text.troubleshooting.t100">Symptômes :</strong> <span data-translate="text.troubleshooting.l19">Accès refusé à des utilisateurs valides</span></p>
+                                <div class="solution">
+                                    <h4 data-translate="troubleshooting.solutions">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="text.troubleshooting.t101">Vérifiez le rôle et les autorisations de l’utilisateur</li>
+                                        <li data-translate="text.troubleshooting.t102">Vérifiez l’appartenance à l’organisation</li>
+                                        <li data-translate="text.troubleshooting.t103">Vérifiez les politiques d’accès aux ressources</li>
+                                        <li data-translate="text.troubleshooting.t104">Passez en revue la configuration RBAC</li>
+                                        <li data-translate="text.troubleshooting.t105">Mettez à jour les autorisations de l’utilisateur si nécessaire</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="issue-card">
+                                <h3 data-translate="text.troubleshooting.t106" id="sso-login-failed">Échec de la connexion SSO</h3>
+                                <p data-translate="text.troubleshooting.t107"><strong>Symptômes :</strong> Les redirections de connexion OIDC échouent, renvoient des erreurs ou reviennent en boucle à la page de connexion</p>
+                                <div class="solution">
+                                    <h4 data-translate="text.troubleshooting.t108">Solutions :</h4>
+                                    <ul>
+                                        <li data-translate="troubleshooting.r201.sso">Vérifiez <code>SSO_ENABLED=true</code> dans .env et que le domaine de l’utilisateur figure dans <code>SSO_ALLOWED_EMAIL_DOMAINS</code> (vide, tout compte de votre fournisseur d’identité est accepté)</li>
+                                        <li data-translate="text.troubleshooting.t109">Vérifiez que <code>SSO_OIDC_DISCOVERY_URL</code> est accessible depuis l’intérieur du conteneur backend</li>
+                                        <li data-translate="text.troubleshooting.t110">Confirmez que <code>SSO_CLIENT_ID</code> et <code>SSO_CLIENT_SECRET</code> correspondent aux paramètres de votre fournisseur d’identité</li>
+                                        <li data-translate="text.troubleshooting.t111">Assurez-vous que l’URI de redirection enregistrée dans votre IdP correspond à la route de rappel SSO de la plateforme</li>
+                                        <li data-translate="text.troubleshooting.t112">Recherchez les erreurs OIDC dans les journaux du backend : <code>docker logs raghim-backend</code></li>
+                                        <li data-translate="text.troubleshooting.t113">Vérifiez que votre IdP est accessible depuis le réseau du serveur (non bloqué par un pare-feu)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="diagnostic-tools">
+                        <h2 id="diagnostic-tools-2" data-translate="troubleshooting.diagnostic_tools.title">Outils de Diagnostic</h2>
+                        <p data-translate="troubleshooting.diagnostic_tools.subtitle">Utilisez ces outils intégrés pour diagnostiquer et résoudre les problèmes :</p>
+                        <div class="verification-steps">
+                            <div class="verification-step">
+                                <h3 id="health-check-script" data-translate="troubleshooting.diagnostic_tools.health_check_script">Script Vérification Santé</h3>
+                                <div class="code-block">
+                                    <pre><code># Run comprehensive health check
+./scripts/health_check.sh</code></pre>
+                                </div>
+                                <p data-translate="troubleshooting.diagnostic_tools.health_check_script_desc">Vérifie tous les services, endpoints et fournit des informations de statut.</p>
+                            </div>
+
+                            <div class="verification-step">
+<h3 id="manual-backup" data-translate="troubleshooting.r201.tools.backup">Sauvegarde manuelle</h3>
+<div class="code-block">
+<pre><code>./scripts/backup_now.sh</code></pre>
+</div>
+</div>
+<div class="verification-step">
+<h3 id="export-a-backup" data-translate="troubleshooting.r201.tools.export">Exporter une sauvegarde</h3>
+<div class="code-block">
+<pre><code>./scripts/export_backup.sh --list
+./scripts/export_backup.sh &lt;destination-folder&gt;</code></pre>
+</div>
+</div>
+<div class="verification-step">
+<h3 id="service-logs" data-translate="troubleshooting.r201.tools.logs">Journaux des services</h3>
+<div class="code-block">
+<pre><code>./scripts/logs.sh backend --errors</code></pre>
+</div>
+</div>
+</div>
+
+                        <div class="info-box">
+                            <strong data-translate="troubleshooting.diagnostic_tools.tip_label">Conseil :</strong> <span data-translate="troubleshooting.diagnostic_tools.tip_text">Exécutez les outils de diagnostic régulièrement pour identifier les problèmes potentiels avant qu'ils ne deviennent problématiques. Tous les outils fournissent une sortie détaillée et des recommandations pour la résolution.</span>
+                        </div>
+                    </section>
+
+                    <section id="getting-help">
+                        <h2 id="getting-additional-help" data-translate="troubleshooting.getting_help.title">Obtenir de l'Aide Supplémentaire</h2>
+                        <p data-translate="troubleshooting.getting_help.subtitle">Si vous rencontrez encore des problèmes après avoir essayé les solutions ci-dessus :</p>
+
+                        <div class="support-options">
+                            <div class="support-card">
+                                <h3 id="enterprise-support" data-translate="troubleshooting.getting_help.enterprise_support">Support Entreprise</h3>
+                                <p data-translate="troubleshooting.getting_help.enterprise_support_desc">Pour les clients Entreprise avec contrats de support actifs :</p>
+                                <ul>
+                                    <li data-translate="troubleshooting.getting_help.enterprise_support_email">Email : contact@raghim.com</li>
+                                    <li data-translate="troubleshooting.getting_help.enterprise_support_priority">Support technique prioritaire</li>
+                                    <li data-translate="troubleshooting.getting_help.enterprise_support_engineering">Accès direct à l'équipe d'ingénierie</li>
+                                    <li data-translate="troubleshooting.getting_help.enterprise_support_custom">Solutions et configurations personnalisées</li>
+                                </ul>
+                            </div>
+
+                            <div class="support-card">
+                                <h3 id="documentation-resources" data-translate="troubleshooting.getting_help.documentation_resources">Ressources Documentation</h3>
+                                <p data-translate="troubleshooting.getting_help.documentation_resources_desc">Ressources supplémentaires pour le dépannage :</p>
+                                <ul>
+                                    <li><a href="deployment-guide.html" data-translate="troubleshooting.getting_help.deployment_guide">Guide de Déploiement</a></li>
+                                    <li><a href="api-reference.html" data-translate="troubleshooting.getting_help.api_reference">Référence API</a></li>
+                                    <li><a href="security-guide.html" data-translate="troubleshooting.getting_help.security_guide">Guide de Sécurité</a></li>
+                                    <li data-translate="troubleshooting.getting_help.error_code_reference">Référence codes d'erreur</li>
+                                </ul>
+                            </div>
+
+                            <div class="support-card">
+                                <h3 id="community-support" data-translate="troubleshooting.getting_help.community_support">Support Communauté</h3>
+                                <p data-translate="troubleshooting.getting_help.community_support_desc">Pour questions générales et aide communautaire :</p>
+                                <ul>
+                                    <li data-translate="troubleshooting.getting_help.github_issues">Issues GitHub (pour documentation)</li>
+                                    <li data-translate="troubleshooting.getting_help.enterprise_community">Communauté utilisateurs Entreprise</li>
+                                    <li data-translate="troubleshooting.getting_help.best_practices">Partage de bonnes pratiques</li>
+                                    <li data-translate="troubleshooting.getting_help.feature_requests">Demandes de fonctionnalités</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="best-practices.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.best_practices">Meilleures Pratiques</strong></a><span></span></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

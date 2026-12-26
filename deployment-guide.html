@@ -14,6 +14,12 @@
     <meta property="og:description" content="Enterprise deployment guide for Raghim AI Enterprise Agent Platform - offline and cloud deployment options">
     <meta property="og:url" content="https://doc.raghim.com/deployment-guide.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/deployment-guide.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/deployment-guide.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/deployment-guide.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Deployment Guide - Raghim AI Enterprise Agent Platform", "headline": "Deployment Guide - Raghim AI Enterprise Agent Platform", "description": "Enterprise deployment guide for Raghim AI Enterprise Agent Platform - offline and cloud deployment options", "inLanguage": "en", "url": "https://doc.raghim.com/deployment-guide.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Self-host"}, {"@type": "ListItem", "position": 3, "name": "Deployment Guide - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/deployment-guide.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -21,7 +27,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text">Raghim AI Enterprise</span>
+                    <span data-translate="text.deployment_guide.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -72,13 +78,13 @@
                 <p class="page-subtitle" data-translate="deployment_guide.header.subtitle">Enterprise guide for deploying Raghim AI Enterprise Agent Platform</p>
             </div>
 
-            <div class="info-box" style="margin-top:1.5rem;">
+            <div data-translate="text.deployment_guide.t2" class="info-box" style="margin-top:1.5rem;">
                             <strong>Deployment Flow:</strong> Choose deployment mode -> Configure env -> Deploy -> Verify health -> Run rollback/fix playbook.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="deployment_guide.toc.title">Table of Contents</h3>
+                    <h3 id="table-of-contents" data-translate="deployment_guide.toc.title">Table of Contents</h3>
                     <ul class="toc">
                         <li><a href="#prerequisites" data-translate="deployment_guide.toc.prerequisites">Prerequisites</a></li>
                         <li><a href="#architecture" data-translate="deployment_guide.toc.architecture">System Architecture</a></li>
@@ -96,33 +102,33 @@
 
                 <div class="content">
                     <section id="prerequisites">
-                        <h2 data-translate="deployment_guide.prerequisites.title">Prerequisites</h2>
+                        <h2 id="prerequisites-2" data-translate="deployment_guide.prerequisites.title">Prerequisites</h2>
                         <div class="prerequisites-grid">
                             <div class="prereq-card">
-                                <h3 data-translate="deployment_guide.prerequisites.system_requirements">System Requirements</h3>
+                                <h3 id="system-requirements" data-translate="deployment_guide.prerequisites.system_requirements">System Requirements</h3>
                                 <ul>
-                                    <li data-translate="deployment_guide.prerequisites.items.os"><strong>OS:</strong> 64-bit Linux with Docker (a recent Ubuntu or Debian is recommended)</li>
-                                    <li data-translate="deployment_guide.prerequisites.items.ram"><strong>RAM:</strong> 16GB minimum, 32GB+ recommended</li>
+                                    <li><strong data-translate="text.deployment_guide.t3">OS:</strong> <span data-translate="text.deployment_guide.l1">64-bit Linux with Docker (a recent Ubuntu or Debian is recommended)</span></li>
+                                    <li><strong data-translate="text.deployment_guide.t4">RAM:</strong> <span data-translate="text.deployment_guide.l2">16GB minimum, 32GB+ recommended</span></li>
                                     <li data-translate="deployment_guide.prerequisites.items.storage">Storage: 100GB+ free disk space (application images about 30 GB; the vLLM image and model weights, 8–50 GB depending on the model, come on top)</li>
-                                    <li data-translate="deployment_guide.prerequisites.items.cpu"><strong>CPU:</strong> 4 cores minimum, 8 cores recommended</li>
-                                    <li data-translate="deployment_guide.prerequisites.items.gpu"><strong>GPU / VRAM:</strong> NVIDIA GPU with CUDA support for the language model, on this host or on another server of your network. 24 GB+ VRAM recommended; 8 GB minimum for small quantised models. Raghim runs open models on your own vLLM server; it does not use cloud model providers.</li>
+                                    <li><strong data-translate="text.deployment_guide.t5">CPU:</strong> <span data-translate="text.deployment_guide.l3">4 cores minimum, 8 cores recommended</span></li>
+                                    <li><strong data-translate="text.deployment_guide.t6">GPU / VRAM:</strong> <span data-translate="text.deployment_guide.l4">NVIDIA GPU with CUDA support for the language model, on this host or on another server of your network. 24 GB+ VRAM recommended; 8 GB minimum for small quantised models. Raghim runs open models on your own vLLM server; it does not use cloud model providers.</span></li>
                                 </ul>
                             </div>
 
                             <div class="prereq-card">
-                                <h3 data-translate="deployment_guide.prerequisites.software_requirements">Software Requirements</h3>
+                                <h3 id="software-requirements" data-translate="deployment_guide.prerequisites.software_requirements">Software Requirements</h3>
                                 <ul>
-                                    <li data-translate="deployment_guide.prerequisites.software.docker"><strong>Docker:</strong> 20.10+</li>
-                                    <li data-translate="deployment_guide.prerequisites.software.compose"><strong>Docker Compose:</strong> 2.0+</li>
-                                    <li data-translate="deployment_guide.prerequisites.software.python"><strong>Tools:</strong> bash, openssl, curl and python3 (used by the install and upgrade scripts)</li>
-                                    <li data-translate="deployment_guide.prerequisites.software.git"><strong>Registry access:</strong> the host must reach Docker Hub to pull images at install and upgrade</li>
+                                    <li data-translate="deployment_guide.prerequisites.software.docker"><strong data-translate="text.deployment_guide.t7">Docker:</strong> 20.10+</li>
+                                    <li data-translate="deployment_guide.prerequisites.software.compose"><strong data-translate="text.deployment_guide.t8">Docker Compose:</strong> 2.0+</li>
+                                    <li><strong data-translate="text.deployment_guide.t9">Tools:</strong> <span data-translate="text.deployment_guide.l5">bash, openssl, curl and python3 (used by the install and upgrade scripts)</span></li>
+                                    <li><strong data-translate="text.deployment_guide.t10">Registry access:</strong> <span data-translate="text.deployment_guide.l6">the host must reach Docker Hub to pull images at install and upgrade</span></li>
                                 </ul>
                             </div>
                         </div>
                     </section>
 
                     <section id="architecture">
-                        <h2 data-translate="deployment_guide.architecture.title">System Architecture</h2>
+                        <h2 id="system-architecture" data-translate="deployment_guide.architecture.title">System Architecture</h2>
                         <p data-translate="deployment_guide.architecture.subtitle">Understanding the Raghim AI Enterprise system architecture for optimal deployment.</p>
                         
                         <div class="architecture-diagram">
@@ -205,28 +211,28 @@
                         </div>
                         
                         <div class="integration-section">
-                            <h3 data-translate="deployment_guide.architecture.overview.title">Architecture Overview</h3>
+                            <h3 id="architecture-overview" data-translate="deployment_guide.architecture.overview.title">Architecture Overview</h3>
                             <ul>
-                                <li data-translate="deployment_guide.architecture.overview.frontend"><strong>Frontend Layer:</strong> React application with Nginx proxy</li>
-                                <li data-translate="deployment_guide.architecture.overview.backend"><strong>Backend Layer:</strong> FastAPI-based Python application</li>
-                                <li data-translate="deployment_guide.architecture.overview.database"><strong>Database Layer:</strong> PostgreSQL + Redis + pgvector</li>
+                                <li><strong data-translate="text.deployment_guide.t11">Frontend Layer:</strong> <span data-translate="text.deployment_guide.l7">React application with Nginx proxy</span></li>
+                                <li><strong data-translate="text.deployment_guide.t12">Backend Layer:</strong> <span data-translate="text.deployment_guide.l8">FastAPI-based Python application</span></li>
+                                <li><strong data-translate="text.deployment_guide.t13">Database Layer:</strong> <span data-translate="text.deployment_guide.l9">PostgreSQL + Redis + pgvector</span></li>
                                 <li data-translate="deployment_guide.architecture.overview.ai">AI Layer: open models served by vLLM on your own GPU</li>
-                                <li data-translate="deployment_guide.architecture.overview.security"><strong>Security Layer:</strong> Multi-layered security with encryption and access controls</li>
+                                <li><strong data-translate="text.deployment_guide.t14">Security Layer:</strong> <span data-translate="text.deployment_guide.l10">Multi-layered security with encryption and access controls</span></li>
                             </ul>
                         </div>
                     </section>
 
                     <section id="offline-deployment">
-                        <h2 data-translate="deployment_guide.offline.title">Package Deployment</h2>
+                        <h2 id="package-deployment" data-translate="deployment_guide.offline.title">Package Deployment</h2>
                         <p data-translate="deployment_guide.offline.subtitle">A self-contained deployment package — a Docker Compose configuration plus a small set of install/operations scripts.</p>
 
                         <div class="deployment-steps">
                             <div class="step">
                                 <div class="step-number">1</div>
                                 <div class="step-content">
-                                    <h3 data-translate="deployment_guide.offline.steps.download.title">Download Package</h3>
+                                    <h3 id="download-package" data-translate="deployment_guide.offline.steps.download.title">Download Package</h3>
                                     <p data-translate="deployment_guide.offline.steps.download.desc">After activating your license, download the latest package from downloads.raghim.com:</p>
-                                    <p data-translate="common.download_package" class="latest-download"><a class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Download raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
+                                    <p data-translate="common.download_package" class="latest-download"><a data-translate="text.deployment_guide.t15" class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Download raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
                                     <div class="code-block">
                                         <pre><code># Extract the package
 unzip raghim-enterprise-2.0.1.zip
@@ -238,7 +244,7 @@ cd raghim-enterprise-2.0.1</code></pre>
                             <div class="step">
 <div class="step-number">2</div>
 <div class="step-content">
-<h3 data-translate="deployment_guide.offline.steps.weights.title">Load the Model Weights (GPU hosts)</h3>
+<h3 id="load-the-model-weights-gpu-hosts" data-translate="deployment_guide.offline.steps.weights.title">Load the Model Weights (GPU hosts)</h3>
 <p data-translate="deployment_guide.offline.steps.weights.desc">The installer never downloads models, and the model server does not start without them. Create <code>.env</code> first, check <code>VLLM_MODEL</code> in it, then copy that model in Hugging Face cache format into the <code>vllm_models</code> volume. Do the same for <code>VLLM_TRAINING_MODEL</code> if you will train models. The embedding model is already built into the application image.</p>
 <div class="code-block">
 <pre><code>./install.sh --write-env-only          # writes .env, starts nothing
@@ -258,7 +264,7 @@ docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine
 <div class="step">
 <div class="step-number">3</div>
                                 <div class="step-content">
-                                    <h3 data-translate="deployment_guide.offline.steps.installer.title">Run the Installer</h3>
+                                    <h3 id="run-the-installer" data-translate="deployment_guide.offline.steps.installer.title">Run the Installer</h3>
                                     <p data-translate="deployment_guide.offline.steps.installer.desc">Run <code>install.sh</code>, which auto-detects your network configuration, generates a secure <code>.env</code> with generated secrets, pulls the required container images, and starts the stack.</p>
                                     <div class="code-block">
                                         <pre><code>./install.sh</code></pre>
@@ -272,7 +278,7 @@ docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine
                             <div class="step">
                                 <div class="step-number">4</div>
                                 <div class="step-content">
-                                    <h3 data-translate="deployment_guide.offline.steps.noninteractive.title">Automated / CI Deployment</h3>
+                                    <h3 id="automated-ci-deployment" data-translate="deployment_guide.offline.steps.noninteractive.title">Automated / CI Deployment</h3>
                                     <p data-translate="deployment_guide.offline.steps.noninteractive.desc">For CI/CD or unattended environments, set your configuration via environment variables before running — the same script skips interactive prompts when it detects a non-interactive shell.</p>
                                     <div class="code-block">
                                         <pre><code># Automated deployment (non-interactive)
@@ -287,7 +293,7 @@ docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine
                     </section>
 
                     <section id="upgrade">
-<h2 data-translate="deployment_guide.upgrade.title">Upgrade</h2>
+<h2 id="upgrade-2" data-translate="deployment_guide.upgrade.title">Upgrade</h2>
 <p data-translate="deployment_guide.upgrade.desc">Back up the database, then run the upgrade script from the release folder with the version you want. It pulls the new images, restarts the stack and waits for the backend; database migrations run on startup.</p>
 <div class="code-block">
 <pre><code>./scripts/backup_now.sh
@@ -296,11 +302,11 @@ docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine
 </section>
 
 <section id="licensing">
-                        <h2 data-translate="deployment_guide.licensing.title">Licensing &amp; Activation</h2>
+                        <h2 id="licensing-activation" data-translate="deployment_guide.licensing.title">Licensing &amp; Activation</h2>
                         <p data-translate="deployment_guide.licensing.subtitle">A new deployment starts in a time-limited evaluation trial; a previously-activated license that lapses gets a separate renewal grace period. The application requires an activated license once its trial or grace window ends.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="deployment_guide.licensing.how.title">How It Works</h3>
+                            <h3 id="how-it-works" data-translate="deployment_guide.licensing.how.title">How It Works</h3>
                             <ul>
                                 <li data-translate="deployment_guide.licensing.how.trial">A brand-new, never-activated deployment runs on a short evaluation trial with no configuration required — once it ends without an activated license, the application requires activation before it will continue serving requests.</li>
                                 <li data-translate="deployment_guide.licensing.how.expiry">A deployment that was previously activated and whose license has since lapsed gets a separate, short renewal grace period instead of a new trial.</li>
@@ -309,13 +315,13 @@ docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="deployment_guide.licensing.get.title">Getting a License</h3>
-                            <p data-translate="deployment_guide.licensing.get.desc">Activate or purchase a license at <a href="https://www.raghim.com/login">raghim.com</a>, or contact <a href="mailto:sales@raghim.com">sales@raghim.com</a>. The admin dashboard shows your current license status and remaining trial/grace time at any point.</p>
+                            <h3 id="getting-a-license" data-translate="deployment_guide.licensing.get.title">Getting a License</h3>
+                            <p><span data-translate="text.deployment_guide.l11">Activate or purchase a license at</span> <a data-translate="text.deployment_guide.t16" href="https://www.raghim.com/login">raghim.com</a><span data-translate="text.deployment_guide.l12">, or contact</span> <a data-translate="text.deployment_guide.t17" href="mailto:sales@raghim.com">sales@raghim.com</a><span data-translate="text.deployment_guide.l13">. The admin dashboard shows your current license status and remaining trial/grace time at any point.</span></p>
                         </div>
                     </section>
 
                     <section id="network">
-                        <h2 data-translate="deployment_guide.network.title">Network &amp; Connectors</h2>
+                        <h2 id="network-connectors" data-translate="deployment_guide.network.title">Network &amp; Connectors</h2>
                         <p data-translate="deployment_guide.network.intro">The self-hosted release needs no internet connection at runtime. Installing and upgrading need access to Docker Hub to pull images, and on apt-based GPU hosts the installer may install the NVIDIA Container Toolkit. The application runs on an internal Docker network with no route out, and outside addresses are refused in the code as well.</p>
                         <div class="prereq-card">
                         <ul>
@@ -328,12 +334,12 @@ docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine
                     </section>
 
                     <section id="cloud-deployment">
-                        <h2 data-translate="deployment_guide.cloud.title">Cloud Deployment</h2>
+                        <h2 id="cloud-deployment-2" data-translate="deployment_guide.cloud.title">Cloud Deployment</h2>
                         <p data-translate="deployment_guide.cloud.subtitle">Deploy on cloud platforms with external GPU support for enhanced performance.</p>
 
                         <div class="cloud-options">
                             <div class="cloud-card">
-                                <h3 data-translate="deployment_guide.cloud.vastai.title">Self-Hosted GPU Deployment</h3>
+                                <h3 id="self-hosted-gpu-deployment" data-translate="deployment_guide.cloud.vastai.title">Self-Hosted GPU Deployment</h3>
                                 <div class="deployment-steps">
                                     <div class="step">
                                         <div class="step-number">1</div>
@@ -365,11 +371,11 @@ docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-com
                     </section>
 
                     <section id="configuration">
-                        <h2 data-translate="deployment_guide.configuration.title">Configuration</h2>
+                        <h2 id="configuration-2" data-translate="deployment_guide.configuration.title">Configuration</h2>
                         <p data-translate="deployment_guide.configuration.subtitle">Configure your deployment using environment variables and configuration files.</p>
 
                         <div class="config-section">
-                            <h3 data-translate="deployment_guide.configuration.env.title">Environment Variables</h3>
+                            <h3 id="environment-variables" data-translate="deployment_guide.configuration.env.title">Environment Variables</h3>
                             <div class="config-table">
                                 <table>
                                     <thead>
@@ -421,7 +427,7 @@ docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-com
                         </div>
 
                         <div class="config-section">
-                            <h3 data-translate="deployment_guide.configuration.models.title">Model Configuration</h3>
+                            <h3 id="model-configuration" data-translate="deployment_guide.configuration.models.title">Model Configuration</h3>
                             <div class="code-block">
                                 <pre><code># Models (override in .env)
 # The embedding model is bundled in the image and loaded offline
@@ -438,7 +444,7 @@ VLLM_GPU_MEMORY_UTILIZATION=0.90</code></pre>
 
                     
                     <section id="copy-tested-commands">
-<h2 data-translate="deployment_guide.manual.title">Manual Compose Commands</h2>
+<h2 id="manual-compose-commands" data-translate="deployment_guide.manual.title">Manual Compose Commands</h2>
 <p data-translate="deployment_guide.manual.desc">Use <code>./install.sh</code> to install. For day-to-day work, run these from the release folder. On GPU hosts add <code>-f docker-compose/docker-compose.gpu.yml --profile gpu</code>; when <code>EGRESS_NETWORK=true</code> add <code>-f docker-compose/docker-compose.connectors.yml</code> to any <code>up</code> command.</p>
 <div class="code-block">
 <pre><code># Start or update the stack
@@ -454,11 +460,11 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f back
 </section>
 
                     <section id="optional-services">
-                        <h2>Optional &amp; Bundled Services</h2>
+                        <h2 data-translate="text.deployment_guide.t18" id="optional-bundled-services">Optional &amp; Bundled Services</h2>
 
                         <div class="integration-section">
-                            <h3>Monitoring Stack</h3>
-                            <p>The deployment package includes an optional monitoring stack (Prometheus, Grafana, and metric exporters) that can be enabled via a Docker Compose profile. These services are disabled by default to conserve resources on smaller deployments.</p>
+                            <h3 data-translate="text.deployment_guide.t19" id="monitoring-stack">Monitoring Stack</h3>
+                            <p data-translate="text.deployment_guide.t20">The deployment package includes an optional monitoring stack (Prometheus, Grafana, and metric exporters) that can be enabled via a Docker Compose profile. These services are disabled by default to conserve resources on smaller deployments.</p>
                             <div class="code-block">
                                 <pre><code># Enable monitoring stack (Prometheus + Grafana + exporters)
 docker compose -f docker-compose/docker-compose.yml --env-file .env --profile monitoring up -d
@@ -466,13 +472,13 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env --profile mo
 # Check monitoring services
 docker ps | grep -E "raghim-prometheus|raghim-grafana"</code></pre>
                             </div>
-                            <div class="info-box">
+                            <div data-translate="text.deployment_guide.t21" class="info-box">
                                 <strong>Resource note:</strong> The monitoring stack adds approximately 2–4 GB RAM overhead. Ensure your host has sufficient capacity before enabling.
                             </div>
                         </div>
 
                         <div class="integration-section">
-<h3 data-translate="deployment_guide.connectors.title">Connectors</h3>
+<h3 id="connectors" data-translate="deployment_guide.connectors.title">Connectors</h3>
 <p data-translate="deployment_guide.connectors.desc">Connectors run inside the backend; there are no separate connector containers. Settings are managed in the app. If a connector fails, check the backend and worker logs.</p>
 <div class="code-block">
 <pre><code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=50 backend worker</code></pre>
@@ -481,12 +487,12 @@ docker ps | grep -E "raghim-prometheus|raghim-grafana"</code></pre>
                     </section>
 
                     <section id="verification">
-                        <h2 data-translate="deployment_guide.verification.title">Deployment Verification</h2>
+                        <h2 id="deployment-verification" data-translate="deployment_guide.verification.title">Deployment Verification</h2>
                         <p data-translate="deployment_guide.verification.subtitle">Verify your deployment is working correctly using the provided health checks.</p>
 
                         <div class="verification-steps">
                             <div class="verification-step">
-                                <h3 data-translate="deployment_guide.verification.health.title">Health Check</h3>
+                                <h3 id="health-check" data-translate="deployment_guide.verification.health.title">Health Check</h3>
                                 <div class="code-block">
                                     <pre><code># Run comprehensive health check
 ./scripts/health_check.sh</code></pre>
@@ -495,7 +501,7 @@ docker ps | grep -E "raghim-prometheus|raghim-grafana"</code></pre>
                             </div>
 
                             <div class="verification-step">
-                                <h3 data-translate="deployment_guide.verification.status.title">Service Status</h3>
+                                <h3 id="service-status" data-translate="deployment_guide.verification.status.title">Service Status</h3>
                                 <div class="code-block">
                                     <pre><code># Check running containers
 docker compose -f docker-compose/docker-compose.yml --env-file .env ps
@@ -506,7 +512,7 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                             </div>
 
                             <div class="verification-step">
-                                <h3 data-translate="deployment_guide.verification.urls.title">Access URLs</h3>
+                                <h3 id="access-urls" data-translate="deployment_guide.verification.urls.title">Access URLs</h3>
                                 <div class="url-list">
                                     <div class="url-item">
                                         <strong data-translate="deployment_guide.verification.urls.frontend.label">Frontend:</strong> <code>https://&lt;app-domain&gt;</code>
@@ -526,10 +532,10 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                     </section>
 
                     <section id="troubleshooting">
-                        <h2 data-translate="deployment_guide.troubleshooting.title">Common Issues</h2>
+                        <h2 id="common-issues" data-translate="deployment_guide.troubleshooting.title">Common Issues</h2>
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-                                <h3 data-translate="deployment_guide.troubleshooting.connection.title">Connection Refused</h3>
+                                <h3 id="connection-refused" data-translate="deployment_guide.troubleshooting.connection.title">Connection Refused</h3>
                                 <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptoms:</strong> <span data-translate="deployment_guide.troubleshooting.connection.symptoms">"This site can't be reached" or "ERR_CONNECTION_REFUSED"</span></p>
                                 <div class="solution">
                                     <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions:</h4>
@@ -543,7 +549,7 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="deployment_guide.troubleshooting.gpu.title">GPU Not Detected</h3>
+                                <h3 id="gpu-not-detected" data-translate="deployment_guide.troubleshooting.gpu.title">GPU Not Detected</h3>
                                 <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptoms:</strong> <span data-translate="deployment_guide.troubleshooting.gpu.symptoms">Slow AI responses, GPU not utilized</span></p>
                                 <div class="solution">
                                     <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions:</h4>
@@ -557,7 +563,7 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="deployment_guide.troubleshooting.memory.title">Memory Issues</h3>
+                                <h3 id="memory-issues" data-translate="deployment_guide.troubleshooting.memory.title">Memory Issues</h3>
                                 <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptoms:</strong> <span data-translate="deployment_guide.troubleshooting.memory.symptoms">Out of memory errors, slow performance</span></p>
                                 <div class="solution">
                                     <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions:</h4>
@@ -571,7 +577,7 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="deployment_guide.troubleshooting.db.title">Database Connection</h3>
+                                <h3 id="database-connection" data-translate="deployment_guide.troubleshooting.db.title">Database Connection</h3>
                                 <p><strong data-translate="deployment_guide.troubleshooting.symptoms">Symptoms:</strong> <span data-translate="deployment_guide.troubleshooting.db.symptoms">Database connection errors or vector search failures</span></p>
                                 <div class="solution">
                                     <h4 data-translate="deployment_guide.troubleshooting.solutions">Solutions:</h4>
@@ -580,7 +586,7 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                                         <li data-translate="deployment_guide.troubleshooting.db.credentials">Verify database credentials in .env</li>
                                         <li data-translate="deployment_guide.troubleshooting.db.network">Check network connectivity between containers</li>
                                         <li data-translate="deployment_guide.troubleshooting.db.logs">Review database logs: <code>docker ps | grep raghim-postgres</code></li>
-                                        <li>Note: pgvector is integrated into PostgreSQL — no separate vector database container or port is used</li>
+                                        <li data-translate="text.deployment_guide.t22">Note: pgvector is integrated into PostgreSQL — no separate vector database container or port is used</li>
                                     </ul>
                                 </div>
                             </div>
@@ -616,7 +622,7 @@ docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f</cod
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
+                <p data-translate="text.deployment_guide.t23">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

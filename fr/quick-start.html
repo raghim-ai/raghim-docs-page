@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="quick_start.meta.title">Démarrage rapide auto-hébergé - Raghim AI Enterprise Agent Platform</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Guide de démarrage rapide de Raghim AI Enterprise Agent Platform : soyez opérationnel en quelques minutes" data-translate="quick_start.meta.description">Guide de démarrage rapide pour le Plateforme d'agents IA entreprise Raghim AI - opérationnel en quelques minutes
+    <link rel="canonical" href="https://doc.raghim.com/fr/quick-start.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Self-host Quick Start - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Guide de démarrage rapide de Raghim AI Enterprise Agent Platform : soyez opérationnel en quelques minutes">
+    <meta property="og:url" content="https://doc.raghim.com/fr/quick-start.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/quick-start.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/quick-start.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/quick-start.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Démarrage rapide auto-hébergé - Raghim AI Enterprise Agent Platform", "headline": "Démarrage rapide auto-hébergé - Raghim AI Enterprise Agent Platform", "description": "Guide de démarrage rapide de Raghim AI Enterprise Agent Platform : soyez opérationnel en quelques minutes", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/quick-start.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Auto-hébergement"}, {"@type": "ListItem", "position": 3, "name": "Démarrage rapide auto-hébergé - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/fr/quick-start.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.quick_start.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" class="active" aria-current="page" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="quick_start.header.title">Démarrage rapide auto-hébergé</h1>
+                <p class="page-subtitle"><span data-translate="text.quick_start.l1">Installez Raghim sur votre propre infrastructure en quelques minutes. Vous préférez utiliser l’application hébergée ou connecter un assistant IA ? Consultez</span> <a data-translate="text.quick_start.t2" href="api-quickstart.html">Démarrage rapide de l’API</a> <span data-translate="text.quick_start.l2">ou</span> <a data-translate="text.quick_start.t3" href="mcp-setup.html">Configuration MCP</a>.</p>
+            </div>
+
+            <div data-translate="text.quick_start.t4" class="info-box" style="margin-top:1.5rem;"><strong>Déroulement :</strong> Objet de cette page -> Prérequis -> Étapes -> Vérification -> Correctifs courants. Utilisez les commandes exactement telles qu’elles sont présentées pour suivre un parcours testé par copier-coller.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="quick-start-steps" data-translate="quick_start.toc.title">Étapes de Démarrage Rapide</h3>
+                    <ul class="toc">
+                        <li><a href="#prerequisites" data-translate="quick_start.toc.prerequisites">Prérequis</a></li>
+                        <li><a href="#installation" data-translate="quick_start.toc.installation">Installation</a></li>
+                        <li><a href="#configuration" data-translate="quick_start.toc.configuration">Configuration</a></li>
+                        <li><a href="#first-steps" data-translate="quick_start.toc.first_steps">Premiers Pas</a></li>
+                        <li><a href="#next-steps" data-translate="quick_start.toc.next_steps">Prochaines Étapes</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="prerequisites">
+                        <h2 id="prerequisites-2" data-translate="quick_start.prerequisites.title">Prérequis</h2>
+                        <p data-translate="quick_start.prerequisites.subtitle">Assurez-vous que votre système répond aux exigences minimales avant l'installation.</p>
+
+                        <div class="prerequisites-grid">
+                            <div class="prereq-card">
+                                <h3 id="system-requirements" data-translate="quick_start.prerequisites.system_requirements">Exigences Système</h3>
+                                <ul>
+                                    <li><strong data-translate="quick_start.prerequisites.os">OS :</strong> <span data-translate="quick_start.prerequisites.os_value">Linux (Ubuntu 20.04+, CentOS 7+)</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.ram">RAM :</strong> <span data-translate="quick_start.prerequisites.ram_value">16 Go minimum, 32 Go ou plus recommandés</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.storage">Stockage :</strong> <span data-translate="quick_start.prerequisites.storage_value">100 Go+ d'espace disque libre</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.cpu">CPU :</strong> <span data-translate="quick_start.prerequisites.cpu_value">4 cœurs minimum, 8 cœurs recommandés</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.gpu">GPU / VRAM:</strong> <span data-translate="quick_start.prerequisites.gpu_value">GPU NVIDIA avec CUDA pour le modèle de langage, sur cet hôte ou sur un autre serveur de votre réseau. 24 Go+ de VRAM recommandés ; 8 Go minimum pour de petits modèles quantifiés.</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.nvidia_toolkit">NVIDIA Container Toolkit:</strong> <span data-translate="quick_start.prerequisites.nvidia_toolkit_value">Nécessaire quand le GPU est local (permet à Docker d’utiliser le GPU)</span></li>
+                                </ul>
+                            </div>
+
+                            <div class="prereq-card">
+                                <h3 id="software-requirements" data-translate="quick_start.prerequisites.software_requirements">Exigences Logiciels</h3>
+                                <ul>
+                                    <li><strong data-translate="quick_start.prerequisites.docker">Docker :</strong> <span data-translate="quick_start.prerequisites.docker_value">20.10+</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.docker_compose">Docker Compose :</strong> <span data-translate="quick_start.prerequisites.docker_compose_value">2.0+</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.python">Python :</strong> <span data-translate="quick_start.prerequisites.python_value">python3 (utilisé par le script de mise à niveau)</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.git">Git :</strong> <span data-translate="quick_start.prerequisites.git_value">Dernière version</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="installation">
+                        <h2 id="installation-2" data-translate="quick_start.installation.title">Installation</h2>
+                        <p data-translate="quick_start.installation.subtitle">Déployez Raghim AI Enterprise avec le paquet de version. Le serveur a besoin d’Internet pendant l’installation pour télécharger les images de conteneurs ; l’application fonctionne ensuite sans.</p>
+
+                        <div class="deployment-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h3 id="download-package" data-translate="quick_start.installation.download">Télécharger le Package</h3>
+                                    <p data-translate="quick_start.installation.download_desc">Après activation de votre licence, téléchargez le dernier paquet sur downloads.raghim.com :</p>
+                                    <p data-translate="common.download_package" class="latest-download"><a data-translate="text.quick_start.t5" class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Télécharger raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
+                                    <div class="code-block">
+                                        <pre><code># Extract the package
+unzip raghim-enterprise-&lt;version&gt;.zip
+cd raghim-enterprise-&lt;version&gt;</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h3 id="run-the-installer" data-translate="quick_start.installation.run_installer">Exécuter l'installateur</h3>
+                                    <p data-translate="quick_start.installation.run_installer_desc">Exécutez <code>install.sh</code>, qui détecte votre configuration réseau, génère un fichier <code>.env</code> avec des secrets et démarre les services.</p>
+                                    <div class="code-block">
+                                        <pre><code>./install.sh</code></pre>
+                                    </div>
+                                    <div class="info-box">
+                                        <strong data-translate="quick_start.installation.note_label">Remarque :</strong> <span data-translate="quick_start.installation.note"><code>install.sh</code> détecte automatiquement votre configuration réseau et génère un fichier <code>.env</code> sécurisé automatiquement — aucune modification manuelle requise pour un déploiement par défaut.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-box">
+                                <strong data-translate="quick_start.installation.weights_label">Chargez les poids du modèle :</strong> <span data-translate="quick_start.installation.weights">Raghim ne télécharge jamais le modèle de langage. Placez les poids du modèle indiqué dans <code>VLLM_MODEL</code> (dans <code>.env</code>) dans le volume Docker <code>vllm_models</code> avant le démarrage du serveur de modèle. L’installateur indique le nom complet du volume si les poids sont absents.</span>
+                                <div class="code-block">
+                                    <pre><code># On a machine with internet access
+HF_HOME="$PWD/hf" hf download &lt;your VLLM_MODEL&gt;
+
+# Copy the hf folder to the server, then
+docker run --rm -v &lt;vllm_models volume&gt;:/cache -v "$PWD/hf:/src:ro" alpine cp -a /src/. /cache/
+./install.sh</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h3 id="verify-installation" data-translate="quick_start.installation.verify">Vérifier l'Installation</h3>
+                                    <p data-translate="quick_start.installation.verify_desc">Vérifiez que tous les services fonctionnent correctement.</p>
+                                    <div class="code-block">
+                                        <pre><code># Run health check
+./scripts/health_check.sh</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="configuration">
+                        <h2 id="configuration-2" data-translate="quick_start.configuration.title">Configuration</h2>
+                        <p data-translate="quick_start.configuration.subtitle">Configurez votre système Raghim AI Entreprise pour votre environnement.</p>
+
+                        <div class="integration-section">
+                            <h3 id="environment-variables" data-translate="quick_start.configuration.env_vars">Variables d'Environnement</h3>
+                            <div class="code-block">
+                                <pre><code># Essential configuration
+JWT_SECRET_KEY=your-secret-key
+POSTGRES_PASSWORD=your-secure-password
+REDIS_PASSWORD=your-secure-password
+
+# Optional configuration
+VLLM_MODEL=&lt;self-hosted-model-default&gt;
+FRONTEND_URL=https://&lt;app-domain&gt;
+API_URL=https://&lt;api-domain&gt;</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="default-administrator-account" data-translate="quick_start.configuration.admin_setup">Compte administrateur par défaut</h3>
+                            <p data-translate="quick_start.configuration.admin_setup_desc">Un compte administrateur par défaut est créé automatiquement au premier démarrage. Un mot de passe aléatoire est généré au moment du déploiement et écrit dans votre configuration d'environnement et un fichier de secrets local — ce n'est jamais une valeur fixe par défaut.</p>
+                            <div class="code-block">
+                                <pre><code>Username: admin
+Password: &lt;generated at deployment time — see your .env / secrets output&gt;</code></pre>
+                            </div>
+                            <div data-translate="text.quick_start.t6" class="warning-box" style="margin-top:1rem;"><strong>Sécurité :</strong> Récupérez le mot de passe généré dans la sortie de votre déploiement immédiatement après celui-ci, connectez-vous et définissez votre propre mot de passe. Le système impose un changement de mot de passe à la première connexion et n’accorde aucun accès tant qu’il n’est pas effectué.</div>
+                        </div>
+                    </section>
+
+                    <section id="first-steps">
+                        <h2 id="first-steps-2" data-translate="quick_start.first_steps.title">Premiers Pas</h2>
+                        <p data-translate="quick_start.first_steps.subtitle">Commencez à utiliser votre système Raghim AI Entreprise.</p>
+
+                        <div class="deployment-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h3 id="access-the-system" data-translate="quick_start.first_steps.access">Accéder au Système</h3>
+                                    <p data-translate="quick_start.first_steps.access_desc">Ouvrez votre navigateur et naviguez vers l'URL frontend.</p>
+                                    <div class="url-list">
+                                        <div class="url-item">
+                                            <strong data-translate="quick_start.first_steps.frontend">Frontend :</strong> <code>https://&lt;app-domain&gt;</code>
+                                        </div>
+                                        <div class="url-item">
+                                            <strong data-translate="quick_start.first_steps.api">API :</strong> <code>https://&lt;api-domain&gt;</code>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h3 id="login" data-translate="quick_start.first_steps.login">Connexion</h3>
+                                    <p data-translate="quick_start.first_steps.login_desc">Utilisez vos identifiants admin pour vous connecter au système.</p>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h3 id="upload-documents" data-translate="quick_start.first_steps.upload">Téléverser des Documents</h3>
+                                    <p data-translate="quick_start.first_steps.upload_desc">Téléversez vos premiers documents pour commencer à construire votre base de connaissances.</p>
+                                    <ul>
+                                        <li data-translate="quick_start.first_steps.supported_formats">Formats pris en charge : documents bureautiques, tableurs, présentations, Markdown, balisage structuré et fichiers e-mail</li>
+                                        <li data-translate="quick_start.first_steps.ocr_support">Support OCR pour documents scannés</li>
+                                        <li data-translate="quick_start.first_steps.auto_extraction">Extraction automatique de contenu</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h3 id="test-ai-queries" data-translate="quick_start.first_steps.test_queries">Tester les Requêtes IA</h3>
+                                    <p data-translate="quick_start.first_steps.test_queries_desc">Envoyez votre première requête IA pour tester le système.</p>
+                                    <div class="code-block">
+                                        <pre><code># Example query
+"What is the main topic of the uploaded documents?"</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section id="verify-checklist">
+                        <h2 data-translate="text.quick_start.t7" id="verify-checklist-2">Liste de vérification</h2>
+                        <p data-translate="text.quick_start.t8">Exécutez ces vérifications testées par copier-coller après la configuration initiale :</p>
+                        <div class="code-block">
+                            <pre><code># 1) Containers and health
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
+curl -s https://&lt;api-domain&gt;/&lt;health-endpoint&gt;
+
+# 2) Model server reachable from the backend
+docker compose -f docker-compose/docker-compose.yml --env-file .env exec backend sh -c 'curl -s $VLLM_BASE_URL/v1/models'
+
+# 3) Frontend reachability
+curl -I https://&lt;app-domain&gt;</code></pre>
+                        </div>
+                    </section>
+
+                    <section id="next-steps">
+                        <h2 id="next-steps-2" data-translate="quick_start.next_steps.title">Prochaines Étapes</h2>
+                        <p data-translate="quick_start.next_steps.subtitle">Explorez les fonctionnalités avancées et les options de personnalisation.</p>
+
+                        <div class="integration-section">
+                            <h3 id="advanced-configuration" data-translate="quick_start.next_steps.advanced_config">Configuration Avancée</h3>
+                            <ul>
+                                <li><strong data-translate="quick_start.next_steps.user_management">Gestion des Utilisateurs :</strong> <span data-translate="quick_start.next_steps.user_management_desc">Créer des utilisateurs et assigner des rôles</span></li>
+                                <li><strong data-translate="quick_start.next_steps.organization">Configuration Organisation :</strong> <span data-translate="quick_start.next_steps.organization_desc">Configurer la structure organisationnelle</span></li>
+                                <li><strong data-translate="quick_start.next_steps.security">Paramètres de Sécurité :</strong> <span data-translate="quick_start.next_steps.security_desc">Configurer l'authentification et le chiffrement</span></li>
+                                <li><strong data-translate="quick_start.next_steps.api_integration">Intégration API :</strong> <span data-translate="quick_start.next_steps.api_integration_desc">Configurer l'accès API pour les applications</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="additional-resources" data-translate="quick_start.next_steps.additional_resources">Ressources Supplémentaires</h3>
+                            <ul>
+                                <li><a href="deployment-guide.html" data-translate="quick_start.next_steps.deployment_guide">Guide de Déploiement</a> - <span data-translate="quick_start.next_steps.deployment_guide_desc">Instructions de déploiement détaillées</span></li>
+                                <li><a href="integration-guide.html" data-translate="quick_start.next_steps.integration_guide">Guide d'Intégration</a> - <span data-translate="quick_start.next_steps.integration_guide_desc">Intégration API et widget</span></li>
+                                <li><a href="security-guide.html" data-translate="quick_start.next_steps.security_guide">Guide de Sécurité</a> - <span data-translate="quick_start.next_steps.security_guide_desc">Configuration de sécurité et conformité</span></li>
+                                <li><a href="troubleshooting.html" data-translate="quick_start.next_steps.troubleshooting">Dépannage</a> - <span data-translate="quick_start.next_steps.troubleshooting_desc">Problèmes courants et solutions</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="support" data-translate="quick_start.next_steps.support">Support</h3>
+                            <p data-translate="quick_start.next_steps.support_desc">Besoin d'aide ? Contactez notre équipe de support :</p>
+                            <ul>
+                                <li><strong data-translate="quick_start.next_steps.email">Email :</strong> <span data-translate="quick_start.next_steps.email_value">contact@raghim.com</span></li>
+                                <li><strong data-translate="quick_start.next_steps.technical_support">Support Technique :</strong> <span data-translate="quick_start.next_steps.technical_support_desc">Disponible pour les clients Entreprise</span></li>
+                                <li><strong data-translate="quick_start.next_steps.documentation">Documentation :</strong> <span data-translate="quick_start.next_steps.documentation_desc">Guides et références complets</span></li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><span></span><a class="page-nav-next" href="deployment-guide.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.deployment">Déploiement</strong></a></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

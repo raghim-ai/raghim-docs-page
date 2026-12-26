@@ -4,7 +4,7 @@
   var out = document.getElementById('doc-search-results'), index = null;
   function load() {
     if (index) return Promise.resolve(index);
-    return fetch('/assets/search-index.json').then(function (r) { return r.json(); }).then(function (j) { return (index = j); });
+    return fetch('/assets/search-index' + (document.documentElement.lang === 'fr' ? '.fr' : '') + '.json').then(function (r) { return r.json(); }).then(function (j) { return (index = j); });
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function run() {
@@ -25,7 +25,7 @@
       out.innerHTML = hits.length ? hits.slice(0, 8).map(function (h) {
         var e = h[1];
         return '<a href="' + e.url + '"><strong>' + esc(e.heading) + '</strong><span>' + esc(e.section ? e.section + ' / ' + e.page : e.page) + '</span></a>';
-      }).join('') : '<p>No results</p>';
+      }).join('') : '<p>' + (document.documentElement.lang === 'fr' ? 'Aucun résultat' : 'No results') + '</p>';
       out.hidden = false;
     });
   }

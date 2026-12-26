@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="text.using_raghim.t1">Utiliser l’application - Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Importez des documents, organisez des collections, discutez avec votre agent et intégrez un widget">
+    <link rel="canonical" href="https://doc.raghim.com/fr/using-raghim.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Using the App - Raghim AI">
+    <meta property="og:description" content="Importez des documents, organisez des collections, discutez avec votre agent et intégrez un widget">
+    <meta property="og:url" content="https://doc.raghim.com/fr/using-raghim.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/using-raghim.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/using-raghim.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/using-raghim.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Utiliser l’application - Raghim AI", "headline": "Utiliser l’application - Raghim AI", "description": "Importez des documents, organisez des collections, discutez avec votre agent et intégrez un widget", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/using-raghim.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Utiliser Raghim"}, {"@type": "ListItem", "position": 3, "name": "Utiliser l’application - Raghim AI", "item": "https://doc.raghim.com/fr/using-raghim.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.using_raghim.t2" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" class="active" aria-current="page" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="text.using_raghim.t3">Utiliser l’application</h1>
+                <p data-translate="text.using_raghim.t4" class="page-subtitle">De votre premier import à un widget de chat sur votre site web</p>
+            </div>
+
+            <div data-translate="text.using_raghim.t5" class="info-box">Ce guide utilise l’application hébergée à l’adresse <a href="https://app.raghim.com">app.raghim.com</a>. Une installation auto-hébergée propose les mêmes écrans à votre propre adresse. Les libellés des écrans peuvent varier légèrement d’une version à l’autre.</div>
+
+            <section class="integration-section"><h2 data-translate="text.using_raghim.t6" id="1-upload-your-documents">1. Importez vos documents</h2>
+            <p data-translate="text.using_raghim.t7">Connectez-vous, ouvrez <strong>Documents</strong> dans la barre supérieure et cliquez sur <strong>Add documents</strong>. Ajoutez vos fichiers et, si vous le souhaitez, saisissez un nom de collection pour les regrouper. Sans nom, Raghim crée une collection pour vous. Le traitement s’effectue en arrière-plan : un fichier volumineux peut donc nécessiter quelques minutes avant de pouvoir être interrogé. Les documents numérisés sont lus par OCR.</p></section>
+
+            <section class="integration-section"><h2 data-translate="text.using_raghim.t8" id="2-manage-collections">2. Gérez vos collections</h2>
+            <p data-translate="text.using_raghim.t9">La page <strong>Documents</strong> répertorie tout ce que vous avez importé. Vous pouvez y rechercher des collections, en partager une avec votre équipe ou votre organisation, ou en supprimer une. La suppression d’une collection efface définitivement ses documents.</p>
+            <p data-translate="text.using_raghim.t10">Si vous importez un fichier directement dans le chat, il devient une collection temporaire sous <strong>Chat uploads</strong>. Utilisez <strong>Keep as collection</strong> pour la rendre permanente, faute de quoi elle expirera.</p></section>
+
+            <section class="integration-section"><h2 data-translate="text.using_raghim.t11" id="3-ask-your-documents">3. Interrogez vos documents</h2>
+            <p data-translate="text.using_raghim.t12">Ouvrez <strong>Discussions</strong>, puis <strong>Ask your documents</strong>. Saisissez votre question et appuyez sur Entrée (Maj+Entrée pour aller à la ligne). Posez vos questions en anglais ou en français. Pour limiter la réponse à certains documents, ouvrez les <strong>Settings</strong> du chat et sélectionnez-les sous <strong>Collection filter</strong> ; si rien n’est sélectionné, toutes vos collections sont consultées.</p>
+            <ul>
+              <li data-translate="text.using_raghim.t13">Les sources sont affichées avec chaque réponse, afin que vous puissiez les vérifier.</li>
+              <li data-translate="text.using_raghim.t14">Les discussions récentes sont listées pour que vous puissiez les rouvrir. Les sources ne sont pas réaffichées dans une discussion rouverte.</li>
+              <li data-translate="text.using_raghim.t15">Vous pouvez dicter votre question à l’aide du bouton vocal.</li>
+              <li data-translate="text.using_raghim.t16">Pour exécuter un <a href="first-flow.html">flux</a> depuis le chat, choisissez-le sous <strong>Active flow</strong> dans les paramètres du chat. Il doit d’abord être activé.</li>
+            </ul></section>
+
+            <section class="integration-section"><h2 data-translate="text.using_raghim.t17" id="4-put-a-chat-widget-on-your-website">4. Placez un widget de chat sur votre site web</h2>
+            <p data-translate="text.using_raghim.t18">Ouvrez <strong>Connections</strong>, puis <strong>Website chat</strong>, et cliquez sur <strong>Create Widget</strong> en choisissant les collections à partir desquelles il doit répondre. Cliquez ensuite sur <strong>Get Code</strong> et collez l’extrait de code dans votre site.</p>
+            <p data-translate="text.using_raghim.t19">Un widget ne se charge que sur les domaines approuvés. Sur l’application hébergée, utilisez <strong>Get Code</strong> puis <strong>Request Domain Whitelisting</strong>. Sur une installation auto-hébergée, votre administrateur ajoute les domaines au paramètre <code>WIDGET_DOMAINS</code>.</p></section>
+
+            <section class="integration-section"><h2 data-translate="text.using_raghim.t20" id="tips">Conseils</h2>
+            <ul>
+              <li data-translate="text.using_raghim.t21">Limitez chaque collection à un seul sujet. Des collections ciblées donnent des réponses plus précises.</li>
+              <li data-translate="text.using_raghim.t22">Nommez clairement vos fichiers. Les sources sont affichées par nom de fichier.</li>
+              <li data-translate="text.using_raghim.t23">Si une réponse semble erronée, vérifiez d’abord les sources citées. La cause la plus fréquente est un document manquant ou obsolète.</li>
+            </ul></section>
+
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="what-is-raghim.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.what_is">Qu'est-ce que Raghim ?</strong></a><a class="page-nav-next" href="first-flow.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.first_flow">Votre premier flux</strong></a></nav></div>
+    </main>
+
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+

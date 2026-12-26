@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="integration_guide.meta.title">Guide d'Intégration - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Guide d’intégration de Raghim AI Enterprise Agent Platform - intégration par API et intégration dans vos pages" data-translate="integration_guide.meta.description">Guide d'intégration pour le Plateforme d'agents IA entreprise Raghim AI - Intégration API et intégration
+    <link rel="canonical" href="https://doc.raghim.com/fr/integration-guide.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Integration Guide - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Guide d’intégration de Raghim AI Enterprise Agent Platform - intégration par API et intégration dans vos pages">
+    <meta property="og:url" content="https://doc.raghim.com/fr/integration-guide.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/integration-guide.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/integration-guide.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/integration-guide.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Guide d'Intégration - Plateforme d'agents IA entreprise Raghim AI", "headline": "Guide d'Intégration - Plateforme d'agents IA entreprise Raghim AI", "description": "Guide d’intégration de Raghim AI Enterprise Agent Platform - intégration par API et intégration dans vos pages", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/integration-guide.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Développer"}, {"@type": "ListItem", "position": 3, "name": "Guide d'Intégration - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/integration-guide.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.integration_guide.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" class="active" aria-current="page" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="integration_guide.header.title">Guide d'Intégration</h1>
+                <p class="page-subtitle" data-translate="integration_guide.header.subtitle">Guide d’intégration entreprise de la plateforme d’agents IA Raghim AI</p>
+            </div>
+
+            <div data-translate="text.integration_guide.t2" class="info-box" style="margin-top:1.5rem;"><strong>Parcours d’intégration :</strong> Authentification d’abord -> Test de l’API -> Intégration par widget ou automatisation -> Validation des événements -> Renforcement pour la production.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="integration-topics" data-translate="integration_guide.toc.title">Sujets d'Intégration</h3>
+                    <ul class="toc">
+                        <li><a href="#api-integration" data-translate="integration_guide.toc.api_integration">Intégration API</a></li>
+                        <li><a href="#widget-embedding" data-translate="integration_guide.toc.widget_embedding">Intégration de Widget</a></li>
+                        <li><a href="#authentication" data-translate="integration_guide.toc.authentication">Authentification</a></li>
+                        <li><a href="#automation-integration" data-translate="integration_guide.toc.automation_integration">Automation & MCP</a></li>
+                        <li><a href="#examples" data-translate="integration_guide.toc.examples">Exemples de Code</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="api-integration">
+                        <h2 id="api-integration-2" data-translate="integration_guide.api_integration.title">Intégration API</h2>
+                        <p data-translate="integration_guide.api_integration.subtitle">Intégrez le Plateforme d'agents IA entreprise Raghim AI avec vos applications existantes en utilisant notre API REST complète.</p>
+
+                        <div class="integration-section">
+                            <h3 id="base-url" data-translate="integration_guide.api_integration.base_url">URL de Base</h3>
+                            <div class="code-block">
+                                <pre><code>https://&lt;your-domain&gt;/api</code></pre>
+                            </div>
+
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="authentication-2" data-translate="integration_guide.api_integration.authentication">Authentification</h3>
+                            <p data-translate="integration_guide.api_integration.auth_desc">Toutes les requêtes API nécessitent une authentification à l'aide de jetons JWT.</p>
+                            <div class="code-block">
+                                <pre><code>Authorization: Bearer YOUR_JWT_TOKEN</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="common-endpoints" data-translate="integration_guide.api_integration.endpoints">Points de Terminaison Communs</h3>
+                            <div class="api-categories">
+                                <div class="api-category">
+                                    <h4 data-translate="integration_guide.api_integration.documents">Gestion de Documents</h4>
+                                    <p data-translate="integration_guide.api_integration.documents_desc">Télécharger et gérer les documents</p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="integration_guide.api_integration.ai_processing">Traitement IA</h4>
+                                    <p data-translate="integration_guide.api_integration.ai_processing_desc">Envoyer des requêtes et obtenir des réponses IA</p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="integration_guide.api_integration.user_management">Gestion des Utilisateurs</h4>
+                                    <p data-translate="integration_guide.api_integration.user_management_desc">Gérer les utilisateurs et les permissions</p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="integration_guide.api_integration.analytics">Analytiques</h4>
+                                    <p data-translate="integration_guide.api_integration.analytics_desc">Accéder aux données d'utilisation et de performance</p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="integration_guide.api_integration.connectors">Connecteurs externes</h4>
+                                    <p data-translate="integration_guide.api_integration.connectors_desc">Connexions basées sur OAuth vers des sources cloud et SaaS tierces</p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="integration_guide.api_integration.billing">Facturation</h4>
+                                    <p data-translate="integration_guide.api_integration.billing_desc">Niveau d'abonnement, solde de crédits et accès au portail de facturation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="widget-embedding">
+                        <h2 id="widget-embedding-2" data-translate="integration_guide.widget_embedding.title">Intégration de Widget</h2>
+                        <p data-translate="integration_guide.widget_embedding.subtitle">Intégrez les widgets de chat Raghim AI directement dans vos applications existantes.</p>
+
+                        <div class="integration-section">
+                            <h3 id="basic-widget-embedding" data-translate="integration_guide.widget_embedding.basic">Intégration de Widget de Base</h3>
+                            <p><span data-translate="text.integration_guide.l1">Chaque widget est généré depuis la page</span> <strong data-translate="text.integration_guide.t3">Widgets</strong> <span data-translate="text.integration_guide.l2">qui produit un extrait d’intégration autonome lié à la configuration de ce widget. Collez l’extrait dans votre page — aucune initialisation de script séparée n’est nécessaire.</span></p>
+                            <div class="code-block">
+                                <pre><code>&lt;!-- Illustrative only: generated snippet from Widgets -&gt; Embed Code --&gt;
+&lt;!-- note: "Actual markup and options are versioned per deployment profile" --&gt;</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="custom-styling" data-translate="integration_guide.widget_embedding.custom_styling">Style Personnalisé</h3>
+                            <p><span data-translate="text.integration_guide.l3">Le thème, la position et les couleurs du widget se configurent sur la page</span> <strong data-translate="text.integration_guide.t4">Widgets</strong> <span data-translate="text.integration_guide.l4">et sont intégrés à l’extrait généré — aucune configuration JavaScript côté client n’est nécessaire.</span></p>
+                        </div>
+                    </section>
+
+
+                    <section id="authentication">
+                        <h2 id="authentication-3" data-translate="integration_guide.authentication.title">Authentification</h2>
+                        <p data-translate="integration_guide.authentication.subtitle">Méthodes d'authentification sécurisées pour l'accès API.</p>
+
+                        <div class="integration-section">
+                            <h3 id="jwt-token-authentication" data-translate="integration_guide.authentication.jwt">Authentification par Jeton JWT</h3>
+                            <div class="code-block">
+                                <pre><code># Log in (form encoded, not JSON)
+curl -X POST https://&lt;your-domain&gt;/api/token \
+  -d "username=you@example.com" -d "password=YOUR_PASSWORD"
+
+# Use the returned access_token in subsequent requests
+curl https://&lt;your-domain&gt;/api/&lt;collection-operation&gt; \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    
+                    <section id="integration-verification">
+                        <h2 data-translate="text.integration_guide.t5" id="integration-verification-2">Vérification de l’intégration</h2>
+                        <p data-translate="text.integration_guide.t6">Validez votre intégration dans cet ordre :</p>
+                        <ul>
+                            <li data-translate="text.integration_guide.t7">Authentifiez-vous et vérifiez le comportement des jetons et des cookies.</li>
+                            <li data-translate="text.integration_guide.t8">Appelez un point de terminaison en lecture et un en écriture.</li>
+                            <li data-translate="text.integration_guide.t9">Validez la gestion des erreurs et la stratégie de nouvelle tentative.</li>
+                            <li data-translate="text.integration_guide.t10">Vérifiez la visibilité dans l’audit et les traces des actions clés.</li>
+                            <li data-translate="text.integration_guide.t11">Vérifiez que les déclenchements de flux d’agents et les appels d’outils MCP réussissent en préproduction avant de les activer en production.</li>
+                        </ul>
+                    </section>
+
+                    <section id="automation-integration">
+                        <h2 id="workflow-automation-mcp-integration" data-translate="integration_guide.automation.title">Workflow Automation & MCP Integration</h2>
+                        <p data-translate="integration_guide.automation.subtitle">Connectez des outils et systèmes externes aux flux d'agents grâce aux connecteurs et au Model Context Protocol (MCP).</p>
+
+                        <div class="integration-section">
+                            <h3 id="connectors" data-translate="integration_guide.automation.connectors">Connecteurs</h3>
+                            <p><span data-translate="text.integration_guide.l5">Les connecteurs se configurent sur la page</span> <strong data-translate="text.integration_guide.t12">Connectors</strong> <span data-translate="text.integration_guide.l6">. Ils comprennent des connexions OAuth à des services de stockage cloud et des sources de données SaaS tiers, dont les actions sont utilisables dans les flux d’agents.</span></p>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="mcp-tool-integration" data-translate="integration_guide.automation.mcp">MCP Tool Integration</h3>
+                            <p data-translate="text.integration_guide.t13">La plateforme prend en charge le <strong>Model Context Protocol (MCP)</strong> pour connecter des outils, des bases de données et des API externes aux flux d’agents à l’exécution.</p>
+                            <div class="api-categories">
+                                <div class="api-category">
+                                    <h4 data-translate="text.integration_guide.t14">Configuration des serveurs MCP</h4>
+                                    <p><span data-translate="text.integration_guide.l7">Ajoutez des serveurs MCP depuis la page</span> <strong data-translate="text.integration_guide.t15">Connectors</strong> <span data-translate="text.integration_guide.l8">. Chaque serveur expose un ensemble d’outils appelables dans les nœuds de flux.</span></p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="text.integration_guide.t16">Connecteur de base de données SQL</h4>
+                                    <p data-translate="integration_guide.databases.sql">Connectez des bases SQL (PostgreSQL, MySQL, Oracle) pour exécuter des flux de requêtes en langage naturel vers SQL dans le moteur d’agents.</p>
+                                </div>
+                                <div class="api-category">
+                                    <h4 data-translate="text.integration_guide.t17">Liste d’autorisation des outils</h4>
+                                    <p data-translate="text.integration_guide.t18">Les outils de chaque serveur MCP peuvent être autorisés individuellement afin d’appliquer le principe du moindre privilège dans les flux.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="agent-flow-triggers" data-translate="integration_guide.automation.agent_flows">Agent Flow Triggers</h3>
+                            <p data-translate="integration_guide.flows.triggers">Les flux d’agents peuvent être déclenchés par un appel webhook, selon une planification ou par des événements entrants. Ils prennent en charge les branches conditionnelles, les étapes d’approbation humaine et l’exécution d’outils en plusieurs étapes.</p>
+                            <div class="code-block">
+                                <pre><code># Trigger an agent flow by webhook (illustrative)
+# The flow's trigger token in the URL authorizes the call: keep it secret
+POST /api/agent/&lt;flow-trigger-operation&gt;/&lt;trigger-token&gt;
+Content-Type: application/json
+
+{
+  "note": "Trigger payload schema available in approved technical onboarding"
+}</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="examples">
+                        <h2 id="code-examples" data-translate="integration_guide.examples.title">Exemples de Code</h2>
+                        <p data-translate="integration_guide.examples.subtitle">Exemples pratiques pour les scénarios d'intégration courants.</p>
+
+                        <div data-translate="text.integration_guide.t19" class="warning-box" style="margin-top:1rem;"><strong>Remarque :</strong> Aucun SDK officiel n’est publié. Utilisez le client HTTP de votre choix. Consultez le <a href="api-quickstart.html">Démarrage rapide de l’API</a> pour les mêmes appels avec <code>curl</code>.</div>
+
+                        <div class="integration-section">
+                            <h3 id="python-integration" data-translate="integration_guide.examples.python">Intégration Python</h3>
+                            <div class="code-block">
+                                <pre><code>import requests
+
+api_url = 'https://&lt;your-domain&gt;/api'
+
+# Log in
+token = requests.post(f'{api_url}/token',
+    data={'username': 'you@example.com', 'password': 'YOUR_PASSWORD'}
+).json()['access_token']
+headers = {'Authorization': f'Bearer {token}'}
+
+# Upload a document (processed in the background)
+with open('document.pdf', 'rb') as f:
+    upload = requests.post(f'{api_url}/documents/upload/background',
+        headers=headers, files={'files': f},
+        data={'collection_name': 'my-docs'}).json()
+
+# Once it shows as processed in the app, ask about it
+answer = requests.post(f'{api_url}/chat/agentic', headers=headers,
+    json={'message': 'Summarize this document',
+          'collections': [upload['collection_name']]}).json()
+print(answer['response'])</code></pre>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="mcp-setup.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.mcp">Configuration MCP</strong></a><a class="page-nav-next" href="examples.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.examples">Exemples</strong></a></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

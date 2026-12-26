@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MCP Setup - Raghim AI</title>
+    <title data-translate="text.mcp_setup.t1">MCP Setup - Raghim AI</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo192.png">
@@ -17,6 +17,12 @@
     <meta property="og:description" content="Connect Claude, Cursor and other MCP clients to Raghim knowledge bases and flows">
     <meta property="og:url" content="https://doc.raghim.com/mcp-setup.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/mcp-setup.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/mcp-setup.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/mcp-setup.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "MCP Setup - Raghim AI", "headline": "MCP Setup - Raghim AI", "description": "Connect Claude, Cursor and other MCP clients to Raghim knowledge bases and flows", "inLanguage": "en", "url": "https://doc.raghim.com/mcp-setup.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Build"}, {"@type": "ListItem", "position": 3, "name": "MCP Setup - Raghim AI", "item": "https://doc.raghim.com/mcp-setup.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.mcp_setup.t2" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -71,38 +77,38 @@
     <main class="main-content">
         <div class="container">
             <div class="page-header">
-                <h1>MCP Setup</h1>
-                <p class="page-subtitle">Use Raghim from Claude, Cursor and other MCP clients</p>
+                <h1 data-translate="text.mcp_setup.t3">MCP Setup</h1>
+                <p data-translate="text.mcp_setup.t4" class="page-subtitle">Use Raghim from Claude, Cursor and other MCP clients</p>
             </div>
 
-            <div class="info-box"><strong>What this does:</strong> connects Claude, ChatGPT, Claude Code, Cursor and other MCP clients to your Raghim knowledge bases and agent flows. Your admin must have enabled the MCP server (<code>MCP_SERVER_ENABLED=true</code> on self-hosted installs).</div>
+            <div data-translate="text.mcp_setup.t5" class="info-box"><strong>What this does:</strong> connects Claude, ChatGPT, Claude Code, Cursor and other MCP clients to your Raghim knowledge bases and agent flows. Your admin must have enabled the MCP server (<code>MCP_SERVER_ENABLED=true</code> on self-hosted installs).</div>
 
-            <section class="integration-section"><h2>1. Create an access token</h2>
-<p>Using Claude or ChatGPT with app.raghim.com? You can sign in instead and need no token: go to step 2.</p>
-            <p>In Raghim open <strong>Security Settings &rarr; MCP access tokens</strong>, name the token, pick scopes and an expiry, and copy it. It starts with <code>rgh_</code> and is shown <strong>once</strong>. Tokens belong to you, carry your organization and role, and can be revoked at any time.</p>
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t6" id="1-create-an-access-token">1. Create an access token</h2>
+<p data-translate="text.mcp_setup.t7">Using Claude or ChatGPT with app.raghim.com? You can sign in instead and need no token: go to step 2.</p>
+            <p data-translate="text.mcp_setup.t8">In Raghim open <strong>Security Settings &rarr; MCP access tokens</strong>, name the token, pick scopes and an expiry, and copy it. It starts with <code>rgh_</code> and is shown <strong>once</strong>. Tokens belong to you, carry your organization and role, and can be revoked at any time.</p>
             <div class="security-grid">
-              <div class="security-card"><h3>read</h3><p>List and search your collections, list and inspect flows.</p></div>
-              <div class="security-card"><h3>run</h3><p>Run flows you own that are marked MCP-safe.</p></div>
-              <div class="security-card"><h3>build</h3><p>Draft, edit, pause and resume your flows. New or changed flows are never deployed from MCP.</p></div>
+              <div class="security-card"><h3 data-translate="text.mcp_setup.t9" id="read">read</h3><p data-translate="text.mcp_setup.t10">List and search your collections, list and inspect flows.</p></div>
+              <div class="security-card"><h3 data-translate="text.mcp_setup.t11" id="run">run</h3><p data-translate="text.mcp_setup.t12">Run flows you own that are marked MCP-safe.</p></div>
+              <div class="security-card"><h3 data-translate="text.mcp_setup.t13" id="build">build</h3><p data-translate="text.mcp_setup.t14">Draft, edit, pause and resume your flows. New or changed flows are never deployed from MCP.</p></div>
             </div></section>
 
-            <section class="integration-section"><h2>2. Add the server to your client</h2>
-            <p>Pick your client. Then ask your assistant to run <code>whoami</code> to confirm the connection.</p>
-            <div class="mcp-tabs"><button type="button" class="mcp-tab active" data-tab="signin">Claude / ChatGPT</button><button type="button" class="mcp-tab" data-tab="claude-code">Claude Code</button><button type="button" class="mcp-tab" data-tab="cursor">Cursor</button><button type="button" class="mcp-tab" data-tab="codex">Codex</button><button type="button" class="mcp-tab" data-tab="desktop">Claude Desktop</button><button type="button" class="mcp-tab" data-tab="other">Other clients</button></div>
-            <div class="mcp-panel active" id="tab-signin"><p>On app.raghim.com no token is needed. Add this URL as a custom connector in Claude (web or desktop) or ChatGPT, then sign in with Raghim and approve access:</p><div class="code-block"><pre><code>https://app.raghim.com/mcp</code></pre></div><p>You can disconnect an app at any time under <strong>Security Settings &rarr; MCP access tokens &rarr; Connected apps</strong>.</p></div><div class="mcp-panel" id="tab-claude-code"><p>One command:</p><div class="code-block"><pre><code>claude mcp add --transport http raghim https://app.raghim.com/mcp \
-  --header "Authorization: Bearer rgh_YOUR_TOKEN"</code></pre></div></div><div class="mcp-panel" id="tab-cursor"><p>Add to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project):</p><div class="code-block"><pre><code>{
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t15" id="2-add-the-server-to-your-client">2. Add the server to your client</h2>
+            <p data-translate="text.mcp_setup.t16">Pick your client. Then ask your assistant to run <code>whoami</code> to confirm the connection.</p>
+            <div class="mcp-tabs"><button data-translate="text.mcp_setup.t17" type="button" class="mcp-tab active" data-tab="signin">Claude / ChatGPT</button><button data-translate="text.mcp_setup.t18" type="button" class="mcp-tab" data-tab="claude-code">Claude Code</button><button data-translate="text.mcp_setup.t19" type="button" class="mcp-tab" data-tab="cursor">Cursor</button><button data-translate="text.mcp_setup.t20" type="button" class="mcp-tab" data-tab="codex">Codex</button><button data-translate="text.mcp_setup.t21" type="button" class="mcp-tab" data-tab="desktop">Claude Desktop</button><button data-translate="text.mcp_setup.t22" type="button" class="mcp-tab" data-tab="other">Other clients</button></div>
+            <div class="mcp-panel active" id="tab-signin"><p data-translate="text.mcp_setup.t23">On app.raghim.com no token is needed. Add this URL as a custom connector in Claude (web or desktop) or ChatGPT, then sign in with Raghim and approve access:</p><div class="code-block"><pre><code>https://app.raghim.com/mcp</code></pre></div><p data-translate="text.mcp_setup.t24">You can disconnect an app at any time under <strong>Security Settings &rarr; MCP access tokens &rarr; Connected apps</strong>.</p></div><div class="mcp-panel" id="tab-claude-code"><p data-translate="text.mcp_setup.t25">One command:</p><div class="code-block"><pre><code>claude mcp add --transport http raghim https://app.raghim.com/mcp \
+  --header "Authorization: Bearer rgh_YOUR_TOKEN"</code></pre></div></div><div class="mcp-panel" id="tab-cursor"><p data-translate="text.mcp_setup.t26">Add to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project):</p><div class="code-block"><pre><code>{
   "mcpServers": {
     "raghim": {
       "url": "https://app.raghim.com/mcp",
       "headers": { "Authorization": "Bearer rgh_YOUR_TOKEN" }
     }
   }
-}</code></pre></div><p>Then enable the server under Cursor Settings &rarr; MCP.</p><div class="info-box">Based on Cursor's documented remote-server settings.</div></div><div class="mcp-panel" id="tab-codex"><p>Codex CLI and the Codex IDE extension share <code>~/.codex/config.toml</code>. Export your token, then reference it by variable name so it is not stored in the file:</p><div class="code-block"><pre><code>export RAGHIM_TOKEN=rgh_YOUR_TOKEN
+}</code></pre></div><p data-translate="text.mcp_setup.t27">Then enable the server under Cursor Settings &rarr; MCP.</p><div data-translate="text.mcp_setup.t28" class="info-box">Based on Cursor's documented remote-server settings.</div></div><div class="mcp-panel" id="tab-codex"><p data-translate="text.mcp_setup.t29">Codex CLI and the Codex IDE extension share <code>~/.codex/config.toml</code>. Export your token, then reference it by variable name so it is not stored in the file:</p><div class="code-block"><pre><code>export RAGHIM_TOKEN=rgh_YOUR_TOKEN
 
 # ~/.codex/config.toml
 [mcp_servers.raghim]
 url = "https://app.raghim.com/mcp"
-bearer_token_env_var = "RAGHIM_TOKEN"</code></pre></div><p>Restart Codex, then run <code>/mcp</code> to confirm the server is listed. Older Codex versions may need remote-server support enabled first; if the server does not load, update Codex.</p><div class="info-box">Based on Codex's documented remote-server settings.</div></div><div class="mcp-panel" id="tab-desktop"><p>To use an access token instead of signing in (for example on a self-hosted install), use the <code>mcp-remote</code> bridge in <code>claude_desktop_config.json</code>:</p><div class="code-block"><pre><code>{
+bearer_token_env_var = "RAGHIM_TOKEN"</code></pre></div><p data-translate="text.mcp_setup.t30">Restart Codex, then run <code>/mcp</code> to confirm the server is listed. Older Codex versions may need remote-server support enabled first; if the server does not load, update Codex.</p><div data-translate="text.mcp_setup.t31" class="info-box">Based on Codex's documented remote-server settings.</div></div><div class="mcp-panel" id="tab-desktop"><p data-translate="text.mcp_setup.t32">To use an access token instead of signing in (for example on a self-hosted install), use the <code>mcp-remote</code> bridge in <code>claude_desktop_config.json</code>:</p><div class="code-block"><pre><code>{
   "mcpServers": {
     "raghim": {
       "command": "npx",
@@ -110,7 +116,7 @@ bearer_token_env_var = "RAGHIM_TOKEN"</code></pre></div><p>Restart Codex, then r
                "--header", "Authorization: Bearer rgh_YOUR_TOKEN"]
     }
   }
-}</code></pre></div><p>Requires Node.js.</p></div><div class="mcp-panel" id="tab-other"><p>VS Code, Windsurf, Cline, Zed and any other client that supports remote MCP servers over <strong>streamable HTTP</strong> with custom headers work the same way. Enter:</p><ul><li>URL: <code>https://app.raghim.com/mcp</code></li><li>Header: <code>Authorization: Bearer rgh_YOUR_TOKEN</code></li></ul><p>Config file names and field names (<code>url</code>, <code>serverUrl</code>, <code>headers</code>) vary by client, so check its MCP docs. Clients that only speak stdio can use the <code>mcp-remote</code> bridge shown under Claude Desktop.</p><div class="info-box">Generic guidance based on the MCP standard.</div></div></section>
+}</code></pre></div><p data-translate="text.mcp_setup.t33">Requires Node.js.</p></div><div class="mcp-panel" id="tab-other"><p data-translate="text.mcp_setup.t34">VS Code, Windsurf, Cline, Zed and any other client that supports remote MCP servers over <strong>streamable HTTP</strong> with custom headers work the same way. Enter:</p><ul><li data-translate="text.mcp_setup.t35">URL: <code>https://app.raghim.com/mcp</code></li><li data-translate="text.mcp_setup.t36">Header: <code>Authorization: Bearer rgh_YOUR_TOKEN</code></li></ul><p data-translate="text.mcp_setup.t37">Config file names and field names (<code>url</code>, <code>serverUrl</code>, <code>headers</code>) vary by client, so check its MCP docs. Clients that only speak stdio can use the <code>mcp-remote</code> bridge shown under Claude Desktop.</p><div data-translate="text.mcp_setup.t38" class="info-box">Generic guidance based on the MCP standard.</div></div></section>
             <style>
             .mcp-tabs{display:flex;flex-wrap:wrap;gap:.25rem;border-bottom:1px solid #ddd;margin:1rem 0}
             .mcp-tab{background:none;border:0;border-bottom:3px solid transparent;padding:.6rem 1rem;cursor:pointer;font:inherit;color:inherit}
@@ -123,22 +129,22 @@ bearer_token_env_var = "RAGHIM_TOKEN"</code></pre></div><p>Restart Codex, then r
               b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('active');}});
             </script>
 
-            <section class="integration-section"><h2>3. Tools</h2>
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t39" id="3-tools">3. Tools</h2>
             <ul>
-              <li><code>whoami</code>: who the token acts as, and its scopes.</li>
-              <li><code>list_collections</code>, <code>search_collection</code>: browse and search your knowledge bases. Your client's own model writes the answer from the returned passages.</li>
-              <li><code>list_flows</code>, <code>get_flow</code>: inspect your agent flows (<code>get_flow</code> includes the graph with a build-scope token).</li>
-              <li><code>run_flow</code>: run a flow server-side. The flow must be yours, live (not a draft or paused), marked <strong>MCP-safe</strong> and have no WhatsApp send steps. To mark it, turn on <strong>MCP-safe</strong> in the flow editor; saving the flow turns it off again. Only mark flows that send nothing outside Raghim.</li>
-              <li><code>draft_flow</code>, <code>update_flow</code>: create or edit a flow. Drafts are saved undeployed, live flows cannot be edited, and an edit never grants MCP-safe.</li>
-              <li><code>pause_flow</code>, <code>resume_flow</code>: stop a live flow, or put a paused flow back live. Resume works only if the flow has not changed since it was paused.</li>
-<li><code>deploy_flow</code>: never deploys. It points you to the flow editor, where a person presses Deploy.</li>
+              <li data-translate="text.mcp_setup.t40"><code>whoami</code>: who the token acts as, and its scopes.</li>
+              <li data-translate="text.mcp_setup.t41"><code>list_collections</code>, <code>search_collection</code>: browse and search your knowledge bases. Your client's own model writes the answer from the returned passages.</li>
+              <li data-translate="text.mcp_setup.t42"><code>list_flows</code>, <code>get_flow</code>: inspect your agent flows (<code>get_flow</code> includes the graph with a build-scope token).</li>
+              <li data-translate="text.mcp_setup.t43"><code>run_flow</code>: run a flow server-side. The flow must be yours, live (not a draft or paused), marked <strong>MCP-safe</strong> and have no WhatsApp send steps. To mark it, turn on <strong>MCP-safe</strong> in the flow editor; saving the flow turns it off again. Only mark flows that send nothing outside Raghim.</li>
+              <li data-translate="text.mcp_setup.t44"><code>draft_flow</code>, <code>update_flow</code>: create or edit a flow. Drafts are saved undeployed, live flows cannot be edited, and an edit never grants MCP-safe.</li>
+              <li data-translate="text.mcp_setup.t45"><code>pause_flow</code>, <code>resume_flow</code>: stop a live flow, or put a paused flow back live. Resume works only if the flow has not changed since it was paused.</li>
+<li data-translate="text.mcp_setup.t46"><code>deploy_flow</code>: never deploys. It points you to the flow editor, where a person presses Deploy.</li>
             </ul></section>
 
-            <section class="integration-section"><h2>4. Credits and your own OpenAI key</h2>
-            <p>On plans with credits, search costs 1 credit and flow runs and drafts use credits as in the app. Org admins can supply their own OpenAI key under <strong>Security Settings &rarr; Your own OpenAI key</strong>: flow runs and drafts then use that key for generation. If the key fails, the call fails with a clear error and never falls back to the platform key. Embeddings always stay on the platform, and with your own key your prompts go to OpenAI under your account.</p></section>
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t47" id="4-credits-and-your-own-openai-key">4. Credits and your own OpenAI key</h2>
+            <p data-translate="text.mcp_setup.t48">On plans with credits, search costs 1 credit and flow runs and drafts use credits as in the app. Org admins can supply their own OpenAI key under <strong>Security Settings &rarr; Your own OpenAI key</strong>: flow runs and drafts then use that key for generation. If the key fails, the call fails with a clear error and never falls back to the platform key. Embeddings always stay on the platform, and with your own key your prompts go to OpenAI under your account.</p></section>
 
-            <section class="integration-section"><h2>5. Self-hosted notes</h2>
-            <p>Use your own host in the URL and connect with an access token. An air-gapped install can only be used from local clients on the same network.</p></section>
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t49" id="5-self-hosted-notes">5. Self-hosted notes</h2>
+            <p data-translate="text.mcp_setup.t50">Use your own host in the URL and connect with an access token. An air-gapped install can only be used from local clients on the same network.</p></section>
 
         </div>
     <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="api-quickstart.html"><span data-translate="nav.previous">Previous</span><strong data-translate="nav.api_quickstart">API Quickstart</strong></a><a class="page-nav-next" href="integration-guide.html"><span data-translate="nav.next">Next</span><strong data-translate="nav.integration">Integration Guide</strong></a></nav></div>

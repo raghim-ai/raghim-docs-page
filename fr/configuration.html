@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="configuration.meta.title">Guide de Configuration - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Guide de configuration de Raghim AI Enterprise Agent Platform : paramètres système et personnalisation" data-translate="configuration.meta.description">Guide de configuration pour le Plateforme d'agents IA entreprise Raghim AI - paramètres système et personnalisation
+    <link rel="canonical" href="https://doc.raghim.com/fr/configuration.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Configuration Guide - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Guide de configuration de Raghim AI Enterprise Agent Platform : paramètres système et personnalisation">
+    <meta property="og:url" content="https://doc.raghim.com/fr/configuration.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/configuration.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/configuration.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/configuration.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Guide de Configuration - Plateforme d'agents IA entreprise Raghim AI", "headline": "Guide de Configuration - Plateforme d'agents IA entreprise Raghim AI", "description": "Guide de configuration de Raghim AI Enterprise Agent Platform : paramètres système et personnalisation", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/configuration.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Auto-hébergement"}, {"@type": "ListItem", "position": 3, "name": "Guide de Configuration - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/configuration.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.configuration.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" class="active" aria-current="page" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="configuration.header.title">Guide de Configuration</h1>
+                <p class="page-subtitle" data-translate="configuration.header.subtitle">Guide de configuration entreprise de la plateforme d’agents IA Raghim AI</p>
+            </div>
+
+            <div data-translate="text.configuration.t2" class="info-box" style="margin-top:1.5rem;"><strong>Processus de configuration :</strong> définir les variables d’environnement requises -> ajuster les paramètres du fournisseur et du modèle -> appliquer les contrôles de sécurité -> valider avec les contrôles d’intégrité.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="configuration-topics" data-translate="configuration.toc.title">Sujets de Configuration</h3>
+                    <ul class="toc">
+                        <li><a href="#environment" data-translate="configuration.toc.environment">Variables d'Environnement</a></li>
+                        <li><a href="#database" data-translate="configuration.toc.database">Configuration Base de Données</a></li>
+                        <li><a href="#ai-models" data-translate="configuration.toc.ai_models">Paramètres Modèles IA</a></li>
+                        <li><a href="#security-config" data-translate="configuration.toc.security_config">Configuration Sécurité</a></li>
+                        <li><a href="#performance" data-translate="configuration.toc.performance">Optimisation Performance</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="environment">
+                        <h2 data-translate="text.configuration.t3" id="environment-variables">Variables d’environnement</h2>
+                        <p data-translate="text.configuration.t4">Configurez votre système à l’aide de variables d’environnement.</p>
+                        <div data-translate="text.configuration.t5" class="info-box" style="margin-top:1rem;"><strong>Remarque sur la licence :</strong> la licence de la plateforme est intégrée à l’image compilée. Aucune variable d’environnement de clé de licence n’est requise.</div>
+
+                        <div class="config-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-translate="text.configuration.t6">Variable</th>
+                                        <th data-translate="text.configuration.t7">Description</th>
+                                        <th data-translate="text.configuration.t8">Valeur par défaut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>JWT_SECRET_KEY</code></td>
+                                        <td data-translate="configuration.environment.jwt_secret_desc">Secret JWT pour l'authentification</td>
+                                        <td data-translate="configuration.environment.jwt_secret_default">Généré</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>POSTGRES_PASSWORD</code></td>
+                                        <td data-translate="text.configuration.t9">Mot de passe de la base de données PostgreSQL</td>
+                                        <td data-translate="configuration.environment.db_password_default">Généré</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>REDIS_PASSWORD</code></td>
+                                        <td data-translate="text.configuration.t10">Mot de passe du cache Redis</td>
+                                        <td data-translate="configuration.environment.cache_password_default">Généré</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>GPU_ENABLED</code></td>
+                                        <td data-translate="configuration.environment.gpu_enabled_desc">Activer l'accélération GPU</td>
+                                        <td data-translate="configuration.environment.gpu_enabled_default">Selon la détection du GPU</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>LLM_PROVIDER</code></td>
+                                        <td data-translate="text.configuration.t11">Toujours <code>vllm</code> : Raghim exécute des modèles ouverts sur votre propre serveur vLLM. Les fournisseurs de modèles cloud ne font pas partie de la version auto-hébergée.</td>
+                                        <td><code>vllm</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>VLLM_BASE_URL</code></td>
+                                        <td data-translate="text.configuration.t12">URL de votre serveur vLLM : le conteneur <code>vllm</code> fourni, ou un serveur situé ailleurs sur votre réseau (nécessite <code>EGRESS_NETWORK=true</code>)</td>
+                                        <td><code>http://vllm:8000</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>VLLM_MODEL</code></td>
+                                        <td data-translate="text.configuration.t13">Nom du modèle servi par votre instance vLLM</td>
+                                        <td data-translate="configuration.environment.vllm_model_default">Écrit dans .env par l’installateur</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>EGRESS_NETWORK</code></td>
+                                        <td data-translate="text.configuration.t14">Donne au backend et au worker une route vers l’extérieur du réseau interne, pour les connecteurs, l’accès au web public ou les services de votre propre réseau. Demandé par le programme d’installation.</td>
+                                        <td><code>false</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>TLS_MODE</code></td>
+                                        <td data-translate="text.configuration.t15">Certificat HTTPS : <code>internal</code> (créé sur votre serveur), <code>custom</code> (le vôtre), <code>auto</code> (Let&rsquo;s Encrypt) ou <code>off</code></td>
+                                        <td><code>internal</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>EMBEDDING_MODEL</code></td>
+                                        <td data-translate="text.configuration.t16">Modèle d’embedding multilingue (inclus dans l’image)</td>
+                                        <td data-translate="configuration.environment.embedding_default">Intégré</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>ALLOWED_ORIGINS</code></td>
+                                        <td data-translate="text.configuration.t17">Origines CORS autorisées, séparées par des virgules. Si le champ est vide, les valeurs par défaut FRONTEND_URL et API_URL sont utilisées.</td>
+                                        <td data-translate="text.configuration.t18">Vide</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>WIDGET_DOMAINS</code></td>
+                                        <td data-translate="text.configuration.t19">Domaines supplémentaires autorisés à intégrer des widgets de chat</td>
+                                        <td data-translate="text.configuration.t20">Vide</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>SSO_ENABLED</code></td>
+                                        <td data-translate="text.configuration.t21">Activer l’authentification unique (SSO) via OpenID Connect (OIDC)</td>
+                                        <td><code>false</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>ENABLE_API_DOCS</code></td>
+                                        <td data-translate="configuration.environment.api_docs_desc">Expose la documentation OpenAPI sur /docs et /redoc. À laisser désactivé en production.</td>
+                                        <td><code>false</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>RUN_MIGRATIONS_ON_STARTUP</code></td>
+                                        <td data-translate="text.configuration.t22">Exécuter les migrations de base de données au démarrage de l’API. Définissez la valeur sur false sur les réplicas secondaires.</td>
+                                        <td><code>true</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>AUTH_COOKIE_SECURE</code></td>
+                                        <td data-translate="text.configuration.t23">Définir l’attribut Secure sur le cookie d’authentification. Doit être true en production (HTTPS).</td>
+                                        <td><code>true</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>FRONTEND_URL</code></td>
+                                        <td data-translate="configuration.environment.frontend_url_desc">URL d'accès Frontend</td>
+                                        <td data-translate="text.configuration.t24">https://&lt;app-domain&gt;</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>API_URL</code></td>
+                                        <td data-translate="configuration.environment.api_url_desc">URL de l'API Backend</td>
+                                        <td data-translate="text.configuration.t25">https://&lt;api-domain&gt;</td>
+                                    </tr>
+                                <tr>
+<td><code>VLLM_TRAINING_MODEL</code></td>
+<td data-translate="configuration.environment.training_model_desc">Modèle de base pour l’entraînement ; ses poids doivent être dans le volume <code>vllm_models</code></td>
+<td data-translate="configuration.environment.compose_default">Défini dans le fichier compose</td>
+</tr>
+<tr>
+<td><code>SSO_ALLOWED_EMAIL_DOMAINS</code></td>
+<td><span data-translate="text.configuration.l1">Domaines e-mail autorisés à se connecter via SSO.</span> <strong data-translate="text.configuration.t26">Vide : autorise tous les comptes de votre fournisseur d’identité</strong><span data-translate="text.configuration.l2">; définissez-le.</span></td>
+<td data-translate="configuration.environment.empty">Vide</td>
+</tr>
+<tr>
+<td><code>LOGIN_DEVICE_STEP_UP</code></td>
+<td data-translate="configuration.environment.step_up_desc">Demander un code de récupération lors d’une connexion par mot de passe depuis un appareil ou une adresse IP inconnus</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>LLM_PII_MASK_ENABLED</code></td>
+<td data-translate="configuration.environment.pii_mask_desc">Masquer les numéros de carte, IBAN, identifiants nationaux, e-mails et téléphones dans les requêtes envoyées au modèle (les noms ne sont pas couverts)</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AUDIT_HMAC_KEY</code></td>
+<td data-translate="configuration.environment.audit_key_desc">Clé qui signe les entrées d’audit. Obligatoire ; conservez-la en lieu sûr.</td>
+<td data-translate="configuration.environment.generated">Généré</td>
+</tr>
+<tr>
+<td><code>AUDIT_CHAIN_COPY_HOST_DIR</code></td>
+<td data-translate="configuration.environment.audit_host_dir_desc">Dossier du serveur, idéalement monté depuis une autre machine, pour une seconde copie de la chaîne d’audit. Demandé par l’installateur.</td>
+<td data-translate="configuration.environment.empty">Vide</td>
+</tr>
+<tr>
+<td><code>AUDIT_CHAIN_HEAD_DIR</code></td>
+<td data-translate="configuration.environment.audit_dir_desc">Mettre <code>/app/audit_chain_copy</code> pour écrire la seconde copie dans ce dossier</td>
+<td data-translate="configuration.environment.empty">Vide</td>
+</tr>
+<tr>
+<td><code>AUDIT_CHAIN_HEAD_URL</code></td>
+<td data-translate="configuration.environment.audit_url_desc">Ou une adresse web de votre réseau qui reçoit la seconde copie</td>
+<td data-translate="configuration.environment.empty">Vide</td>
+</tr>
+<tr>
+<td><code>WEBHOOK_ALLOWED_HOSTS</code></td>
+<td data-translate="configuration.environment.webhook_hosts_desc">Hôtes internes que les webhooks peuvent appeler, par exemple votre SIEM (séparés par des virgules)</td>
+<td data-translate="configuration.environment.empty">Vide</td>
+</tr>
+</tbody>
+                            </table>
+                        </div>
+
+                    </section>
+
+                    <section id="database">
+                        <h2 id="database-configuration" data-translate="configuration.database.title">Configuration Base de Données</h2>
+                        <p data-translate="configuration.database.subtitle">Configurez les paramètres de base de données pour des performances optimales.</p>
+
+                        <div class="integration-section">
+                            <h3 id="postgresql-settings" data-translate="configuration.database.postgresql">Paramètres PostgreSQL</h3>
+                            <div class="code-block">
+                                <pre><code># Database configuration
+POSTGRES_DB=raghim_ai
+POSTGRES_USER=raghim_user
+POSTGRES_PASSWORD=your-secure-password
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+
+# Or use a full connection URL (takes precedence)
+DATABASE_URL=postgresql://raghim_user:your-secure-password@postgres:5432/raghim_ai
+
+# Connection pooling (per API replica)
+DB_POOL_SIZE=10
+DB_MAX_OVERFLOW=20
+DB_POOL_TIMEOUT=10
+DB_STATEMENT_TIMEOUT_MS=30000</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="redis-cache-settings" data-translate="configuration.database.redis">Paramètres Cache Redis</h3>
+                            <div class="code-block">
+                                <pre><code># Redis configuration
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_PASSWORD=secure_password</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="ai-models">
+                        <h2 id="ai-model-settings" data-translate="configuration.ai_models.title">Paramètres Modèles IA</h2>
+                        <p data-translate="configuration.ai_models.subtitle">Configurez les modèles IA et les paramètres de traitement.</p>
+
+                        <div class="integration-section">
+                            <h3 id="model-configuration" data-translate="configuration.ai_models.model_config">Configuration Modèle</h3>
+                            <div class="code-block">
+                                <pre><code># vLLM — self-hosted inference (data stays on your infrastructure)
+VLLM_BASE_URL=http://vllm:8000
+VLLM_MODEL=&lt;model-name&gt;   # weights must already be in the vllm_models volume
+
+# The embedding model is bundled in the image; no setting is needed</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="model-server-settings" data-translate="configuration.ai_models.performance_settings">Paramètres du serveur de modèles</h3>
+                            <div class="code-block">
+                                <pre><code># Context length and GPU memory share of the model server
+VLLM_MAX_MODEL_LEN=12288
+VLLM_GPU_MEMORY_UTILIZATION=0.90
+VLLM_TENSOR_PARALLEL_SIZE=1   # number of GPUs the model is split across</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="security-config">
+                        <h2 id="security-configuration" data-translate="configuration.security.title">Configuration Sécurité</h2>
+                        <p data-translate="configuration.security.subtitle">Configurez les paramètres de sécurité et les contrôles d'accès.</p>
+
+                        <div class="integration-section">
+                            <h3 id="authentication-settings" data-translate="configuration.security.auth_settings">Paramètres Authentification</h3>
+                            <div class="code-block">
+                                <pre><code># JWT configuration (only the secret key is operator-configurable)
+JWT_SECRET_KEY=your-secret-key-minimum-32-chars
+
+# SSO via OpenID Connect
+SSO_ENABLED=false
+SSO_OIDC_DISCOVERY_URL=https://idp.example.com/.well-known/openid-configuration
+SSO_CLIENT_ID=your-client-id
+SSO_CLIENT_SECRET=your-client-secret
+SSO_PROVIDER_NAME=SSO
+# Empty allows every account at your identity provider
+SSO_ALLOWED_EMAIL_DOMAINS=yourcompany.com</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="cors-cookie-configuration" data-translate="configuration.security.access_control">Configuration CORS et cookies</h3>
+                            <p data-translate="configuration.security.access_note">Restreignez l’accès par adresse IP sur votre pare-feu ou proxy inverse. Les limites de débit et seuils d’abus des widgets se règlent par variables d’environnement.</p>
+                            <div class="code-block">
+                                <pre><code># CORS — restrict to your actual domains
+ALLOWED_ORIGINS=https://your-app-domain.com,https://your-api-domain.com
+
+# Widget embedding — only list domains that host your embedded chat widgets
+WIDGET_DOMAINS=https://your-customer-site.com
+
+# Widget rate limiting (abuse protection)
+WIDGET_RATE_LIMIT_IP_PER_MINUTE=&lt;policy-default&gt;
+
+# Auth cookie — must be true when serving over HTTPS
+AUTH_COOKIE_SECURE=true</code></pre>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="performance">
+                        <h2 id="performance-tuning" data-translate="configuration.performance.title">Optimisation Performance</h2>
+                        <p data-translate="configuration.performance.subtitle">Optimisez les performances système pour votre environnement.</p>
+
+                        <div class="integration-section">
+                            <h3 id="resource-allocation-docker-compose" data-translate="configuration.performance.resource_allocation">Allocation des ressources (Docker Compose)</h3>
+                            <p data-translate="text.configuration.t27">Ces paramètres définissent les limites de ressources Docker Compose pour le conteneur de chaque service.</p>
+                            <div class="code-block">
+                                <pre><code># Docker Compose resource limits for the backend container
+BACKEND_CPU_LIMIT=8.0
+BACKEND_MEMORY_LIMIT=8G
+BACKEND_CPU_RESERVATION=2.0
+BACKEND_MEMORY_RESERVATION=4G
+
+# Celery worker concurrency (document processing)
+CELERY_CONCURRENCY=4</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="optimization-settings" data-translate="configuration.performance.optimization_settings">Paramètres Optimisation</h3>
+                            <div class="code-block">
+                                <pre><code># API documentation (disable in production)
+ENABLE_API_DOCS=false
+
+# Database migration on startup (disable on secondary API replicas)
+RUN_MIGRATIONS_ON_STARTUP=true
+
+# Scheduled background jobs (disable on secondary API replicas)
+ENABLE_APSCHEDULER=true
+
+# Logging
+LOG_LEVEL=INFO</code></pre>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="deployment-guide.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.deployment">Déploiement</strong></a><a class="page-nav-next" href="best-practices.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.best_practices">Meilleures Pratiques</strong></a></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

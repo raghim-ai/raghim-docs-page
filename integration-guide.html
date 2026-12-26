@@ -17,6 +17,12 @@
     <meta property="og:description" content="Integration guide for Raghim AI Enterprise Agent Platform - API integration and embedding">
     <meta property="og:url" content="https://doc.raghim.com/integration-guide.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/integration-guide.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/integration-guide.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/integration-guide.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Integration Guide - Raghim AI Enterprise Agent Platform", "headline": "Integration Guide - Raghim AI Enterprise Agent Platform", "description": "Integration guide for Raghim AI Enterprise Agent Platform - API integration and embedding", "inLanguage": "en", "url": "https://doc.raghim.com/integration-guide.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Build"}, {"@type": "ListItem", "position": 3, "name": "Integration Guide - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/integration-guide.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.integration_guide.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -75,13 +81,13 @@
                 <p class="page-subtitle" data-translate="integration_guide.header.subtitle">Enterprise integration guide for Raghim AI Enterprise Agent Platform</p>
             </div>
 
-            <div class="info-box" style="margin-top:1.5rem;">
+            <div data-translate="text.integration_guide.t2" class="info-box" style="margin-top:1.5rem;">
                             <strong>Integration Flow:</strong> Auth first -> API test -> Embed/automation integration -> Event validation -> Production hardening.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="integration_guide.toc.title">Integration Topics</h3>
+                    <h3 id="integration-topics" data-translate="integration_guide.toc.title">Integration Topics</h3>
                     <ul class="toc">
                         <li><a href="#api-integration" data-translate="integration_guide.toc.api_integration">API Integration</a></li>
                         <li><a href="#widget-embedding" data-translate="integration_guide.toc.widget_embedding">Widget Embedding</a></li>
@@ -93,11 +99,11 @@
 
                 <div class="content">
                     <section id="api-integration">
-                        <h2 data-translate="integration_guide.api_integration.title">API Integration</h2>
+                        <h2 id="api-integration-2" data-translate="integration_guide.api_integration.title">API Integration</h2>
                         <p data-translate="integration_guide.api_integration.subtitle">Integrate Raghim AI Enterprise Agent Platform with your existing applications using our comprehensive REST API.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.api_integration.base_url">Base URL</h3>
+                            <h3 id="base-url" data-translate="integration_guide.api_integration.base_url">Base URL</h3>
                             <div class="code-block">
                                 <pre><code>https://&lt;your-domain&gt;/api</code></pre>
                             </div>
@@ -105,7 +111,7 @@
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.api_integration.authentication">Authentication</h3>
+                            <h3 id="authentication-2" data-translate="integration_guide.api_integration.authentication">Authentication</h3>
                             <p data-translate="integration_guide.api_integration.auth_desc">All API requests require authentication using JWT tokens.</p>
                             <div class="code-block">
                                 <pre><code>Authorization: Bearer YOUR_JWT_TOKEN</code></pre>
@@ -113,7 +119,7 @@
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.api_integration.endpoints">Common Endpoints</h3>
+                            <h3 id="common-endpoints" data-translate="integration_guide.api_integration.endpoints">Common Endpoints</h3>
                             <div class="api-categories">
                                 <div class="api-category">
                                     <h4 data-translate="integration_guide.api_integration.documents">Document Management</h4>
@@ -144,12 +150,12 @@
                     </section>
 
                     <section id="widget-embedding">
-                        <h2 data-translate="integration_guide.widget_embedding.title">Widget Embedding</h2>
+                        <h2 id="widget-embedding-2" data-translate="integration_guide.widget_embedding.title">Widget Embedding</h2>
                         <p data-translate="integration_guide.widget_embedding.subtitle">Embed Raghim AI chat widgets directly into your existing applications.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.widget_embedding.basic">Basic Widget Embedding</h3>
-                            <p data-translate="integration_guide.widget.generated">Each widget is generated from the <strong>Widgets</strong> page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page — no separate script initialization required.</p>
+                            <h3 id="basic-widget-embedding" data-translate="integration_guide.widget_embedding.basic">Basic Widget Embedding</h3>
+                            <p><span data-translate="text.integration_guide.l1">Each widget is generated from the</span> <strong data-translate="text.integration_guide.t3">Widgets</strong> <span data-translate="text.integration_guide.l2">page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page — no separate script initialization required.</span></p>
                             <div class="code-block">
                                 <pre><code>&lt;!-- Illustrative only: generated snippet from Widgets -&gt; Embed Code --&gt;
 &lt;!-- note: "Actual markup and options are versioned per deployment profile" --&gt;</code></pre>
@@ -157,18 +163,18 @@
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.widget_embedding.custom_styling">Custom Styling</h3>
-                            <p data-translate="integration_guide.widget.theme">Widget theme, position, and color options are configured on the <strong>Widgets</strong> page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</p>
+                            <h3 id="custom-styling" data-translate="integration_guide.widget_embedding.custom_styling">Custom Styling</h3>
+                            <p><span data-translate="text.integration_guide.l3">Widget theme, position, and color options are configured on the</span> <strong data-translate="text.integration_guide.t4">Widgets</strong> <span data-translate="text.integration_guide.l4">page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</span></p>
                         </div>
                     </section>
 
 
                     <section id="authentication">
-                        <h2 data-translate="integration_guide.authentication.title">Authentication</h2>
+                        <h2 id="authentication-3" data-translate="integration_guide.authentication.title">Authentication</h2>
                         <p data-translate="integration_guide.authentication.subtitle">Secure authentication methods for API access.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.authentication.jwt">JWT Token Authentication</h3>
+                            <h3 id="jwt-token-authentication" data-translate="integration_guide.authentication.jwt">JWT Token Authentication</h3>
                             <div class="code-block">
                                 <pre><code># Log in (form encoded, not JSON)
 curl -X POST https://&lt;your-domain&gt;/api/token \
@@ -183,47 +189,47 @@ curl https://&lt;your-domain&gt;/api/&lt;collection-operation&gt; \
 
                     
                     <section id="integration-verification">
-                        <h2>Integration Verification</h2>
-                        <p>Validate your integration in this order:</p>
+                        <h2 data-translate="text.integration_guide.t5" id="integration-verification-2">Integration Verification</h2>
+                        <p data-translate="text.integration_guide.t6">Validate your integration in this order:</p>
                         <ul>
-                            <li>Authenticate and verify token/cookie behavior.</li>
-                            <li>Call one read endpoint and one write endpoint.</li>
-                            <li>Validate error handling and retry strategy.</li>
-                            <li>Confirm audit/trace visibility for key actions.</li>
-                            <li>Confirm agent flow triggers and MCP tool calls succeed in staging before enabling in production.</li>
+                            <li data-translate="text.integration_guide.t7">Authenticate and verify token/cookie behavior.</li>
+                            <li data-translate="text.integration_guide.t8">Call one read endpoint and one write endpoint.</li>
+                            <li data-translate="text.integration_guide.t9">Validate error handling and retry strategy.</li>
+                            <li data-translate="text.integration_guide.t10">Confirm audit/trace visibility for key actions.</li>
+                            <li data-translate="text.integration_guide.t11">Confirm agent flow triggers and MCP tool calls succeed in staging before enabling in production.</li>
                         </ul>
                     </section>
 
                     <section id="automation-integration">
-                        <h2 data-translate="integration_guide.automation.title">Workflow Automation & MCP Integration</h2>
+                        <h2 id="workflow-automation-mcp-integration" data-translate="integration_guide.automation.title">Workflow Automation & MCP Integration</h2>
                         <p data-translate="integration_guide.automation.subtitle">Connect external tools and systems to agent flows with connectors and the Model Context Protocol (MCP).</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.automation.connectors">Connectors</h3>
-                            <p data-translate="integration_guide.connectors.setup">Connectors are set up on the <strong>Connectors</strong> page. They include OAuth-based connections to third-party cloud storage and SaaS data sources, whose actions can be used in agent flows.</p>
+                            <h3 id="connectors" data-translate="integration_guide.automation.connectors">Connectors</h3>
+                            <p><span data-translate="text.integration_guide.l5">Connectors are set up on the</span> <strong data-translate="text.integration_guide.t12">Connectors</strong> <span data-translate="text.integration_guide.l6">page. They include OAuth-based connections to third-party cloud storage and SaaS data sources, whose actions can be used in agent flows.</span></p>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.automation.mcp">MCP Tool Integration</h3>
-                            <p>The platform supports the <strong>Model Context Protocol (MCP)</strong> for connecting external tools, databases, and APIs to agent flows at runtime.</p>
+                            <h3 id="mcp-tool-integration" data-translate="integration_guide.automation.mcp">MCP Tool Integration</h3>
+                            <p data-translate="text.integration_guide.t13">The platform supports the <strong>Model Context Protocol (MCP)</strong> for connecting external tools, databases, and APIs to agent flows at runtime.</p>
                             <div class="api-categories">
                                 <div class="api-category">
-                                    <h4>MCP Server Configuration</h4>
-                                    <p data-translate="integration_guide.mcp.add">Add MCP servers via the <strong>Connectors</strong> page. Each server exposes a set of callable tools available within flow nodes.</p>
+                                    <h4 data-translate="text.integration_guide.t14">MCP Server Configuration</h4>
+                                    <p><span data-translate="text.integration_guide.l7">Add MCP servers via the</span> <strong data-translate="text.integration_guide.t15">Connectors</strong> <span data-translate="text.integration_guide.l8">page. Each server exposes a set of callable tools available within flow nodes.</span></p>
                                 </div>
                                 <div class="api-category">
-                                    <h4>SQL Database Connector</h4>
+                                    <h4 data-translate="text.integration_guide.t16">SQL Database Connector</h4>
                                     <p data-translate="integration_guide.databases.sql">Connect SQL databases (PostgreSQL, MySQL, Oracle) to enable natural-language-to-SQL query flows within the agent engine.</p>
                                 </div>
                                 <div class="api-category">
-                                    <h4>Tool Allowlisting</h4>
-                                    <p>Each MCP server's tools can be individually allowlisted to enforce least-privilege access within flows.</p>
+                                    <h4 data-translate="text.integration_guide.t17">Tool Allowlisting</h4>
+                                    <p data-translate="text.integration_guide.t18">Each MCP server's tools can be individually allowlisted to enforce least-privilege access within flows.</p>
                                 </div>
                             </div>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.automation.agent_flows">Agent Flow Triggers</h3>
+                            <h3 id="agent-flow-triggers" data-translate="integration_guide.automation.agent_flows">Agent Flow Triggers</h3>
                             <p data-translate="integration_guide.flows.triggers">Agent flows can be triggered by a webhook call, on a schedule, or by incoming events. Flows support conditional branching, human approval steps, and multi-step tool execution.</p>
                             <div class="code-block">
                                 <pre><code># Trigger an agent flow by webhook (illustrative)
@@ -239,15 +245,15 @@ Content-Type: application/json
                     </section>
 
                     <section id="examples">
-                        <h2 data-translate="integration_guide.examples.title">Code Examples</h2>
+                        <h2 id="code-examples" data-translate="integration_guide.examples.title">Code Examples</h2>
                         <p data-translate="integration_guide.examples.subtitle">Practical examples for common integration scenarios.</p>
 
-                        <div class="warning-box" style="margin-top:1rem;">
+                        <div data-translate="text.integration_guide.t19" class="warning-box" style="margin-top:1rem;">
                             <strong>Note:</strong> No official SDK is published. Use your preferred HTTP client. See the <a href="api-quickstart.html">API Quickstart</a> for the same calls with <code>curl</code>.
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="integration_guide.examples.python">Python Integration</h3>
+                            <h3 id="python-integration" data-translate="integration_guide.examples.python">Python Integration</h3>
                             <div class="code-block">
                                 <pre><code>import requests
 

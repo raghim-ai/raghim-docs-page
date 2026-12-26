@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="text.mcp_setup.t1">Configuration MCP - Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Connectez Claude, Cursor et d’autres clients MCP aux bases de connaissances et aux flux Raghim">
+    <link rel="canonical" href="https://doc.raghim.com/fr/mcp-setup.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="MCP Setup - Raghim AI">
+    <meta property="og:description" content="Connectez Claude, Cursor et d’autres clients MCP aux bases de connaissances et aux flux Raghim">
+    <meta property="og:url" content="https://doc.raghim.com/fr/mcp-setup.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/mcp-setup.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/mcp-setup.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/mcp-setup.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Configuration MCP - Raghim AI", "headline": "Configuration MCP - Raghim AI", "description": "Connectez Claude, Cursor et d’autres clients MCP aux bases de connaissances et aux flux Raghim", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/mcp-setup.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Développer"}, {"@type": "ListItem", "position": 3, "name": "Configuration MCP - Raghim AI", "item": "https://doc.raghim.com/fr/mcp-setup.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.mcp_setup.t2" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" class="active" aria-current="page" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="text.mcp_setup.t3">Configuration MCP</h1>
+                <p data-translate="text.mcp_setup.t4" class="page-subtitle">Utiliser Raghim depuis Claude, Cursor et d’autres clients MCP</p>
+            </div>
+
+            <div data-translate="text.mcp_setup.t5" class="info-box"><strong>Ce que cela fait :</strong> connecte Claude, ChatGPT, Claude Code, Cursor et d’autres clients MCP à vos bases de connaissances et flux d’agents Raghim. Votre administrateur doit avoir activé le serveur MCP (<code>MCP_SERVER_ENABLED=true</code> sur les installations auto-hébergées).</div>
+
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t6" id="1-create-an-access-token">1. Créer un jeton d’accès</h2>
+<p data-translate="text.mcp_setup.t7">Vous utilisez Claude ou ChatGPT avec app.raghim.com ? Vous pouvez vous connecter directement, sans jeton : passez à l’étape 2.</p>
+            <p data-translate="text.mcp_setup.t8">Dans Raghim, ouvrez <strong>Security Settings &rarr; MCP access tokens</strong>, nommez le jeton, choisissez les portées et une date d’expiration, puis copiez-le. Il commence par <code>rgh_</code> et n’est affiché qu’<strong>une seule fois</strong>. Les jetons vous appartiennent, portent votre organisation et votre rôle, et peuvent être révoqués à tout moment.</p>
+            <div class="security-grid">
+              <div class="security-card"><h3 data-translate="text.mcp_setup.t9" id="read">read</h3><p data-translate="text.mcp_setup.t10">Lister vos collections et y effectuer des recherches, lister et consulter les flux.</p></div>
+              <div class="security-card"><h3 data-translate="text.mcp_setup.t11" id="run">run</h3><p data-translate="text.mcp_setup.t12">Exécuter les flux dont vous êtes propriétaire et qui sont marqués MCP-safe.</p></div>
+              <div class="security-card"><h3 data-translate="text.mcp_setup.t13" id="build">build</h3><p data-translate="text.mcp_setup.t14">Créer des brouillons, modifier, mettre en pause et reprendre vos flux. Les flux nouveaux ou modifiés ne sont jamais déployés depuis MCP.</p></div>
+            </div></section>
+
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t15" id="2-add-the-server-to-your-client">2. Ajouter le serveur à votre client</h2>
+            <p data-translate="text.mcp_setup.t16">Choisissez votre client. Demandez ensuite à votre assistant d’exécuter <code>whoami</code> pour confirmer la connexion.</p>
+            <div class="mcp-tabs"><button data-translate="text.mcp_setup.t17" type="button" class="mcp-tab active" data-tab="signin">Claude / ChatGPT</button><button data-translate="text.mcp_setup.t18" type="button" class="mcp-tab" data-tab="claude-code">Claude Code</button><button data-translate="text.mcp_setup.t19" type="button" class="mcp-tab" data-tab="cursor">Cursor</button><button data-translate="text.mcp_setup.t20" type="button" class="mcp-tab" data-tab="codex">Codex</button><button data-translate="text.mcp_setup.t21" type="button" class="mcp-tab" data-tab="desktop">Claude Desktop</button><button data-translate="text.mcp_setup.t22" type="button" class="mcp-tab" data-tab="other">Autres clients</button></div>
+            <div class="mcp-panel active" id="tab-signin"><p data-translate="text.mcp_setup.t23">Sur app.raghim.com, aucun jeton n’est nécessaire. Ajoutez cette URL comme connecteur personnalisé dans Claude (web ou bureau) ou ChatGPT, puis connectez-vous avec Raghim et approuvez l’accès :</p><div class="code-block"><pre><code>https://app.raghim.com/mcp</code></pre></div><p data-translate="text.mcp_setup.t24">Vous pouvez déconnecter une application à tout moment sous <strong>Security Settings &rarr; MCP access tokens &rarr; Connected apps</strong>.</p></div><div class="mcp-panel" id="tab-claude-code"><p data-translate="text.mcp_setup.t25">Une seule commande :</p><div class="code-block"><pre><code>claude mcp add --transport http raghim https://app.raghim.com/mcp \
+  --header "Authorization: Bearer rgh_YOUR_TOKEN"</code></pre></div></div><div class="mcp-panel" id="tab-cursor"><p data-translate="text.mcp_setup.t26">Ajoutez à <code>~/.cursor/mcp.json</code> (ou <code>.cursor/mcp.json</code> dans un projet) :</p><div class="code-block"><pre><code>{
+  "mcpServers": {
+    "raghim": {
+      "url": "https://app.raghim.com/mcp",
+      "headers": { "Authorization": "Bearer rgh_YOUR_TOKEN" }
+    }
+  }
+}</code></pre></div><p data-translate="text.mcp_setup.t27">Activez ensuite le serveur sous Cursor Settings &rarr; MCP.</p><div data-translate="text.mcp_setup.t28" class="info-box">D’après les paramètres de serveur distant documentés par Cursor.</div></div><div class="mcp-panel" id="tab-codex"><p data-translate="text.mcp_setup.t29">Codex CLI et l’extension Codex pour IDE partagent <code>~/.codex/config.toml</code>. Exportez votre jeton, puis référencez-le par son nom de variable afin qu’il ne soit pas stocké dans le fichier :</p><div class="code-block"><pre><code>export RAGHIM_TOKEN=rgh_YOUR_TOKEN
+
+# ~/.codex/config.toml
+[mcp_servers.raghim]
+url = "https://app.raghim.com/mcp"
+bearer_token_env_var = "RAGHIM_TOKEN"</code></pre></div><p data-translate="text.mcp_setup.t30">Redémarrez Codex, puis exécutez <code>/mcp</code> pour vérifier que le serveur figure dans la liste. Les anciennes versions de Codex peuvent nécessiter l’activation préalable de la prise en charge des serveurs distants ; si le serveur ne se charge pas, mettez Codex à jour.</p><div data-translate="text.mcp_setup.t31" class="info-box">D’après les paramètres de serveur distant documentés par Codex.</div></div><div class="mcp-panel" id="tab-desktop"><p data-translate="text.mcp_setup.t32">Pour utiliser un jeton d’accès au lieu de vous connecter (par exemple sur une installation auto-hébergée), utilisez la passerelle <code>mcp-remote</code> dans <code>claude_desktop_config.json</code> :</p><div class="code-block"><pre><code>{
+  "mcpServers": {
+    "raghim": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://app.raghim.com/mcp",
+               "--header", "Authorization: Bearer rgh_YOUR_TOKEN"]
+    }
+  }
+}</code></pre></div><p data-translate="text.mcp_setup.t33">Nécessite Node.js.</p></div><div class="mcp-panel" id="tab-other"><p data-translate="text.mcp_setup.t34">VS Code, Windsurf, Cline, Zed et tout autre client prenant en charge les serveurs MCP distants en <strong>streamable HTTP</strong> avec des en-têtes personnalisés fonctionnent de la même manière. Saisissez :</p><ul><li data-translate="text.mcp_setup.t35">URL : <code>https://app.raghim.com/mcp</code></li><li data-translate="text.mcp_setup.t36">En-tête : <code>Authorization: Bearer rgh_YOUR_TOKEN</code></li></ul><p data-translate="text.mcp_setup.t37">Les noms des fichiers de configuration et des champs (<code>url</code>, <code>serverUrl</code>, <code>headers</code>) varient selon le client : consultez sa documentation MCP. Les clients qui ne gèrent que stdio peuvent utiliser la passerelle <code>mcp-remote</code> présentée sous Claude Desktop.</p><div data-translate="text.mcp_setup.t38" class="info-box">Indications générales fondées sur la norme MCP.</div></div></section>
+            <style>
+            .mcp-tabs{display:flex;flex-wrap:wrap;gap:.25rem;border-bottom:1px solid #ddd;margin:1rem 0}
+            .mcp-tab{background:none;border:0;border-bottom:3px solid transparent;padding:.6rem 1rem;cursor:pointer;font:inherit;color:inherit}
+            .mcp-tab.active{border-bottom-color:#1976d2;font-weight:600}
+            .mcp-panel{display:none}.mcp-panel.active{display:block}
+            </style>
+            <script>
+            document.querySelectorAll('.mcp-tab').forEach(function(b){b.onclick=function(){
+              document.querySelectorAll('.mcp-tab,.mcp-panel').forEach(function(e){e.classList.remove('active')});
+              b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('active');}});
+            </script>
+
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t39" id="3-tools">3. Outils</h2>
+            <ul>
+              <li data-translate="text.mcp_setup.t40"><code>whoami</code> : l’identité sous laquelle le jeton agit, et ses portées.</li>
+              <li data-translate="text.mcp_setup.t41"><code>list_collections</code>, <code>search_collection</code> : parcourir vos bases de connaissances et y effectuer des recherches. Le modèle de votre client rédige la réponse à partir des passages renvoyés.</li>
+              <li data-translate="text.mcp_setup.t42"><code>list_flows</code>, <code>get_flow</code> : consulter vos flux d’agents (<code>get_flow</code> inclut le graphe avec un jeton de portée build).</li>
+              <li data-translate="text.mcp_setup.t43"><code>run_flow</code> : exécuter un flux côté serveur. Le flux doit vous appartenir, être actif (ni brouillon ni en pause), être marqué <strong>MCP-safe</strong> et ne comporter aucune étape d’envoi WhatsApp. Pour le marquer, activez <strong>MCP-safe</strong> dans l’éditeur de flux ; l’enregistrement du flux le désactive de nouveau. Ne marquez que les flux qui n’envoient rien en dehors de Raghim.</li>
+              <li data-translate="text.mcp_setup.t44"><code>draft_flow</code>, <code>update_flow</code> : créer ou modifier un flux. Les brouillons sont enregistrés sans être déployés, les flux actifs ne peuvent pas être modifiés et une modification n’accorde jamais le statut MCP-safe.</li>
+              <li data-translate="text.mcp_setup.t45"><code>pause_flow</code>, <code>resume_flow</code> : arrêter un flux actif, ou réactiver un flux en pause. La reprise ne fonctionne que si le flux n’a pas changé depuis sa mise en pause.</li>
+<li data-translate="text.mcp_setup.t46"><code>deploy_flow</code> : ne déploie jamais. Il vous renvoie vers l’éditeur de flux, où une personne appuie sur Deploy.</li>
+            </ul></section>
+
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t47" id="4-credits-and-your-own-openai-key">4. Crédits et votre propre clé OpenAI</h2>
+            <p data-translate="text.mcp_setup.t48">Avec les offres à crédits, une recherche coûte 1 crédit, et les exécutions de flux et les brouillons consomment des crédits comme dans l’application. Les administrateurs de l’organisation peuvent fournir leur propre clé OpenAI sous <strong>Security Settings &rarr; Your own OpenAI key</strong> : les exécutions de flux et les brouillons utilisent alors cette clé pour la génération. Si la clé échoue, l’appel échoue avec une erreur explicite et ne bascule jamais sur la clé de la plateforme. Les embeddings restent toujours sur la plateforme et, avec votre propre clé, vos prompts sont envoyés à OpenAI sous votre compte.</p></section>
+
+            <section class="integration-section"><h2 data-translate="text.mcp_setup.t49" id="5-self-hosted-notes">5. Remarques pour l’auto-hébergement</h2>
+            <p data-translate="text.mcp_setup.t50">Utilisez votre propre hôte dans l’URL et connectez-vous avec un jeton d’accès. Une installation isolée du réseau (air-gapped) ne peut être utilisée que depuis des clients locaux sur le même réseau.</p></section>
+
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="api-quickstart.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.api_quickstart">Démarrage API</strong></a><a class="page-nav-next" href="integration-guide.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.integration">Guide d'intégration</strong></a></nav></div>
+    </main>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+

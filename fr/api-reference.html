@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="api_reference.meta.title">Référence API - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <meta name="description" content="Référence de l’API d’entreprise de la plateforme d’agents IA Raghim AI Enterprise Agent Platform : authentification, documents, chat et points de terminaison de chat en direct" data-translate="api_reference.meta.description">Référence API complète pour le Plateforme d'agents IA entreprise Raghim AI - authentification, documents, chat et endpoints de chat en direct
+    <link rel="canonical" href="https://doc.raghim.com/fr/api-reference.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="API Reference - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Référence de l’API d’entreprise de la plateforme d’agents IA Raghim AI Enterprise Agent Platform : authentification, documents, chat et points de terminaison de chat en direct">
+    <meta property="og:url" content="https://doc.raghim.com/fr/api-reference.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/api-reference.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/api-reference.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/api-reference.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Référence API - Plateforme d'agents IA entreprise Raghim AI", "headline": "Référence API - Plateforme d'agents IA entreprise Raghim AI", "description": "Référence de l’API d’entreprise de la plateforme d’agents IA Raghim AI Enterprise Agent Platform : authentification, documents, chat et points de terminaison de chat en direct", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/api-reference.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Développer"}, {"@type": "ListItem", "position": 3, "name": "Référence API - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/api-reference.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.api_reference.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" class="active" aria-current="page" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="api_reference.header.title">Référence API</h1>
+                <p class="page-subtitle" data-translate="api_reference.header.subtitle">Documentation de l’API entreprise de la plateforme d’agents IA Raghim AI</p>
+            </div>
+
+            <div data-translate="text.api_reference.t2" class="warning-box" style="margin-top:1.5rem;"><strong>Remarque :</strong> les noms d’opérations figurant sur cette page sont fictifs. Les routes et schémas exacts sont communiqués lors de l’intégration technique. Pour des appels fonctionnels, consultez le <a href="api-quickstart.html">guide de démarrage rapide de l’API</a>.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="api-endpoints" data-translate="api_reference.toc.title">Endpoints API</h3>
+                    <ul class="toc">
+                        <li><a href="#authentication" data-translate="api_reference.toc.authentication">Authentification</a></li>
+                        <li><a href="#documents" data-translate="api_reference.toc.documents">Gestion Documents</a></li>
+                        <li><a href="#chat" data-translate="api_reference.toc.chat">Chat & IA</a></li>
+                        <li><a href="#live-chat" data-translate="api_reference.toc.live_chat">Chat en Direct</a></li>
+                        <li><a href="#banking" data-translate="api_reference.toc.banking">Intégration Bancaire</a></li>
+                        <li><a href="#admin" data-translate="api_reference.toc.admin">Fonctions Admin</a></li>
+                        <li><a href="#analytics" data-translate="api_reference.toc.analytics">Analytiques</a></li>
+                        <li><a href="#widgets" data-translate="api_reference.toc.widgets">Widgets</a></li>
+                        <li><a href="#agent-flows" data-translate="api_reference.toc.agent_flows">Agent Flows</a></li>
+                        <li><a href="#mcp-tools" data-translate="api_reference.toc.mcp_tools">MCP Tools</a></li>
+                        <li><a href="#voice" data-translate="api_reference.toc.voice">Voice</a></li>
+                        <li><a href="#organizations" data-translate="api_reference.toc.organizations">Organizations</a></li>
+                        <li><a href="#conversations" data-translate="api_reference.toc.conversations">Conversations</a></li>
+                        <li><a href="#connectors" data-translate="api_reference.toc.connectors">Connecteurs externes</a></li>
+                        <li><a href="#approvals" data-translate="api_reference.toc.approvals">Flux d'approbation</a></li>
+                        <li><a href="#billing" data-translate="api_reference.toc.billing">Facturation</a></li>
+                        <li><a href="#sso" data-translate="api_reference.toc.sso">SSO</a></li>
+                        <li><a href="#compliance-consent" data-translate="api_reference.toc.compliance_consent">Compliance & Consent</a></li>
+                        <li><a href="#license" data-translate="api_reference.toc.license">License</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="authentication">
+                        <h2 id="authentication-2" data-translate="api_reference.authentication.title">Authentification</h2>
+                        <p data-translate="api_reference.authentication.subtitle">Tous les endpoints API nécessitent une authentification sauf pour la connexion et l'inscription.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t3" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t4" class="path">/api/token</span>
+                                </div>
+
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.authentication.login_desc">Authentifier l'utilisateur et recevoir un token JWT</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t5" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t6" class="path">/api/&lt;register-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.authentication.register_desc">Inscrire un nouveau compte utilisateur</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t7" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t8" class="path">/api/&lt;current-user-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.authentication.me_desc">Obtenir les informations de l'utilisateur actuel</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.headers">En-têtes :</h4>
+                                    <div class="code-block">
+                                        <pre><code>Authorization: Bearer &lt;token&gt;</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t9" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t10" class="path">/api/&lt;mfa-verify-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t11">Vérifier un code d’authentification multifacteur et terminer la connexion</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="documents">
+                        <h2 id="document-management" data-translate="api_reference.documents.title">Gestion Documents</h2>
+                        <p data-translate="api_reference.documents.subtitle">Téléverser, traiter et gérer les documents dans des collections.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t12" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t13" class="path">/api/documents/&lt;upload-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.documents.upload_desc">Téléverser des documents pour traitement</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.documents.request">Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>Content-Type: multipart/form-data
+
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t14" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t15" class="path">/api/documents/&lt;collection-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.documents.collections_desc">Lister toutes les collections de documents</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>[
+  {
+    "note": "Representative structure only",
+    "details": "Field-level contracts are shared with approved integrators"
+  }
+]</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section id="chat">
+                        <h2 id="chat-ai" data-translate="api_reference.chat.title">Chat & IA</h2>
+                        <p data-translate="api_reference.chat.subtitle">Interagir avec les modèles IA pour les questions-réponses et l'analyse de documents.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t16" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t17" class="path">/api/chat/&lt;message-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.chat.chat_desc">Envoyer un message à l'interface de chat IA</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                    <h4 data-translate="api_reference.chat.response_streaming">Réponse (Streaming) :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Server-sent event stream; detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section id="live-chat">
+                        <h2 id="live-chat-system" data-translate="api_reference.live_chat.title">Système Chat en Direct</h2>
+                        <p data-translate="api_reference.live_chat.subtitle">Chat en temps réel avec capacités de transfert d'agent.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t18" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t19" class="path">/api/live-chat/&lt;conversation-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.live_chat.sessions_desc">Obtenir les sessions de chat actives</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>[
+  {
+    "note": "Representative structure only",
+    "details": "Field-level contracts are shared with approved integrators"
+  }
+]</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t20" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t21" class="path">/api/live-chat/&lt;handoff-accept-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.live_chat.accept_desc">Accepter la demande de transfert</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="banking">
+                        <h2 id="banking-integration" data-translate="api_reference.banking.title">Intégration Bancaire</h2>
+                        <p data-translate="api_reference.banking.subtitle">Endpoints spécialisés pour le traitement de documents financiers.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t22" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t23" class="path">/api/banking/&lt;workflow-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.banking.process_desc">Traiter les documents bancaires avec chiffrement</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t24" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t25" class="path">/api/banking/&lt;upload-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.banking.upload_desc">Téléverser des documents bancaires et financiers pour traitement</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.documents.request">Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>Content-Type: multipart/form-data
+
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="admin">
+                        <h2 id="admin-functions" data-translate="api_reference.admin.title">Fonctions Admin</h2>
+                        <p data-translate="api_reference.admin.subtitle">Endpoints administratifs pour la gestion du système.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t26" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t27" class="path">/api/admin/&lt;user-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.admin.users_list_desc">Lister tous les utilisateurs (admin uniquement)</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t28" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t29" class="path">/api/admin/&lt;user-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.admin.users_create_desc">Créer un nouvel utilisateur (admin uniquement)</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t30" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t31" class="path">/api/admin/&lt;metrics-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.admin.metrics_desc">Obtenir les métriques et statistiques du système</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="analytics">
+                        <h2 id="analytics-2" data-translate="api_reference.analytics.title">Analytiques</h2>
+                        <p data-translate="api_reference.analytics.subtitle">Endpoints d'analytiques et de rapports.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t32" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t33" class="path">/api/analytics/&lt;usage-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.analytics.usage_desc">Obtenir les analytiques d'utilisation</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <section id="widgets">
+                        <h2 id="widgets-2" data-translate="api_reference.widgets.title">Widgets</h2>
+                        <p data-translate="api_reference.widgets.subtitle">Endpoints de gestion et d'intégration de widgets.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t34" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t35" class="path">/api/widgets/&lt;create-or-manage-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.widgets.create_desc">Créer un nouveau widget de chat</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t36" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t37" class="path">/api/widgets/&lt;embed-code-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.widgets.embed_desc">Obtenir le code d'intégration du widget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="agent-flows">
+                        <h2 id="agent-flows-2" data-translate="api_reference.agent_flows.title">Agent Flows</h2>
+                        <p data-translate="api_reference.agent_flows.subtitle">Créez, déclenchez et surveillez des flux d’agents — des chaînes automatisées à plusieurs étapes qui combinent la recherche RAG, l’exécution d’outils, la logique conditionnelle et les étapes d’approbation humaine.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t38" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t39" class="path">/api/agent/&lt;flows-list-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.agent_flows.list_desc">Lister les flux d’agents disponibles pour l’utilisateur authentifié</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>[
+  {
+    "note": "Representative structure only",
+    "details": "Field-level contracts are shared with approved integrators"
+  }
+]</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t40" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t41" class="path">/api/agent/&lt;flow-run-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="api_reference.agent_flows.run_desc">Trigger an agent flow run (streaming SSE response)</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t42" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t43" class="path">/api/agent/&lt;flow-run-status-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t44">Vérifier l’état d’une exécution de flux en cours ou terminée</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="mcp-tools">
+                        <h2 id="mcp-tools-2" data-translate="api_reference.mcp_tools.title">MCP Tools</h2>
+                        <p data-translate="api_reference.mcp_tools.subtitle">Gérez les configurations de serveurs Model Context Protocol (MCP) et les outils enregistrés.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t45" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t46" class="path">/api/&lt;mcp-server-list-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t47">Lister les serveurs MCP configurés et leurs outils disponibles</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t48" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t49" class="path">/api/&lt;mcp-server-configure-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t50">Enregistrer ou mettre à jour la configuration d’un serveur MCP</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="voice">
+                        <h2 id="voice-2" data-translate="api_reference.voice.title">Voice</h2>
+                        <p data-translate="api_reference.voice.subtitle">Points de terminaison de transcription et de synthèse vocales.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t51" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t52" class="path">/api/voice/&lt;transcription-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t53">Transcrire un fichier audio en texte (reconnaissance vocale)</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.documents.request">Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>Content-Type: multipart/form-data
+
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t54" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t55" class="path">/api/voice/&lt;synthesis-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t56">Synthétiser un texte en audio (synthèse vocale)</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="organizations">
+                        <h2 id="organizations-2" data-translate="api_reference.organizations.title">Organizations</h2>
+                        <p data-translate="api_reference.organizations.subtitle">Gestion multi-tenant des organisations, invitations de membres, attribution de rôles et sous-groupes d'équipe.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t57" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t58" class="path">/api/&lt;organization-list-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t59">Lister les organisations auxquelles appartient l’utilisateur actuel</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t60" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t61" class="path">/api/&lt;organization-invite-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t62">Inviter un utilisateur dans une organisation avec un rôle donné</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.request_body">Corps de Requête :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="conversations">
+                        <h2 id="conversations-2" data-translate="api_reference.conversations.title">Conversations</h2>
+                        <p data-translate="api_reference.conversations.subtitle">Récupérez et gérez l’historique et les transcriptions des conversations.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t63" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t64" class="path">/api/conversations/&lt;list-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t65">Lister les conversations de l’utilisateur authentifié</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t66" class="method delete">DELETE</span>
+                                    <span data-translate="text.api_reference.t67" class="path">/api/conversations/&lt;delete-operation&gt;/{conversation_id}</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t68">Supprimer une conversation et son historique de messages</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t69" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t70" class="path">/api/&lt;feedback-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t71">Enregistrer l’évaluation ou la correction d’un utilisateur sur une réponse de l’IA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="connectors">
+                        <h2 id="external-connectors" data-translate="api_reference.connectors.title">Connecteurs externes</h2>
+                        <p data-translate="api_reference.connectors.subtitle">Connexions basées sur OAuth vers des sources de stockage cloud et SaaS tierces.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t72" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t73" class="path">/api/&lt;connector-list-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t74">Lister les connecteurs externes configurés pour une organisation</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t75" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t76" class="path">/api/&lt;connector-authorize-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t77">Lancer un flux d’autorisation OAuth pour un connecteur pris en charge</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="approvals">
+                        <h2 id="approval-workflows" data-translate="api_reference.approvals.title">Flux d'approbation</h2>
+                        <p data-translate="api_reference.approvals.subtitle">Politiques d'approbation et files d'attente pour encadrer les actions automatisées sensibles.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t78" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t79" class="path">/api/&lt;approval-list-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t80">Lister les demandes d’approbation en attente</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t81" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t82" class="path">/api/&lt;approval-decision-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t83">Approuver ou rejeter une action en attente</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="billing">
+                        <h2 id="billing-2" data-translate="api_reference.billing.title">Facturation</h2>
+                        <p data-translate="api_reference.billing.subtitle">Niveau d'abonnement, solde de crédits et accès au portail de facturation.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t84" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t85" class="path">/api/billing/&lt;status-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t86">Récupérer le niveau d’abonnement actuel et le solde de crédits</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t87" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t88" class="path">/api/&lt;billing-portal-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t89">Générer un lien d’accès au portail de facturation</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="sso">
+                        <h2 id="single-sign-on-sso" data-translate="api_reference.sso.title">Authentification unique (SSO)</h2>
+                        <p data-translate="api_reference.sso.subtitle">Lancement de la connexion SSO basée sur OpenID Connect (OIDC) et traitement du retour.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t90" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t91" class="path">/api/&lt;sso-login-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t92">Lancer la connexion OIDC — redirige vers le fournisseur d’identité configuré</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t93" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t94" class="path">/api/&lt;sso-callback-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t95">Rappel OIDC — traite la réponse du fournisseur d’identité et crée la session</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="compliance-consent">
+                        <h2 id="compliance-consent-2" data-translate="api_reference.compliance_consent.title">Compliance & Consent</h2>
+                        <p data-translate="api_reference.compliance_consent.subtitle">Gestion des consentements des utilisateurs et accès aux données d’audit de conformité.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t96" class="method post">POST</span>
+                                    <span data-translate="text.api_reference.t97" class="path">/api/consent/&lt;record-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t98">Enregistrer le consentement d’un utilisateur pour une version donnée de la politique</p>
+                                </div>
+                            </div>
+
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t99" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t100" class="path">/api/&lt;audit-export-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t101">Récupérer les journaux d’audit de conformité et les enregistrements d’accès aux données (administrateurs uniquement)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="license">
+                        <h2 id="license-2" data-translate="api_reference.license.title">License</h2>
+                        <p data-translate="api_reference.license.subtitle">Vérifiez l’état de la licence de la plateforme et les fonctionnalités actives.</p>
+
+                        <div class="endpoint-group">
+                            <div class="endpoint-card">
+                                <div class="endpoint-header">
+                                    <span data-translate="text.api_reference.t102" class="method get">GET</span>
+                                    <span data-translate="text.api_reference.t103" class="path">/api/license/&lt;status-operation&gt;</span>
+                                </div>
+                                <div class="endpoint-description">
+                                    <p data-translate="text.api_reference.t104">Renvoyer l’état de la licence et les fonctionnalités activées pour ce déploiement</p>
+                                </div>
+                                <div class="endpoint-body">
+                                    <h4 data-translate="api_reference.authentication.response">Réponse :</h4>
+                                    <div class="code-block">
+                                        <pre><code>{
+  "note": "Representative structure only",
+  "details": "Field-level contracts are shared with approved integrators"
+}</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="error-codes">
+                        <h2 id="error-codes-2" data-translate="api_reference.error_codes.title">Codes d'Erreur</h2>
+                        <div class="error-codes-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-translate="api_reference.error_codes.code">Code</th>
+                                        <th data-translate="api_reference.error_codes.message">Message</th>
+                                        <th data-translate="api_reference.error_codes.description">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>400</td>
+                                        <td data-translate="api_reference.error_codes.bad_request">Mauvaise Requête</td>
+                                        <td data-translate="api_reference.error_codes.bad_request_desc">Paramètres de requête invalides</td>
+                                    </tr>
+                                    <tr>
+                                        <td>401</td>
+                                        <td data-translate="api_reference.error_codes.unauthorized">Non Autorisé</td>
+                                        <td data-translate="api_reference.error_codes.unauthorized_desc">Authentification requise</td>
+                                    </tr>
+                                    <tr>
+                                        <td>403</td>
+                                        <td data-translate="api_reference.error_codes.forbidden">Interdit</td>
+                                        <td data-translate="api_reference.error_codes.forbidden_desc">Permissions insuffisantes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>404</td>
+                                        <td data-translate="api_reference.error_codes.not_found">Non Trouvé</td>
+                                        <td data-translate="api_reference.error_codes.not_found_desc">Ressource non trouvée</td>
+                                    </tr>
+                                    <tr>
+                                        <td>429</td>
+                                        <td data-translate="api_reference.error_codes.too_many_requests">Trop de Requêtes</td>
+                                        <td data-translate="api_reference.error_codes.too_many_requests_desc">Limite de taux dépassée</td>
+                                    </tr>
+                                    <tr>
+                                        <td>500</td>
+                                        <td data-translate="api_reference.error_codes.internal_server_error">Erreur Serveur Interne</td>
+                                        <td data-translate="api_reference.error_codes.internal_server_error_desc">Erreur serveur survenue</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="examples.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.examples">Exemples</strong></a><span></span></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="text.index.t1">Raghim AI Enterprise Agent Platform - Documentation</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Documentation IA d’entreprise pour le système RAG de Raghim AI - traitement sécurisé des documents et gestion des connaissances">
+    <meta name="keywords" content="RAG, AI, document processing, enterprise, Raghim AI, secure AI">
+    <link rel="canonical" href="https://doc.raghim.com/fr/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Raghim AI Enterprise Agent Platform - Documentation">
+    <meta property="og:description" content="Documentation IA d’entreprise pour le système RAG de Raghim AI - traitement sécurisé des documents et gestion des connaissances">
+    <meta property="og:url" content="https://doc.raghim.com/fr/">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/index.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Raghim AI Enterprise Agent Platform - Documentation", "headline": "Raghim AI Enterprise Agent Platform - Documentation", "description": "Documentation IA d’entreprise pour le système RAG de Raghim AI - traitement sécurisé des documents et gestion des connaissances", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.index.t2" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link active" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content home">
+        <div class="home-intro">
+            <div>
+                <h1 data-translate="home.title">Comment pouvons-nous vous aider avec Raghim ?</h1>
+                <p data-translate="home.lead">Interrogez vos documents, créez des flux ou exécutez Raghim sur vos propres serveurs.</p>
+            </div>
+            <div>
+                <button type="button" class="home-search" data-open-search><span data-translate="ui.search">Rechercher dans la documentation</span></button>
+                <div class="home-chips"><a href="quick-start.html"><span data-translate="home.chip0">Installer sur votre serveur</span></a><a href="using-raghim.html"><span data-translate="home.chip1">Importer et questionner</span></a><a href="mcp-setup.html"><span data-translate="home.chip2">Connecter Claude</span></a><a href="deployment-guide.html#upgrade"><span data-translate="home.chip3">Mettre à niveau</span></a></div>
+            </div>
+        </div>
+        <div class="home-paths">
+            <section class="home-card">
+                <h2 id="use-raghim" data-translate="home.use.title">Utiliser Raghim</h2>
+                <p data-translate="home.use.text">Importez des documents, posez des questions, automatisez.</p>
+                <a href="what-is-raghim.html"><span data-translate="home.use.l0">Qu’est-ce que Raghim ?</span></a>
+                <a href="using-raghim.html"><span data-translate="home.use.l1">Utiliser l’application</span></a>
+                <a href="first-flow.html"><span data-translate="home.use.l2">Votre premier flux</span></a>
+            </section>
+            <section class="home-card">
+                <h2 id="build" data-translate="home.build.title">Développer</h2>
+                <p data-translate="home.build.text">Travaillez depuis votre code ou un assistant IA.</p>
+                <a href="api-quickstart.html"><span data-translate="home.build.l0">Démarrage rapide API</span></a>
+                <a href="mcp-setup.html"><span data-translate="home.build.l1">Configuration MCP</span></a>
+                <a href="integration-guide.html"><span data-translate="home.build.l2">Guide d’intégration</span></a>
+                <a href="examples.html"><span data-translate="home.build.l3">Exemples</span></a>
+                <a href="api-reference.html"><span data-translate="home.build.l4">Référence API</span></a>
+            </section>
+            <section class="home-card">
+                <h2 id="self-host" data-translate="home.host.title">Auto-hébergement</h2>
+                <p data-translate="home.host.text">Exécutez-le sur vos propres serveurs.</p>
+                <a href="quick-start.html"><span data-translate="home.host.l0">Démarrage rapide</span></a>
+                <a href="deployment-guide.html"><span data-translate="home.host.l1">Déploiement</span></a>
+                <a href="configuration.html"><span data-translate="home.host.l2">Configuration</span></a>
+                <a href="troubleshooting.html"><span data-translate="home.host.l3">Dépannage</span></a>
+            </section>
+            <section class="home-card">
+                <h2 id="security" data-translate="home.security.title">Sécurité</h2>
+                <p data-translate="home.security.text">Comment les données sont protégées et auditées.</p>
+                <a href="security-guide.html"><span data-translate="home.security.l0">Guide de sécurité</span></a>
+                <a href="best-practices.html"><span data-translate="home.security.l1">Bonnes pratiques</span></a>
+            </section>
+        </div>
+        <div class="home-release"><b data-translate="home.release">Dernière version 2.0.1</b><span data-translate="home.release_text">Journal d’audit signé, masquage et rôle Auditeur.</span><a href="deployment-guide.html#upgrade"><span data-translate="home.release_link">Guide de mise à niveau</span></a></div>
+        <div class="home-fix"><h2 id="common-problems" data-translate="home.fix_title">Problèmes fréquents</h2><div><a href="troubleshooting.html"><span data-translate="home.fix0">Le serveur de modèle redémarre en boucle</span></a><a href="troubleshooting.html"><span data-translate="home.fix1">Le chargement des images échoue à l’installation</span></a><a href="troubleshooting.html"><span data-translate="home.fix2">La recherche vectorielle ne renvoie rien</span></a><a href="troubleshooting.html"><span data-translate="home.fix3">Service GPU inaccessible</span></a></div></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>

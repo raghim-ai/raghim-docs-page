@@ -1,19 +1,6 @@
 // Raghim AI Enterprise Documentation JavaScript
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Add lightweight docs metadata chips for stronger trust framing.
-    const pageHeader = document.querySelector('.page-header');
-    if (pageHeader && !document.querySelector('.doc-meta')) {
-        const meta = document.createElement('div');
-        meta.className = 'doc-meta';
-        meta.innerHTML = [
-            '<span class="doc-chip">Platform v2.0.1</span>',
-            '<span class="doc-chip">Enterprise Docs</span>',
-            '<span class="doc-chip">Updated 2026</span>'
-        ].join('');
-        pageHeader.appendChild(meta);
-    }
-
     // Mobile navigation toggle
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
@@ -117,30 +104,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 10);
     });
     updateActiveToc();
-
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe elements for animation
-    const animatedElements = document.querySelectorAll('.overview-card, .feature-item, .deployment-card, .security-item');
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
 
     // Copy code functionality (for future API examples)
     function addCopyButtons() {
@@ -352,4 +315,92 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         })
         .catch(function () {});
+});
+
+// Docs layout: section sidebar on the left, "On this page" on the right (a bar on small screens),
+// and a copy of the commands beside the text on very wide screens. Built from what each page already has.
+document.addEventListener('DOMContentLoaded', function () {
+    const menu = document.getElementById('nav-menu');
+    const UI = document.documentElement.lang === 'fr'
+        ? { 'ui.on_this_page': 'Sur cette page', 'ui.commands': 'Commandes de cette page', 'ui.also': 'Aussi utile', 'ui.search': 'Rechercher' }
+        : {};
+    function el(tag, cls, key, text) {
+        text = UI[key] || text;
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+    }
+    function openSearch() {
+        const box = document.getElementById('doc-search');
+        if (menu) menu.classList.add('active');
+        if (box) box.focus();
+    }
+    const toggle = document.getElementById('nav-toggle');
+    if (toggle) {
+        const btn = el('button', 'search-btn');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', UI['ui.search'] || 'Search');
+        btn.dataset.openSearch = '';
+        toggle.before(btn);
+    }
+    document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-search]')) { e.stopPropagation(); openSearch(); }
+    });
+    const box = document.getElementById('doc-search');
+    if (box && UI['ui.search']) box.placeholder = UI['ui.search'];
+
+    const main = document.querySelector('main');
+    if (!main || main.classList.contains('home') || !main.querySelector('.page-header')) return;
+
+    const shell = el('div', 'docs-shell');
+    const side = el('aside', 'docs-side');
+    const article = el('div', 'docs-article');
+    const right = el('aside', 'docs-toc');
+    while (main.firstChild) article.appendChild(main.firstChild);
+    shell.append(side, article, right);
+    main.appendChild(shell);
+
+    const group = document.querySelector('.nav-menu .nav-group.active');
+    if (group) {
+        side.appendChild(el('h4', '', '', group.querySelector('button').textContent));
+        group.querySelectorAll('.nav-sub a').forEach(a => side.appendChild(a.cloneNode(true)));
+        side.appendChild(el('h4', '', 'ui.also', 'Also useful'));
+    }
+    const sec = document.querySelector('.nav-menu > a[href="security-guide.html"]');
+    if (sec) { const a = sec.cloneNode(true); a.className = sec.classList.contains('active') ? 'active' : ''; side.appendChild(a); }
+
+    // Contents: reuse the page's own list, otherwise build one from its headings
+    let toc = article.querySelector('.toc');
+    if (toc) {
+        const holder = toc.closest('.sidebar');
+        if (holder) holder.remove();
+    } else {
+        toc = el('ul', 'toc');
+        article.querySelectorAll('h2').forEach((h, i) => {
+            const host = h.closest('[id]');
+            if (!host || host === main || host.querySelector('h2') !== h) h.id = h.id || 'section-' + (i + 1);
+            const a = el('a', '', '', h.textContent);
+            a.href = '#' + (h.id || host.id);
+            const li = el('li');
+            li.appendChild(a);
+            toc.appendChild(li);
+        });
+    }
+    if (toc.children.length) {
+        right.append(el('h4', '', 'ui.on_this_page', 'On this page'), toc);
+        const bar = el('details', 'docs-bar');
+        bar.append(el('summary', '', 'ui.on_this_page', 'On this page'), toc.cloneNode(true));
+        bar.addEventListener('click', e => { if (e.target.closest('a')) bar.open = false; });
+        article.prepend(bar);
+    }
+
+    const blocks = article.querySelectorAll('pre');
+    if (blocks.length) {
+        const pane = el('aside', 'docs-pane');
+        pane.appendChild(el('h4', '', 'ui.commands', 'Commands on this page'));
+        blocks.forEach(p => pane.appendChild(p.cloneNode(true)));
+        shell.insertBefore(pane, right);
+        shell.classList.add('has-pane');
+    }
 });

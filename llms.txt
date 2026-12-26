@@ -1,0 +1,34 @@
+# Raghim documentation
+
+> Raghim answers questions about your documents and runs agent flows, hosted or on your own servers.
+
+## Use Raghim
+
+- [What is Raghim?](https://doc.raghim.com/what-is-raghim.md)
+- [Using the App](https://doc.raghim.com/using-raghim.md)
+- [Your First Flow](https://doc.raghim.com/first-flow.md)
+
+## Build
+
+- [API Quickstart](https://doc.raghim.com/api-quickstart.md)
+- [MCP Setup](https://doc.raghim.com/mcp-setup.md)
+- [Integration Guide](https://doc.raghim.com/integration-guide.md)
+- [Integration Examples](https://doc.raghim.com/examples.md)
+- [API Reference](https://doc.raghim.com/api-reference.md)
+
+## Self-host
+
+- [Self-host Quick Start](https://doc.raghim.com/quick-start.md)
+- [Deployment Guide](https://doc.raghim.com/deployment-guide.md)
+- [Configuration Guide](https://doc.raghim.com/configuration.md)
+- [Best Practices](https://doc.raghim.com/best-practices.md)
+- [Troubleshooting Guide](https://doc.raghim.com/troubleshooting.md)
+
+## Security
+
+- [Security Guide](https://doc.raghim.com/security-guide.md)
+
+## Optional
+
+- [Documentation en français](https://doc.raghim.com/fr/llms.txt)
+- [Everything in one file](https://doc.raghim.com/llms-full.txt)

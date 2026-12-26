@@ -17,6 +17,12 @@
     <meta property="og:description" content="Quick start guide for Raghim AI Enterprise Agent Platform - get up and running in minutes">
     <meta property="og:url" content="https://doc.raghim.com/quick-start.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/quick-start.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/quick-start.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/quick-start.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Self-host Quick Start - Raghim AI Enterprise Agent Platform", "headline": "Self-host Quick Start - Raghim AI Enterprise Agent Platform", "description": "Quick start guide for Raghim AI Enterprise Agent Platform - get up and running in minutes", "inLanguage": "en", "url": "https://doc.raghim.com/quick-start.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Self-host"}, {"@type": "ListItem", "position": 3, "name": "Self-host Quick Start - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/quick-start.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.quick_start.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -72,17 +78,17 @@
         <div class="container">
             <div class="page-header">
                 <h1 data-translate="quick_start.header.title">Self-host Quick Start</h1>
-                <p class="page-subtitle" data-translate="quick_start.header.subtitle">Install Raghim on your own infrastructure in minutes. Looking to use the hosted app or connect an AI assistant instead? See the <a href="api-quickstart.html">API Quickstart</a> or <a href="mcp-setup.html">MCP Setup</a>.</p>
+                <p class="page-subtitle"><span data-translate="text.quick_start.l1">Install Raghim on your own infrastructure in minutes. Looking to use the hosted app or connect an AI assistant instead? See the</span> <a data-translate="text.quick_start.t2" href="api-quickstart.html">API Quickstart</a> <span data-translate="text.quick_start.l2">or</span> <a data-translate="text.quick_start.t3" href="mcp-setup.html">MCP Setup</a>.</p>
             </div>
 
-            <div class="info-box" style="margin-top:1.5rem;">
+            <div data-translate="text.quick_start.t4" class="info-box" style="margin-top:1.5rem;">
                             <strong>Execution Flow:</strong> What this page does -> Prerequisites -> Steps -> Verify -> Common fixes.
                             Use the commands exactly as shown for a copy-tested path.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="quick_start.toc.title">Quick Start Steps</h3>
+                    <h3 id="quick-start-steps" data-translate="quick_start.toc.title">Quick Start Steps</h3>
                     <ul class="toc">
                         <li><a href="#prerequisites" data-translate="quick_start.toc.prerequisites">Prerequisites</a></li>
                         <li><a href="#installation" data-translate="quick_start.toc.installation">Installation</a></li>
@@ -94,12 +100,12 @@
 
                 <div class="content">
                     <section id="prerequisites">
-                        <h2 data-translate="quick_start.prerequisites.title">Prerequisites</h2>
+                        <h2 id="prerequisites-2" data-translate="quick_start.prerequisites.title">Prerequisites</h2>
                         <p data-translate="quick_start.prerequisites.subtitle">Ensure your system meets the minimum requirements before installation.</p>
 
                         <div class="prerequisites-grid">
                             <div class="prereq-card">
-                                <h3 data-translate="quick_start.prerequisites.system_requirements">System Requirements</h3>
+                                <h3 id="system-requirements" data-translate="quick_start.prerequisites.system_requirements">System Requirements</h3>
                                 <ul>
                                     <li><strong data-translate="quick_start.prerequisites.os">OS:</strong> <span data-translate="quick_start.prerequisites.os_value">Linux (Ubuntu 20.04+, CentOS 7+)</span></li>
                                     <li><strong data-translate="quick_start.prerequisites.ram">RAM:</strong> <span data-translate="quick_start.prerequisites.ram_value">16GB minimum, 32GB+ recommended</span></li>
@@ -111,7 +117,7 @@
                             </div>
 
                             <div class="prereq-card">
-                                <h3 data-translate="quick_start.prerequisites.software_requirements">Software Requirements</h3>
+                                <h3 id="software-requirements" data-translate="quick_start.prerequisites.software_requirements">Software Requirements</h3>
                                 <ul>
                                     <li><strong data-translate="quick_start.prerequisites.docker">Docker:</strong> <span data-translate="quick_start.prerequisites.docker_value">20.10+</span></li>
                                     <li><strong data-translate="quick_start.prerequisites.docker_compose">Docker Compose:</strong> <span data-translate="quick_start.prerequisites.docker_compose_value">2.0+</span></li>
@@ -123,16 +129,16 @@
                     </section>
 
                     <section id="installation">
-                        <h2 data-translate="quick_start.installation.title">Installation</h2>
+                        <h2 id="installation-2" data-translate="quick_start.installation.title">Installation</h2>
                         <p data-translate="quick_start.installation.subtitle">Deploy Raghim AI Enterprise using the release package. The server needs internet access during installation to pull the container images; the application then runs without it.</p>
 
                         <div class="deployment-steps">
                             <div class="step">
                                 <div class="step-number">1</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.installation.download">Download Package</h3>
+                                    <h3 id="download-package" data-translate="quick_start.installation.download">Download Package</h3>
                                     <p data-translate="quick_start.installation.download_desc">After activating your license, download the latest package from downloads.raghim.com:</p>
-                                    <p data-translate="common.download_package" class="latest-download"><a class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Download raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
+                                    <p data-translate="common.download_package" class="latest-download"><a data-translate="text.quick_start.t5" class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Download raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
                                     <div class="code-block">
                                         <pre><code># Extract the package
 unzip raghim-enterprise-&lt;version&gt;.zip
@@ -144,7 +150,7 @@ cd raghim-enterprise-&lt;version&gt;</code></pre>
                             <div class="step">
                                 <div class="step-number">2</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.installation.run_installer">Run the Installer</h3>
+                                    <h3 id="run-the-installer" data-translate="quick_start.installation.run_installer">Run the Installer</h3>
                                     <p data-translate="quick_start.installation.run_installer_desc">Run <code>install.sh</code>, which detects your network configuration, generates a <code>.env</code> with secrets, and starts the stack.</p>
                                     <div class="code-block">
                                         <pre><code>./install.sh</code></pre>
@@ -170,7 +176,7 @@ docker run --rm -v &lt;vllm_models volume&gt;:/cache -v "$PWD/hf:/src:ro" alpine
                             <div class="step">
                                 <div class="step-number">3</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.installation.verify">Verify Installation</h3>
+                                    <h3 id="verify-installation" data-translate="quick_start.installation.verify">Verify Installation</h3>
                                     <p data-translate="quick_start.installation.verify_desc">Check that all services are running correctly.</p>
                                     <div class="code-block">
                                         <pre><code># Run health check
@@ -182,11 +188,11 @@ docker run --rm -v &lt;vllm_models volume&gt;:/cache -v "$PWD/hf:/src:ro" alpine
                     </section>
 
                     <section id="configuration">
-                        <h2 data-translate="quick_start.configuration.title">Configuration</h2>
+                        <h2 id="configuration-2" data-translate="quick_start.configuration.title">Configuration</h2>
                         <p data-translate="quick_start.configuration.subtitle">Configure your Raghim AI Enterprise system for your environment.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="quick_start.configuration.env_vars">Environment Variables</h3>
+                            <h3 id="environment-variables" data-translate="quick_start.configuration.env_vars">Environment Variables</h3>
                             <div class="code-block">
                                 <pre><code># Essential configuration
 JWT_SECRET_KEY=your-secret-key
@@ -201,27 +207,27 @@ API_URL=https://&lt;api-domain&gt;</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="quick_start.configuration.admin_setup">Default Administrator Account</h3>
+                            <h3 id="default-administrator-account" data-translate="quick_start.configuration.admin_setup">Default Administrator Account</h3>
                             <p data-translate="quick_start.configuration.admin_setup_desc">A default administrator account is created automatically during first boot. A random password is generated at deployment time and written to your environment configuration and a local secrets file — it is never a fixed default.</p>
                             <div class="code-block">
                                 <pre><code>Username: admin
 Password: &lt;generated at deployment time — see your .env / secrets output&gt;</code></pre>
                             </div>
-                            <div class="warning-box" style="margin-top:1rem;">
+                            <div data-translate="text.quick_start.t6" class="warning-box" style="margin-top:1rem;">
                                 <strong>Security:</strong> Retrieve the generated password from your deployment output immediately after deployment, log in, and set your own password. The system enforces a mandatory password change on first login and will not grant access until it is completed.
                             </div>
                         </div>
                     </section>
 
                     <section id="first-steps">
-                        <h2 data-translate="quick_start.first_steps.title">First Steps</h2>
+                        <h2 id="first-steps-2" data-translate="quick_start.first_steps.title">First Steps</h2>
                         <p data-translate="quick_start.first_steps.subtitle">Start using your Raghim AI Enterprise system.</p>
 
                         <div class="deployment-steps">
                             <div class="step">
                                 <div class="step-number">1</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.first_steps.access">Access the System</h3>
+                                    <h3 id="access-the-system" data-translate="quick_start.first_steps.access">Access the System</h3>
                                     <p data-translate="quick_start.first_steps.access_desc">Open your browser and navigate to the frontend URL.</p>
                                     <div class="url-list">
                                         <div class="url-item">
@@ -237,7 +243,7 @@ Password: &lt;generated at deployment time — see your .env / secrets output&gt
                             <div class="step">
                                 <div class="step-number">2</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.first_steps.login">Login</h3>
+                                    <h3 id="login" data-translate="quick_start.first_steps.login">Login</h3>
                                     <p data-translate="quick_start.first_steps.login_desc">Use your admin credentials to log into the system.</p>
                                 </div>
                             </div>
@@ -245,7 +251,7 @@ Password: &lt;generated at deployment time — see your .env / secrets output&gt
                             <div class="step">
                                 <div class="step-number">3</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.first_steps.upload">Upload Documents</h3>
+                                    <h3 id="upload-documents" data-translate="quick_start.first_steps.upload">Upload Documents</h3>
                                     <p data-translate="quick_start.first_steps.upload_desc">Upload your first documents to start building your knowledge base.</p>
                                     <ul>
                                         <li data-translate="quick_start.first_steps.supported_formats">Supported formats: office documents, spreadsheets, presentations, Markdown, structured markup, and email files</li>
@@ -258,7 +264,7 @@ Password: &lt;generated at deployment time — see your .env / secrets output&gt
                             <div class="step">
                                 <div class="step-number">4</div>
                                 <div class="step-content">
-                                    <h3 data-translate="quick_start.first_steps.test_queries">Test AI Queries</h3>
+                                    <h3 id="test-ai-queries" data-translate="quick_start.first_steps.test_queries">Test AI Queries</h3>
                                     <p data-translate="quick_start.first_steps.test_queries_desc">Send your first AI query to test the system.</p>
                                     <div class="code-block">
                                         <pre><code># Example query
@@ -271,8 +277,8 @@ Password: &lt;generated at deployment time — see your .env / secrets output&gt
 
                     
                     <section id="verify-checklist">
-                        <h2>Verify Checklist</h2>
-                        <p>Run these copy-tested checks after initial setup:</p>
+                        <h2 data-translate="text.quick_start.t7" id="verify-checklist-2">Verify Checklist</h2>
+                        <p data-translate="text.quick_start.t8">Run these copy-tested checks after initial setup:</p>
                         <div class="code-block">
                             <pre><code># 1) Containers and health
 docker compose -f docker-compose/docker-compose.yml --env-file .env ps
@@ -287,11 +293,11 @@ curl -I https://&lt;app-domain&gt;</code></pre>
                     </section>
 
                     <section id="next-steps">
-                        <h2 data-translate="quick_start.next_steps.title">Next Steps</h2>
+                        <h2 id="next-steps-2" data-translate="quick_start.next_steps.title">Next Steps</h2>
                         <p data-translate="quick_start.next_steps.subtitle">Explore advanced features and customization options.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="quick_start.next_steps.advanced_config">Advanced Configuration</h3>
+                            <h3 id="advanced-configuration" data-translate="quick_start.next_steps.advanced_config">Advanced Configuration</h3>
                             <ul>
                                 <li><strong data-translate="quick_start.next_steps.user_management">User Management:</strong> <span data-translate="quick_start.next_steps.user_management_desc">Create users and assign roles</span></li>
                                 <li><strong data-translate="quick_start.next_steps.organization">Organization Setup:</strong> <span data-translate="quick_start.next_steps.organization_desc">Configure organizational structure</span></li>
@@ -301,7 +307,7 @@ curl -I https://&lt;app-domain&gt;</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="quick_start.next_steps.additional_resources">Additional Resources</h3>
+                            <h3 id="additional-resources" data-translate="quick_start.next_steps.additional_resources">Additional Resources</h3>
                             <ul>
                                 <li><a href="deployment-guide.html" data-translate="quick_start.next_steps.deployment_guide">Deployment Guide</a> - <span data-translate="quick_start.next_steps.deployment_guide_desc">Detailed deployment instructions</span></li>
                                 <li><a href="integration-guide.html" data-translate="quick_start.next_steps.integration_guide">Integration Guide</a> - <span data-translate="quick_start.next_steps.integration_guide_desc">API and widget integration</span></li>
@@ -311,7 +317,7 @@ curl -I https://&lt;app-domain&gt;</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="quick_start.next_steps.support">Support</h3>
+                            <h3 id="support" data-translate="quick_start.next_steps.support">Support</h3>
                             <p data-translate="quick_start.next_steps.support_desc">Need help? Contact our support team:</p>
                             <ul>
                                 <li><strong data-translate="quick_start.next_steps.email">Email:</strong> <span data-translate="quick_start.next_steps.email_value">contact@raghim.com</span></li>

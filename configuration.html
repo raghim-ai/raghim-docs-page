@@ -17,6 +17,12 @@
     <meta property="og:description" content="Configuration guide for Raghim AI Enterprise Agent Platform - system settings and customization">
     <meta property="og:url" content="https://doc.raghim.com/configuration.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/configuration.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/configuration.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/configuration.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Configuration Guide - Raghim AI Enterprise Agent Platform", "headline": "Configuration Guide - Raghim AI Enterprise Agent Platform", "description": "Configuration guide for Raghim AI Enterprise Agent Platform - system settings and customization", "inLanguage": "en", "url": "https://doc.raghim.com/configuration.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Self-host"}, {"@type": "ListItem", "position": 3, "name": "Configuration Guide - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/configuration.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.configuration.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -75,13 +81,13 @@
                 <p class="page-subtitle" data-translate="configuration.header.subtitle">Enterprise configuration guide for Raghim AI Enterprise Agent Platform</p>
             </div>
 
-            <div class="info-box" style="margin-top:1.5rem;">
+            <div data-translate="text.configuration.t2" class="info-box" style="margin-top:1.5rem;">
                             <strong>Configuration Flow:</strong> Set required env vars -> tune provider/model settings -> enforce security controls -> validate with health checks.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="configuration.toc.title">Configuration Topics</h3>
+                    <h3 id="configuration-topics" data-translate="configuration.toc.title">Configuration Topics</h3>
                     <ul class="toc">
                         <li><a href="#environment" data-translate="configuration.toc.environment">Environment Variables</a></li>
                         <li><a href="#database" data-translate="configuration.toc.database">Database Configuration</a></li>
@@ -93,9 +99,9 @@
 
                 <div class="content">
                     <section id="environment">
-                        <h2>Environment Variables</h2>
-                        <p>Configure your system using environment variables.</p>
-                        <div class="info-box" style="margin-top:1rem;">
+                        <h2 data-translate="text.configuration.t3" id="environment-variables">Environment Variables</h2>
+                        <p data-translate="text.configuration.t4">Configure your system using environment variables.</p>
+                        <div data-translate="text.configuration.t5" class="info-box" style="margin-top:1rem;">
                             <strong>License Note:</strong> The platform license is embedded in the compiled image. No license key environment variable is required.
                         </div>
 
@@ -103,9 +109,9 @@
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>Variable</th>
-                                        <th>Description</th>
-                                        <th>Default</th>
+                                        <th data-translate="text.configuration.t6">Variable</th>
+                                        <th data-translate="text.configuration.t7">Description</th>
+                                        <th data-translate="text.configuration.t8">Default</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -116,12 +122,12 @@
                                     </tr>
                                     <tr>
                                         <td><code>POSTGRES_PASSWORD</code></td>
-                                        <td>PostgreSQL database password</td>
+                                        <td data-translate="text.configuration.t9">PostgreSQL database password</td>
                                         <td data-translate="configuration.environment.db_password_default">Generated</td>
                                     </tr>
                                     <tr>
                                         <td><code>REDIS_PASSWORD</code></td>
-                                        <td>Redis cache password</td>
+                                        <td data-translate="text.configuration.t10">Redis cache password</td>
                                         <td data-translate="configuration.environment.cache_password_default">Generated</td>
                                     </tr>
                                     <tr>
@@ -131,47 +137,47 @@
                                     </tr>
                                     <tr>
                                         <td><code>LLM_PROVIDER</code></td>
-                                        <td>Always <code>vllm</code>: Raghim runs open models on your own vLLM server. Cloud model providers are not part of the self-hosted release.</td>
+                                        <td data-translate="text.configuration.t11">Always <code>vllm</code>: Raghim runs open models on your own vLLM server. Cloud model providers are not part of the self-hosted release.</td>
                                         <td><code>vllm</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>VLLM_BASE_URL</code></td>
-                                        <td>URL of your vLLM server: the bundled <code>vllm</code> container, or a server elsewhere on your network (needs <code>EGRESS_NETWORK=true</code>)</td>
+                                        <td data-translate="text.configuration.t12">URL of your vLLM server: the bundled <code>vllm</code> container, or a server elsewhere on your network (needs <code>EGRESS_NETWORK=true</code>)</td>
                                         <td><code>http://vllm:8000</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>VLLM_MODEL</code></td>
-                                        <td>Model name served by your vLLM instance</td>
+                                        <td data-translate="text.configuration.t13">Model name served by your vLLM instance</td>
                                         <td data-translate="configuration.environment.vllm_model_default">Written to .env by the installer</td>
                                     </tr>
                                     <tr>
                                         <td><code>EGRESS_NETWORK</code></td>
-                                        <td>Give the backend and worker a route out of the internal network, for connectors, public web access or services on your own network. Asked by the installer.</td>
+                                        <td data-translate="text.configuration.t14">Give the backend and worker a route out of the internal network, for connectors, public web access or services on your own network. Asked by the installer.</td>
                                         <td><code>false</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>TLS_MODE</code></td>
-                                        <td>HTTPS certificate: <code>internal</code> (made on your server), <code>custom</code> (your own), <code>auto</code> (Let&rsquo;s Encrypt) or <code>off</code></td>
+                                        <td data-translate="text.configuration.t15">HTTPS certificate: <code>internal</code> (made on your server), <code>custom</code> (your own), <code>auto</code> (Let&rsquo;s Encrypt) or <code>off</code></td>
                                         <td><code>internal</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>EMBEDDING_MODEL</code></td>
-                                        <td>Multilingual embedding model (bundled in image)</td>
+                                        <td data-translate="text.configuration.t16">Multilingual embedding model (bundled in image)</td>
                                         <td data-translate="configuration.environment.embedding_default">Bundled</td>
                                     </tr>
                                     <tr>
                                         <td><code>ALLOWED_ORIGINS</code></td>
-                                        <td>Comma-separated CORS allowed origins. If blank, uses FRONTEND_URL and API_URL defaults.</td>
-                                        <td>Empty</td>
+                                        <td data-translate="text.configuration.t17">Comma-separated CORS allowed origins. If blank, uses FRONTEND_URL and API_URL defaults.</td>
+                                        <td data-translate="text.configuration.t18">Empty</td>
                                     </tr>
                                     <tr>
                                         <td><code>WIDGET_DOMAINS</code></td>
-                                        <td>Additional domains allowed to embed chat widgets</td>
-                                        <td>Empty</td>
+                                        <td data-translate="text.configuration.t19">Additional domains allowed to embed chat widgets</td>
+                                        <td data-translate="text.configuration.t20">Empty</td>
                                     </tr>
                                     <tr>
                                         <td><code>SSO_ENABLED</code></td>
-                                        <td>Enable Single Sign-On via OpenID Connect (OIDC)</td>
+                                        <td data-translate="text.configuration.t21">Enable Single Sign-On via OpenID Connect (OIDC)</td>
                                         <td><code>false</code></td>
                                     </tr>
                                     <tr>
@@ -181,23 +187,23 @@
                                     </tr>
                                     <tr>
                                         <td><code>RUN_MIGRATIONS_ON_STARTUP</code></td>
-                                        <td>Run database migrations on API startup. Set false on secondary replicas.</td>
+                                        <td data-translate="text.configuration.t22">Run database migrations on API startup. Set false on secondary replicas.</td>
                                         <td><code>true</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>AUTH_COOKIE_SECURE</code></td>
-                                        <td>Set Secure flag on auth cookie. Must be true in production (HTTPS).</td>
+                                        <td data-translate="text.configuration.t23">Set Secure flag on auth cookie. Must be true in production (HTTPS).</td>
                                         <td><code>true</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>FRONTEND_URL</code></td>
                                         <td data-translate="configuration.environment.frontend_url_desc">Frontend access URL</td>
-                                        <td>https://&lt;app-domain&gt;</td>
+                                        <td data-translate="text.configuration.t24">https://&lt;app-domain&gt;</td>
                                     </tr>
                                     <tr>
                                         <td><code>API_URL</code></td>
                                         <td data-translate="configuration.environment.api_url_desc">Backend API URL</td>
-                                        <td>https://&lt;api-domain&gt;</td>
+                                        <td data-translate="text.configuration.t25">https://&lt;api-domain&gt;</td>
                                     </tr>
                                 <tr>
 <td><code>VLLM_TRAINING_MODEL</code></td>
@@ -206,7 +212,7 @@
 </tr>
 <tr>
 <td><code>SSO_ALLOWED_EMAIL_DOMAINS</code></td>
-<td data-translate="configuration.environment.sso_domains_desc">Email domains allowed to sign in with SSO. <strong>Empty allows every account at your identity provider</strong>; set it.</td>
+<td><span data-translate="text.configuration.l1">Email domains allowed to sign in with SSO.</span> <strong data-translate="text.configuration.t26">Empty allows every account at your identity provider</strong><span data-translate="text.configuration.l2">; set it.</span></td>
 <td data-translate="configuration.environment.empty">Empty</td>
 </tr>
 <tr>
@@ -251,11 +257,11 @@
                     </section>
 
                     <section id="database">
-                        <h2 data-translate="configuration.database.title">Database Configuration</h2>
+                        <h2 id="database-configuration" data-translate="configuration.database.title">Database Configuration</h2>
                         <p data-translate="configuration.database.subtitle">Configure database settings for optimal performance.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.database.postgresql">PostgreSQL Settings</h3>
+                            <h3 id="postgresql-settings" data-translate="configuration.database.postgresql">PostgreSQL Settings</h3>
                             <div class="code-block">
                                 <pre><code># Database configuration
 POSTGRES_DB=raghim_ai
@@ -276,7 +282,7 @@ DB_STATEMENT_TIMEOUT_MS=30000</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.database.redis">Redis Cache Settings</h3>
+                            <h3 id="redis-cache-settings" data-translate="configuration.database.redis">Redis Cache Settings</h3>
                             <div class="code-block">
                                 <pre><code># Redis configuration
 REDIS_HOST=redis
@@ -287,11 +293,11 @@ REDIS_PASSWORD=secure_password</code></pre>
                     </section>
 
                     <section id="ai-models">
-                        <h2 data-translate="configuration.ai_models.title">AI Model Settings</h2>
+                        <h2 id="ai-model-settings" data-translate="configuration.ai_models.title">AI Model Settings</h2>
                         <p data-translate="configuration.ai_models.subtitle">Configure AI models and processing parameters.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.ai_models.model_config">Model Configuration</h3>
+                            <h3 id="model-configuration" data-translate="configuration.ai_models.model_config">Model Configuration</h3>
                             <div class="code-block">
                                 <pre><code># vLLM — self-hosted inference (data stays on your infrastructure)
 VLLM_BASE_URL=http://vllm:8000
@@ -302,7 +308,7 @@ VLLM_MODEL=&lt;model-name&gt;   # weights must already be in the vllm_models vol
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.ai_models.performance_settings">Model Server Settings</h3>
+                            <h3 id="model-server-settings" data-translate="configuration.ai_models.performance_settings">Model Server Settings</h3>
                             <div class="code-block">
                                 <pre><code># Context length and GPU memory share of the model server
 VLLM_MAX_MODEL_LEN=12288
@@ -313,11 +319,11 @@ VLLM_TENSOR_PARALLEL_SIZE=1   # number of GPUs the model is split across</code><
                     </section>
 
                     <section id="security-config">
-                        <h2 data-translate="configuration.security.title">Security Configuration</h2>
+                        <h2 id="security-configuration" data-translate="configuration.security.title">Security Configuration</h2>
                         <p data-translate="configuration.security.subtitle">Configure security settings and access controls.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.security.auth_settings">Authentication Settings</h3>
+                            <h3 id="authentication-settings" data-translate="configuration.security.auth_settings">Authentication Settings</h3>
                             <div class="code-block">
                                 <pre><code># JWT configuration (only the secret key is operator-configurable)
 JWT_SECRET_KEY=your-secret-key-minimum-32-chars
@@ -334,7 +340,7 @@ SSO_ALLOWED_EMAIL_DOMAINS=yourcompany.com</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.security.access_control">CORS &amp; Cookie Configuration</h3>
+                            <h3 id="cors-cookie-configuration" data-translate="configuration.security.access_control">CORS &amp; Cookie Configuration</h3>
                             <p data-translate="configuration.security.access_note">Restrict access by IP address at your firewall or reverse proxy. Widget rate limits and abuse thresholds are configurable with environment variables.</p>
                             <div class="code-block">
                                 <pre><code># CORS — restrict to your actual domains
@@ -353,12 +359,12 @@ AUTH_COOKIE_SECURE=true</code></pre>
                     </section>
 
                     <section id="performance">
-                        <h2 data-translate="configuration.performance.title">Performance Tuning</h2>
+                        <h2 id="performance-tuning" data-translate="configuration.performance.title">Performance Tuning</h2>
                         <p data-translate="configuration.performance.subtitle">Optimize system performance for your environment.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.performance.resource_allocation">Resource Allocation (Docker Compose)</h3>
-                            <p>These set Docker Compose resource constraints for each service container.</p>
+                            <h3 id="resource-allocation-docker-compose" data-translate="configuration.performance.resource_allocation">Resource Allocation (Docker Compose)</h3>
+                            <p data-translate="text.configuration.t27">These set Docker Compose resource constraints for each service container.</p>
                             <div class="code-block">
                                 <pre><code># Docker Compose resource limits for the backend container
 BACKEND_CPU_LIMIT=8.0
@@ -372,7 +378,7 @@ CELERY_CONCURRENCY=4</code></pre>
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="configuration.performance.optimization_settings">Optimization Settings</h3>
+                            <h3 id="optimization-settings" data-translate="configuration.performance.optimization_settings">Optimization Settings</h3>
                             <div class="code-block">
                                 <pre><code># API documentation (disable in production)
 ENABLE_API_DOCS=false

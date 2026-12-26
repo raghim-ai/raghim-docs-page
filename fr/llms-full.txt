@@ -1,0 +1,2814 @@
+Source: https://doc.raghim.com/fr/
+
+# Comment pouvons-nous vous aider avec Raghim ?
+
+Interrogez vos documents, créez des flux ou exécutez Raghim sur vos propres serveurs.
+
+[Installer sur votre serveur](https://doc.raghim.com/fr/quick-start.html)[Importer et questionner](https://doc.raghim.com/fr/using-raghim.html)[Connecter Claude](https://doc.raghim.com/fr/mcp-setup.html)[Mettre à niveau](https://doc.raghim.com/fr/deployment-guide.html#upgrade)
+
+## Utiliser Raghim
+
+Importez des documents, posez des questions, automatisez. [Qu’est-ce que Raghim ?](https://doc.raghim.com/fr/what-is-raghim.html) [Utiliser l’application](https://doc.raghim.com/fr/using-raghim.html) [Votre premier flux](https://doc.raghim.com/fr/first-flow.html)
+
+## Développer
+
+Travaillez depuis votre code ou un assistant IA. [Démarrage rapide API](https://doc.raghim.com/fr/api-quickstart.html) [Configuration MCP](https://doc.raghim.com/fr/mcp-setup.html) [Guide d’intégration](https://doc.raghim.com/fr/integration-guide.html) [Exemples](https://doc.raghim.com/fr/examples.html) [Référence API](https://doc.raghim.com/fr/api-reference.html)
+
+## Auto-hébergement
+
+Exécutez-le sur vos propres serveurs. [Démarrage rapide](https://doc.raghim.com/fr/quick-start.html) [Déploiement](https://doc.raghim.com/fr/deployment-guide.html) [Configuration](https://doc.raghim.com/fr/configuration.html) [Dépannage](https://doc.raghim.com/fr/troubleshooting.html)
+
+## Sécurité
+
+Comment les données sont protégées et auditées. [Guide de sécurité](https://doc.raghim.com/fr/security-guide.html) [Bonnes pratiques](https://doc.raghim.com/fr/best-practices.html)
+
+Dernière version 2.0.1Journal d’audit signé, masquage et rôle Auditeur.[Guide de mise à niveau](https://doc.raghim.com/fr/deployment-guide.html#upgrade)
+
+## Problèmes fréquents
+
+[Le serveur de modèle redémarre en boucle](https://doc.raghim.com/fr/troubleshooting.html)[Le chargement des images échoue à l’installation](https://doc.raghim.com/fr/troubleshooting.html)[La recherche vectorielle ne renvoie rien](https://doc.raghim.com/fr/troubleshooting.html)[Service GPU inaccessible](https://doc.raghim.com/fr/troubleshooting.html)
+
+
+---
+
+Source: https://doc.raghim.com/fr/what-is-raghim.html
+
+# Qu’est-ce que Raghim ?
+
+Une plateforme d’IA qui répond à partir de vos propres documents et données
+
+## En une minute
+
+Raghim vous permet d’importer les documents et les données de votre organisation, puis de poser des questions en langage courant et d’obtenir des réponses fondées sur ce que vous avez importé, avec les sources affichées. Vous pouvez également créer des pilotes automatiques (flux d’agents), des assistants automatisés qui recherchent dans des documents, interrogent des bases de données, envoient des messages et transfèrent à des personnes, et placer un assistant de chat sur votre site web ou sur WhatsApp.
+
+Il est proposé en tant que service hébergé à l’adresse [app.raghim.com](https://app.raghim.com) ou sur vos propres serveurs, y compris entièrement hors ligne.
+
+## Ce que vous pouvez faire
+
+### Interrogez vos documents
+
+Importez des fichiers et posez des questions en anglais ou en français. Les réponses proviennent de vos documents, et non de l’internet ouvert.
+
+### Automatisez avec les pilotes automatiques
+
+Enchaînez recherche documentaire, requêtes de bases de données et messagerie dans un assistant qui fonctionne de manière autonome.
+
+### Intégrez un widget de chat
+
+Placez sur votre site web un assistant qui répond à vos clients à partir de votre base de connaissances.
+
+### Connectez vos outils
+
+Utilisez Raghim depuis votre code via l’API, ou depuis Claude, Cursor et Codex via MCP.
+
+## Termes clés
+
+- Collection : un groupe de documents nommé. Vous choisissez les collections que l’assistant peut utiliser pour une question.
+- Ask your documents : le chat de l’application. Il répond à partir de vos collections.
+- Pilote automatique : un flux d’agent que vous créez en décrivant ce que vous souhaitez.
+- Flux d’agent : un assistant enregistré, fonctionnant étape par étape, que vous concevez sur un canevas. Il commence par un nœud Start, exécute des outils et de la logique, puis se termine par une réponse.
+- Widget : une fenêtre de chat intégrable à votre site web, alimentée par une collection ou un flux.
+- Deploy / Turn on : mettre en production un flux enregistré.
+- MCP : un standard ouvert qui permet à des outils d’IA tels que Claude et Cursor de se connecter à des systèmes externes. Consultez la [configuration MCP](https://doc.raghim.com/fr/mcp-setup.html).
+
+## Pour aller plus loin
+
+- Vous débutez ? Suivez [Utiliser l’application](https://doc.raghim.com/fr/using-raghim.html).
+- Vous souhaitez automatiser une tâche ? Essayez [Votre premier flux](https://doc.raghim.com/fr/first-flow.html).
+- Vous êtes développeur ? Commencez par le [démarrage rapide de l’API](https://doc.raghim.com/fr/api-quickstart.html).
+- Vous l’installez vous-même ? Consultez le [démarrage rapide en auto-hébergement](https://doc.raghim.com/fr/quick-start.html).
+
+
+---
+
+Source: https://doc.raghim.com/fr/using-raghim.html
+
+# Utiliser l’application
+
+De votre premier import à un widget de chat sur votre site web
+
+Ce guide utilise l’application hébergée à l’adresse [app.raghim.com](https://app.raghim.com). Une installation auto-hébergée propose les mêmes écrans à votre propre adresse. Les libellés des écrans peuvent varier légèrement d’une version à l’autre.
+
+## 1. Importez vos documents
+
+Connectez-vous, ouvrez Documents dans la barre supérieure et cliquez sur Add documents. Ajoutez vos fichiers et, si vous le souhaitez, saisissez un nom de collection pour les regrouper. Sans nom, Raghim crée une collection pour vous. Le traitement s’effectue en arrière-plan : un fichier volumineux peut donc nécessiter quelques minutes avant de pouvoir être interrogé. Les documents numérisés sont lus par OCR.
+
+## 2. Gérez vos collections
+
+La page Documents répertorie tout ce que vous avez importé. Vous pouvez y rechercher des collections, en partager une avec votre équipe ou votre organisation, ou en supprimer une. La suppression d’une collection efface définitivement ses documents.
+
+Si vous importez un fichier directement dans le chat, il devient une collection temporaire sous Chat uploads. Utilisez Keep as collection pour la rendre permanente, faute de quoi elle expirera.
+
+## 3. Interrogez vos documents
+
+Ouvrez Discussions, puis Ask your documents. Saisissez votre question et appuyez sur Entrée (Maj+Entrée pour aller à la ligne). Posez vos questions en anglais ou en français. Pour limiter la réponse à certains documents, ouvrez les Settings du chat et sélectionnez-les sous Collection filter ; si rien n’est sélectionné, toutes vos collections sont consultées.
+
+- Les sources sont affichées avec chaque réponse, afin que vous puissiez les vérifier.
+- Les discussions récentes sont listées pour que vous puissiez les rouvrir. Les sources ne sont pas réaffichées dans une discussion rouverte.
+- Vous pouvez dicter votre question à l’aide du bouton vocal.
+- Pour exécuter un [flux](https://doc.raghim.com/fr/first-flow.html) depuis le chat, choisissez-le sous Active flow dans les paramètres du chat. Il doit d’abord être activé.
+
+## 4. Placez un widget de chat sur votre site web
+
+Ouvrez Connections, puis Website chat, et cliquez sur Create Widget en choisissant les collections à partir desquelles il doit répondre. Cliquez ensuite sur Get Code et collez l’extrait de code dans votre site.
+
+Un widget ne se charge que sur les domaines approuvés. Sur l’application hébergée, utilisez Get Code puis Request Domain Whitelisting. Sur une installation auto-hébergée, votre administrateur ajoute les domaines au paramètre `WIDGET_DOMAINS`.
+
+## Conseils
+
+- Limitez chaque collection à un seul sujet. Des collections ciblées donnent des réponses plus précises.
+- Nommez clairement vos fichiers. Les sources sont affichées par nom de fichier.
+- Si une réponse semble erronée, vérifiez d’abord les sources citées. La cause la plus fréquente est un document manquant ou obsolète.
+
+
+---
+
+Source: https://doc.raghim.com/fr/first-flow.html
+
+# Votre premier flux
+
+Concevez un assistant sur un canevas, testez-le et mettez-le en service
+
+Les flux en une ligne : un flux est une suite d’étapes enregistrée que votre agent exécute automatiquement, par exemple Start, recherche dans vos documents, rédaction de la réponse, End.
+
+## 1. Choisissez un point de départ
+
+Ouvrez Autopilots dans la barre supérieure. Le moyen le plus rapide de commencer est de décrire ce que vous souhaitez sous What should run on autopilot? et de cliquer sur Build it, ou d’utiliser l’un des autopilotes prêts à l’emploi. L’outil de création indique ce qu’il reste à configurer, vous permet de modifier les étapes par chat, de le tester, puis de cliquer sur Turn on.
+
+Pour construire plutôt sur le canevas, ouvrez Diagrams et choisissez New from template dans le menu More (⋮). Pour commencer, voici de bons choix :
+
+- Knowledge Assistant: Start, recherche documentaire, réponse, End. Idéal pour un wiki interne ou des questions RH.
+- Data Analyst: Start, requête de base de données, réponse, End. Pour des tableaux et des synthèses sans documents.
+- Blank Canvas: uniquement Start et End, pour construire à partir de zéro.
+
+La page Runs répertorie ce que vos flux ont exécuté.
+
+## 2. Ajustez les étapes
+
+Utilisez + Tool pour ajouter des actions au flux (recherche documentaire, SQL, outils MCP) et + Logic pour les garde-fous et les décisions. Cliquez sur une étape pour la configurer. Pour une étape de recherche documentaire, vous devez sélectionner les collections qu’elle peut utiliser. Un flux nécessite exactement un nœud Start, et chaque étape doit être reliée.
+
+## 3. Testez avant la mise en service
+
+Enregistrez le flux, puis envoyez un message de test dans Preview. Vous verrez la réponse de l’agent et pourrez ouvrir la sortie de chaque étape pour voir ce qu’elle a fait. Corrigez toute anomalie avant le déploiement.
+
+## 4. Déployez
+
+Sur le canevas, cliquez sur Deploy (vous devez d’abord enregistrer). Une fois déployé, le flux devient celui utilisé par défaut pour votre chat. Pour qu’il puisse recevoir des messages depuis des canaux, démarrez-le également. Vous pouvez aussi activer les alertes d’échec, qui vous envoient un e-mail si le flux échoue à plusieurs reprises, et partager un flux avec votre organisation.
+
+Sûr par conception : la modification et la création de brouillons ne mettent jamais un flux en service. Seule une personne qui clique sur Deploy ou Turn on peut le faire, y compris lorsque vous créez des flux depuis un assistant IA via [MCP](https://doc.raghim.com/fr/mcp-setup.html).
+
+## Suite
+
+Exécutez des flux depuis du code ou un assistant IA : [configuration MCP](https://doc.raghim.com/fr/mcp-setup.html) et [démarrage rapide de l’API](https://doc.raghim.com/fr/api-quickstart.html).
+
+
+---
+
+Source: https://doc.raghim.com/fr/api-quickstart.html
+
+# Démarrage rapide de l’API
+
+Connexion, importation, question : trois appels
+
+Remplacez `https://app.raghim.com` par votre propre hôte si vous êtes en auto-hébergement. Tous les appels ci-dessous sont authentifiés en votre nom et n’accèdent qu’aux données de votre organisation.
+
+## 1. Connectez-vous
+
+Échangez votre nom d’utilisateur et votre mot de passe contre un jeton (encodage formulaire, pas JSON).
+
+```
+curl -X POST https://app.raghim.com/api/token \
+  -d "username=you@example.com" -d "password=YOUR_PASSWORD"
+# {"access_token": "eyJ...", "token_type": "bearer"}
+```
+
+Les comptes avec la 2FA activée reçoivent à la place une réponse de type défi et doivent d’abord passer l’étape de vérification supplémentaire. Pour une automatisation de longue durée, utilisez un [jeton d’accès](https://doc.raghim.com/fr/mcp-setup.html) avec le point de terminaison MCP plutôt que de stocker un mot de passe.
+
+## 2. Importez un document
+
+```
+curl -X POST https://app.raghim.com/api/documents/upload/background \
+  -H "Authorization: Bearer $TOKEN" \
+  -F "files=@handbook.pdf" \
+  -F "collection_name=my-docs"
+```
+
+Le traitement s’exécute en arrière-plan (découpage, embedding). Attendez que le document apparaisse comme traité dans l’application avant de poser des questions à son sujet.
+
+## 3. Posez une question
+
+```
+curl -X POST https://app.raghim.com/api/chat/agentic \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"message": "What is our refund policy?", "collections": ["my-docs"]}'
+# {"response": "...", "sources": [...]}
+```
+
+La réponse est renvoyée dans `response`, avec les passages utilisés dans `sources`.
+
+Vous utilisez Claude, Cursor ou un autre client IA ? Passez-vous de l’API brute et connectez-vous via MCP : [configuration MCP](https://doc.raghim.com/fr/mcp-setup.html).
+
+
+---
+
+Source: https://doc.raghim.com/fr/mcp-setup.html
+
+# Configuration MCP
+
+Utiliser Raghim depuis Claude, Cursor et d’autres clients MCP
+
+Ce que cela fait : connecte Claude, ChatGPT, Claude Code, Cursor et d’autres clients MCP à vos bases de connaissances et flux d’agents Raghim. Votre administrateur doit avoir activé le serveur MCP (`MCP_SERVER_ENABLED=true` sur les installations auto-hébergées).
+
+## 1. Créer un jeton d’accès
+
+Vous utilisez Claude ou ChatGPT avec app.raghim.com ? Vous pouvez vous connecter directement, sans jeton : passez à l’étape 2.
+
+Dans Raghim, ouvrez Security Settings → MCP access tokens, nommez le jeton, choisissez les portées et une date d’expiration, puis copiez-le. Il commence par `rgh_` et n’est affiché qu’une seule fois. Les jetons vous appartiennent, portent votre organisation et votre rôle, et peuvent être révoqués à tout moment.
+
+### read
+
+Lister vos collections et y effectuer des recherches, lister et consulter les flux.
+
+### run
+
+Exécuter les flux dont vous êtes propriétaire et qui sont marqués MCP-safe.
+
+### build
+
+Créer des brouillons, modifier, mettre en pause et reprendre vos flux. Les flux nouveaux ou modifiés ne sont jamais déployés depuis MCP.
+
+## 2. Ajouter le serveur à votre client
+
+Choisissez votre client. Demandez ensuite à votre assistant d’exécuter `whoami` pour confirmer la connexion.
+
+Sur app.raghim.com, aucun jeton n’est nécessaire. Ajoutez cette URL comme connecteur personnalisé dans Claude (web ou bureau) ou ChatGPT, puis connectez-vous avec Raghim et approuvez l’accès :
+
+```
+https://app.raghim.com/mcp
+```
+
+Vous pouvez déconnecter une application à tout moment sous Security Settings → MCP access tokens → Connected apps.
+
+Une seule commande :
+
+```
+claude mcp add --transport http raghim https://app.raghim.com/mcp \
+  --header "Authorization: Bearer rgh_YOUR_TOKEN"
+```
+
+Ajoutez à `~/.cursor/mcp.json` (ou `.cursor/mcp.json` dans un projet) :
+
+```
+{
+  "mcpServers": {
+    "raghim": {
+      "url": "https://app.raghim.com/mcp",
+      "headers": { "Authorization": "Bearer rgh_YOUR_TOKEN" }
+    }
+  }
+}
+```
+
+Activez ensuite le serveur sous Cursor Settings → MCP.
+
+D’après les paramètres de serveur distant documentés par Cursor.
+
+Codex CLI et l’extension Codex pour IDE partagent `~/.codex/config.toml`. Exportez votre jeton, puis référencez-le par son nom de variable afin qu’il ne soit pas stocké dans le fichier :
+
+```
+export RAGHIM_TOKEN=rgh_YOUR_TOKEN
+
+# ~/.codex/config.toml
+[mcp_servers.raghim]
+url = "https://app.raghim.com/mcp"
+bearer_token_env_var = "RAGHIM_TOKEN"
+```
+
+Redémarrez Codex, puis exécutez `/mcp` pour vérifier que le serveur figure dans la liste. Les anciennes versions de Codex peuvent nécessiter l’activation préalable de la prise en charge des serveurs distants ; si le serveur ne se charge pas, mettez Codex à jour.
+
+D’après les paramètres de serveur distant documentés par Codex.
+
+Pour utiliser un jeton d’accès au lieu de vous connecter (par exemple sur une installation auto-hébergée), utilisez la passerelle `mcp-remote` dans `claude_desktop_config.json` :
+
+```
+{
+  "mcpServers": {
+    "raghim": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://app.raghim.com/mcp",
+               "--header", "Authorization: Bearer rgh_YOUR_TOKEN"]
+    }
+  }
+}
+```
+
+Nécessite Node.js.
+
+VS Code, Windsurf, Cline, Zed et tout autre client prenant en charge les serveurs MCP distants en streamable HTTP avec des en-têtes personnalisés fonctionnent de la même manière. Saisissez :
+
+- URL : `https://app.raghim.com/mcp`
+- En-tête : `Authorization: Bearer rgh_YOUR_TOKEN`
+
+Les noms des fichiers de configuration et des champs (`url`, `serverUrl`, `headers`) varient selon le client : consultez sa documentation MCP. Les clients qui ne gèrent que stdio peuvent utiliser la passerelle `mcp-remote` présentée sous Claude Desktop.
+
+Indications générales fondées sur la norme MCP.
+
+## 3. Outils
+
+- `whoami` : l’identité sous laquelle le jeton agit, et ses portées.
+- `list_collections`, `search_collection` : parcourir vos bases de connaissances et y effectuer des recherches. Le modèle de votre client rédige la réponse à partir des passages renvoyés.
+- `list_flows`, `get_flow` : consulter vos flux d’agents (`get_flow` inclut le graphe avec un jeton de portée build).
+- `run_flow` : exécuter un flux côté serveur. Le flux doit vous appartenir, être actif (ni brouillon ni en pause), être marqué MCP-safe et ne comporter aucune étape d’envoi WhatsApp. Pour le marquer, activez MCP-safe dans l’éditeur de flux ; l’enregistrement du flux le désactive de nouveau. Ne marquez que les flux qui n’envoient rien en dehors de Raghim.
+- `draft_flow`, `update_flow` : créer ou modifier un flux. Les brouillons sont enregistrés sans être déployés, les flux actifs ne peuvent pas être modifiés et une modification n’accorde jamais le statut MCP-safe.
+- `pause_flow`, `resume_flow` : arrêter un flux actif, ou réactiver un flux en pause. La reprise ne fonctionne que si le flux n’a pas changé depuis sa mise en pause.
+- `deploy_flow` : ne déploie jamais. Il vous renvoie vers l’éditeur de flux, où une personne appuie sur Deploy.
+
+## 4. Crédits et votre propre clé OpenAI
+
+Avec les offres à crédits, une recherche coûte 1 crédit, et les exécutions de flux et les brouillons consomment des crédits comme dans l’application. Les administrateurs de l’organisation peuvent fournir leur propre clé OpenAI sous Security Settings → Your own OpenAI key : les exécutions de flux et les brouillons utilisent alors cette clé pour la génération. Si la clé échoue, l’appel échoue avec une erreur explicite et ne bascule jamais sur la clé de la plateforme. Les embeddings restent toujours sur la plateforme et, avec votre propre clé, vos prompts sont envoyés à OpenAI sous votre compte.
+
+## 5. Remarques pour l’auto-hébergement
+
+Utilisez votre propre hôte dans l’URL et connectez-vous avec un jeton d’accès. Une installation isolée du réseau (air-gapped) ne peut être utilisée que depuis des clients locaux sur le même réseau.
+
+
+---
+
+Source: https://doc.raghim.com/fr/integration-guide.html
+
+# Guide d'Intégration
+
+Guide d’intégration entreprise de la plateforme d’agents IA Raghim AI
+
+Parcours d’intégration : Authentification d’abord -> Test de l’API -> Intégration par widget ou automatisation -> Validation des événements -> Renforcement pour la production.
+
+## Intégration API
+
+Intégrez le Plateforme d'agents IA entreprise Raghim AI avec vos applications existantes en utilisant notre API REST complète.
+
+### URL de Base
+
+```
+https://<your-domain>/api
+```
+
+### Authentification
+
+Toutes les requêtes API nécessitent une authentification à l'aide de jetons JWT.
+
+```
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+### Points de Terminaison Communs
+
+#### Gestion de Documents
+
+Télécharger et gérer les documents
+
+#### Traitement IA
+
+Envoyer des requêtes et obtenir des réponses IA
+
+#### Gestion des Utilisateurs
+
+Gérer les utilisateurs et les permissions
+
+#### Analytiques
+
+Accéder aux données d'utilisation et de performance
+
+#### Connecteurs externes
+
+Connexions basées sur OAuth vers des sources cloud et SaaS tierces
+
+#### Facturation
+
+Niveau d'abonnement, solde de crédits et accès au portail de facturation
+
+## Intégration de Widget
+
+Intégrez les widgets de chat Raghim AI directement dans vos applications existantes.
+
+### Intégration de Widget de Base
+
+Chaque widget est généré depuis la page Widgets qui produit un extrait d’intégration autonome lié à la configuration de ce widget. Collez l’extrait dans votre page — aucune initialisation de script séparée n’est nécessaire.
+
+```
+<!-- Illustrative only: generated snippet from Widgets -> Embed Code -->
+<!-- note: "Actual markup and options are versioned per deployment profile" -->
+```
+
+### Style Personnalisé
+
+Le thème, la position et les couleurs du widget se configurent sur la page Widgets et sont intégrés à l’extrait généré — aucune configuration JavaScript côté client n’est nécessaire.
+
+## Authentification
+
+Méthodes d'authentification sécurisées pour l'accès API.
+
+### Authentification par Jeton JWT
+
+```
+# Log in (form encoded, not JSON)
+curl -X POST https://<your-domain>/api/token \
+  -d "username=you@example.com" -d "password=YOUR_PASSWORD"
+
+# Use the returned access_token in subsequent requests
+curl https://<your-domain>/api/<collection-operation> \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+## Vérification de l’intégration
+
+Validez votre intégration dans cet ordre :
+
+- Authentifiez-vous et vérifiez le comportement des jetons et des cookies.
+- Appelez un point de terminaison en lecture et un en écriture.
+- Validez la gestion des erreurs et la stratégie de nouvelle tentative.
+- Vérifiez la visibilité dans l’audit et les traces des actions clés.
+- Vérifiez que les déclenchements de flux d’agents et les appels d’outils MCP réussissent en préproduction avant de les activer en production.
+
+## Workflow Automation & MCP Integration
+
+Connectez des outils et systèmes externes aux flux d'agents grâce aux connecteurs et au Model Context Protocol (MCP).
+
+### Connecteurs
+
+Les connecteurs se configurent sur la page Connectors . Ils comprennent des connexions OAuth à des services de stockage cloud et des sources de données SaaS tiers, dont les actions sont utilisables dans les flux d’agents.
+
+### MCP Tool Integration
+
+La plateforme prend en charge le Model Context Protocol (MCP) pour connecter des outils, des bases de données et des API externes aux flux d’agents à l’exécution.
+
+#### Configuration des serveurs MCP
+
+Ajoutez des serveurs MCP depuis la page Connectors . Chaque serveur expose un ensemble d’outils appelables dans les nœuds de flux.
+
+#### Connecteur de base de données SQL
+
+Connectez des bases SQL (PostgreSQL, MySQL, Oracle) pour exécuter des flux de requêtes en langage naturel vers SQL dans le moteur d’agents.
+
+#### Liste d’autorisation des outils
+
+Les outils de chaque serveur MCP peuvent être autorisés individuellement afin d’appliquer le principe du moindre privilège dans les flux.
+
+### Agent Flow Triggers
+
+Les flux d’agents peuvent être déclenchés par un appel webhook, selon une planification ou par des événements entrants. Ils prennent en charge les branches conditionnelles, les étapes d’approbation humaine et l’exécution d’outils en plusieurs étapes.
+
+```
+# Trigger an agent flow by webhook (illustrative)
+# The flow's trigger token in the URL authorizes the call: keep it secret
+POST /api/agent/<flow-trigger-operation>/<trigger-token>
+Content-Type: application/json
+
+{
+  "note": "Trigger payload schema available in approved technical onboarding"
+}
+```
+
+## Exemples de Code
+
+Exemples pratiques pour les scénarios d'intégration courants.
+
+Remarque : Aucun SDK officiel n’est publié. Utilisez le client HTTP de votre choix. Consultez le [Démarrage rapide de l’API](https://doc.raghim.com/fr/api-quickstart.html) pour les mêmes appels avec `curl`.
+
+### Intégration Python
+
+```
+import requests
+
+api_url = 'https://<your-domain>/api'
+
+# Log in
+token = requests.post(f'{api_url}/token',
+    data={'username': 'you@example.com', 'password': 'YOUR_PASSWORD'}
+).json()['access_token']
+headers = {'Authorization': f'Bearer {token}'}
+
+# Upload a document (processed in the background)
+with open('document.pdf', 'rb') as f:
+    upload = requests.post(f'{api_url}/documents/upload/background',
+        headers=headers, files={'files': f},
+        data={'collection_name': 'my-docs'}).json()
+
+# Once it shows as processed in the app, ask about it
+answer = requests.post(f'{api_url}/chat/agentic', headers=headers,
+    json={'message': 'Summarize this document',
+          'collections': [upload['collection_name']]}).json()
+print(answer['response'])
+```
+
+
+---
+
+Source: https://doc.raghim.com/fr/examples.html
+
+# Exemples d'Intégration
+
+Exemples pratiques et échantillons de code pour l'intégration Raghim AI Entreprise
+
+Remarque : tous les exemples de code de cette page sont du pseudocode illustratif présentant des schémas d’intégration. Aucun SDK officiel n’est publié. Implémentez-les avec la bibliothèque client HTTP de votre choix (par exemple `fetch`, `axios`, `requests`). Les noms de champs indiqués sont représentatifs — vérifiez-les à partir des réponses de l’API de votre déploiement.
+
+Processus d’implémentation : commencer avec cURL -> passer à des wrappers SDK/client -> ajouter les nouvelles tentatives et les délais d’expiration -> ajouter l’observabilité.
+
+## Exemples JavaScript
+
+Exemples d'intégration côté client utilisant JavaScript.
+
+### Client API Basique
+
+```
+class RaghimAIClient {
+  constructor(apiUrl, token) {
+    this.apiUrl = apiUrl;
+    this.token = token;
+  }
+
+  async uploadDocument(file, collectionName) {
+    const formData = new FormData();
+    formData.append('files', file);
+    formData.append('collection_name', collectionName);
+
+    const response = await fetch(`${this.apiUrl}/documents/upload/background`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${this.token}` },
+      body: formData
+    });
+    return response.json();  // includes task_id
+  }
+
+  async sendQuery(message, collections) {
+    const response = await fetch(`${this.apiUrl}/chat/agentic`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${this.token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message, collections })
+    });
+    return response.json();
+  }
+}
+```
+
+### Exemple d'Utilisation
+
+```
+// Initialize client
+const client = new RaghimAIClient('https://<your-domain>/api', 'your-jwt-token');
+
+// Upload document
+const file = document.getElementById('file-input').files[0];
+const upload = await client.uploadDocument(file, 'my-docs');
+
+// Send query (once processing has finished)
+const answer = await client.sendQuery('What is this document about?', ['my-docs']);
+console.log(answer.response, answer.sources);
+```
+
+## Exemples Python
+
+Exemples d'intégration côté serveur utilisant Python.
+
+### Client Python
+
+```
+import requests
+
+class RaghimAIClient:
+    def __init__(self, api_url, token):
+        self.api_url = api_url
+        self.headers = {'Authorization': f'Bearer {token}'}
+
+    def upload_document(self, file_path, collection_name):
+        with open(file_path, 'rb') as f:
+            response = requests.post(
+                f'{self.api_url}/documents/upload/background',
+                files={'files': f},
+                data={'collection_name': collection_name},
+                headers=self.headers
+            )
+        return response.json()
+
+    def upload_status(self, task_id):
+        response = requests.get(
+            f'{self.api_url}/documents/upload/status/{task_id}',
+            headers=self.headers
+        )
+        return response.json()
+
+    def send_query(self, message, collections):
+        response = requests.post(
+            f'{self.api_url}/chat/agentic',
+            json={'message': message, 'collections': collections},
+            headers=self.headers
+        )
+        return response.json()
+```
+
+### Exemple d'Utilisation
+
+```
+# Initialize client
+client = RaghimAIClient('https://<your-domain>/api', 'your-jwt-token')
+
+# Upload document
+upload = client.upload_document('document.pdf', 'my-docs')
+print(client.upload_status(upload['task_id']))
+
+# Send query (once processing has finished)
+answer = client.send_query('Summarize this document', ['my-docs'])
+print(answer['response'])
+```
+
+## Exemples cURL
+
+Exemples d'intégration en ligne de commande utilisant cURL.
+
+### Authentification
+
+```
+# Login to get token (form fields, not JSON)
+curl -X POST https://<your-domain>/api/token \
+  -d "username=your-username" \
+  -d "password=your-password"
+```
+
+### Téléversement Document
+
+```
+# Upload document
+curl -X POST https://<your-domain>/api/documents/upload/background \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -F "files=@document.pdf" \
+  -F "collection_name=my-docs"
+```
+
+### Envoyer Requête
+
+```
+# Send AI query
+curl -X POST https://<your-domain>/api/chat/agentic \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "What is this document about?",
+    "collections": ["my-docs"]
+  }'
+```
+
+## Intégration Widget
+
+Intégrez les widgets Raghim AI dans vos applications.
+
+### Widget Basique
+
+Chaque widget est généré depuis la page Connections → Website chat, qui produit un extrait d’intégration autonome lié à la configuration de ce widget. Collez-le tel quel dans votre page — aucun script d’initialisation séparé n’est nécessaire.
+
+```
+<!-- Illustrative only: paste the generated snippet from Connections -> Website chat -> Get Code -->
+<!-- note: "Actual markup is versioned per deployment profile" -->
+```
+
+### Widget Style Personnalisé
+
+Le thème, la position, les couleurs et la police se configurent sur la page Connections → Website chat et sont intégrés à l’extrait généré — aucune configuration JavaScript côté client n’est nécessaire.
+
+## Agent Flow Examples
+
+Exemples de déclenchement et de suivi des flux d’agents via l’API REST.
+
+### Déclencher un flux (cURL)
+
+```
+# List available flows
+curl -X GET https://<your-domain>/api/agent/<flows-list-operation> \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+
+# Trigger a flow run (streaming SSE response)
+curl -X POST https://<your-domain>/api/agent/<flow-run-operation> \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "note": "Trigger payload schema available in approved technical onboarding"
+  }'
+```
+
+### Python — Trigger Flow
+
+```
+import requests
+
+api_url = 'https://<your-domain>/api'
+headers = {'Authorization': 'Bearer your-jwt-token'}
+
+# Get available flows
+flows = requests.get(f'{api_url}/agent/<flows-list-operation>', headers=headers)
+flow_list = flows.json()
+
+# Trigger a flow (note: real endpoint path from your deployment)
+run_response = requests.post(
+    f'{api_url}/agent/<flow-run-operation>',
+    json={'note': 'payload per approved integration docs'},
+    headers=headers,
+    stream=True  # flows return streaming SSE
+)
+for line in run_response.iter_lines():
+    if line:
+        print(line.decode('utf-8'))
+```
+
+## Voice Interface Examples
+
+Exemples pour les points de terminaison de transcription et de synthèse vocales.
+
+### Transcription vocale (cURL)
+
+```
+# Transcribe audio file
+curl -X POST https://<your-domain>/api/voice/<transcription-operation> \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -F "audio=@recording.wav" \
+  -F "language=en"
+```
+
+### Synthèse vocale (cURL)
+
+```
+# Synthesise text to audio
+curl -X POST https://<your-domain>/api/voice/<synthesis-operation> \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "note": "Payload schema available in approved technical onboarding"
+  }' \
+  --output response.mp3
+```
+
+## MCP Tool Examples
+
+Exemples d’utilisation des outils Model Context Protocol configurés dans votre déploiement.
+
+### List Available MCP Tools (cURL)
+
+```
+# List configured MCP servers and tools
+curl -X GET https://<your-domain>/api/mcp-tools/<list-operation> \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+```
+
+Les outils MCP sont appelés au sein des flux d’agents, et non directement via l’API REST publique. Configurez les serveurs MCP dans Connections → Connectors et référencez-les dans la configuration des nœuds de flux.
+
+
+---
+
+Source: https://doc.raghim.com/fr/api-reference.html
+
+# Référence API
+
+Documentation de l’API entreprise de la plateforme d’agents IA Raghim AI
+
+Remarque : les noms d’opérations figurant sur cette page sont fictifs. Les routes et schémas exacts sont communiqués lors de l’intégration technique. Pour des appels fonctionnels, consultez le [guide de démarrage rapide de l’API](https://doc.raghim.com/fr/api-quickstart.html).
+
+## Authentification
+
+Tous les endpoints API nécessitent une authentification sauf pour la connexion et l'inscription.
+
+POST /api/token
+
+Authentifier l'utilisateur et recevoir un token JWT
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+#### Réponse :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+POST /api/<register-operation>
+
+Inscrire un nouveau compte utilisateur
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+GET /api/<current-user-operation>
+
+Obtenir les informations de l'utilisateur actuel
+
+#### En-têtes :
+
+```
+Authorization: Bearer <token>
+```
+
+POST /api/<mfa-verify-operation>
+
+Vérifier un code d’authentification multifacteur et terminer la connexion
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Gestion Documents
+
+Téléverser, traiter et gérer les documents dans des collections.
+
+POST /api/documents/<upload-operation>
+
+Téléverser des documents pour traitement
+
+#### Requête :
+
+```
+Content-Type: multipart/form-data
+
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+#### Réponse :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+GET /api/documents/<collection-operation>
+
+Lister toutes les collections de documents
+
+#### Réponse :
+
+```
+[
+  {
+    "note": "Representative structure only",
+    "details": "Field-level contracts are shared with approved integrators"
+  }
+]
+```
+
+## Chat & IA
+
+Interagir avec les modèles IA pour les questions-réponses et l'analyse de documents.
+
+POST /api/chat/<message-operation>
+
+Envoyer un message à l'interface de chat IA
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+#### Réponse (Streaming) :
+
+```
+{
+  "note": "Server-sent event stream; detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Système Chat en Direct
+
+Chat en temps réel avec capacités de transfert d'agent.
+
+GET /api/live-chat/<conversation-operation>
+
+Obtenir les sessions de chat actives
+
+#### Réponse :
+
+```
+[
+  {
+    "note": "Representative structure only",
+    "details": "Field-level contracts are shared with approved integrators"
+  }
+]
+```
+
+POST /api/live-chat/<handoff-accept-operation>
+
+Accepter la demande de transfert
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Intégration Bancaire
+
+Endpoints spécialisés pour le traitement de documents financiers.
+
+POST /api/banking/<workflow-operation>
+
+Traiter les documents bancaires avec chiffrement
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+POST /api/banking/<upload-operation>
+
+Téléverser des documents bancaires et financiers pour traitement
+
+#### Requête :
+
+```
+Content-Type: multipart/form-data
+
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Fonctions Admin
+
+Endpoints administratifs pour la gestion du système.
+
+GET /api/admin/<user-operation>
+
+Lister tous les utilisateurs (admin uniquement)
+
+POST /api/admin/<user-operation>
+
+Créer un nouvel utilisateur (admin uniquement)
+
+GET /api/admin/<metrics-operation>
+
+Obtenir les métriques et statistiques du système
+
+## Analytiques
+
+Endpoints d'analytiques et de rapports.
+
+GET /api/analytics/<usage-operation>
+
+Obtenir les analytiques d'utilisation
+
+## Widgets
+
+Endpoints de gestion et d'intégration de widgets.
+
+POST /api/widgets/<create-or-manage-operation>
+
+Créer un nouveau widget de chat
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+POST /api/widgets/<embed-code-operation>
+
+Obtenir le code d'intégration du widget
+
+## Agent Flows
+
+Créez, déclenchez et surveillez des flux d’agents — des chaînes automatisées à plusieurs étapes qui combinent la recherche RAG, l’exécution d’outils, la logique conditionnelle et les étapes d’approbation humaine.
+
+GET /api/agent/<flows-list-operation>
+
+Lister les flux d’agents disponibles pour l’utilisateur authentifié
+
+#### Réponse :
+
+```
+[
+  {
+    "note": "Representative structure only",
+    "details": "Field-level contracts are shared with approved integrators"
+  }
+]
+```
+
+POST /api/agent/<flow-run-operation>
+
+Trigger an agent flow run (streaming SSE response)
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+GET /api/agent/<flow-run-status-operation>
+
+Vérifier l’état d’une exécution de flux en cours ou terminée
+
+## MCP Tools
+
+Gérez les configurations de serveurs Model Context Protocol (MCP) et les outils enregistrés.
+
+GET /api/<mcp-server-list-operation>
+
+Lister les serveurs MCP configurés et leurs outils disponibles
+
+POST /api/<mcp-server-configure-operation>
+
+Enregistrer ou mettre à jour la configuration d’un serveur MCP
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Voice
+
+Points de terminaison de transcription et de synthèse vocales.
+
+POST /api/voice/<transcription-operation>
+
+Transcrire un fichier audio en texte (reconnaissance vocale)
+
+#### Requête :
+
+```
+Content-Type: multipart/form-data
+
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+POST /api/voice/<synthesis-operation>
+
+Synthétiser un texte en audio (synthèse vocale)
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Organizations
+
+Gestion multi-tenant des organisations, invitations de membres, attribution de rôles et sous-groupes d'équipe.
+
+GET /api/<organization-list-operation>
+
+Lister les organisations auxquelles appartient l’utilisateur actuel
+
+POST /api/<organization-invite-operation>
+
+Inviter un utilisateur dans une organisation avec un rôle donné
+
+#### Corps de Requête :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Conversations
+
+Récupérez et gérez l’historique et les transcriptions des conversations.
+
+GET /api/conversations/<list-operation>
+
+Lister les conversations de l’utilisateur authentifié
+
+DELETE /api/conversations/<delete-operation>/{conversation_id}
+
+Supprimer une conversation et son historique de messages
+
+POST /api/<feedback-operation>
+
+Enregistrer l’évaluation ou la correction d’un utilisateur sur une réponse de l’IA
+
+## Connecteurs externes
+
+Connexions basées sur OAuth vers des sources de stockage cloud et SaaS tierces.
+
+GET /api/<connector-list-operation>
+
+Lister les connecteurs externes configurés pour une organisation
+
+POST /api/<connector-authorize-operation>
+
+Lancer un flux d’autorisation OAuth pour un connecteur pris en charge
+
+#### Réponse :
+
+```
+{
+  "note": "Detailed schema available in approved technical onboarding",
+  "stability": "Versioned per deployment profile"
+}
+```
+
+## Flux d'approbation
+
+Politiques d'approbation et files d'attente pour encadrer les actions automatisées sensibles.
+
+GET /api/<approval-list-operation>
+
+Lister les demandes d’approbation en attente
+
+POST /api/<approval-decision-operation>
+
+Approuver ou rejeter une action en attente
+
+## Facturation
+
+Niveau d'abonnement, solde de crédits et accès au portail de facturation.
+
+GET /api/billing/<status-operation>
+
+Récupérer le niveau d’abonnement actuel et le solde de crédits
+
+POST /api/<billing-portal-operation>
+
+Générer un lien d’accès au portail de facturation
+
+## Authentification unique (SSO)
+
+Lancement de la connexion SSO basée sur OpenID Connect (OIDC) et traitement du retour.
+
+GET /api/<sso-login-operation>
+
+Lancer la connexion OIDC — redirige vers le fournisseur d’identité configuré
+
+GET /api/<sso-callback-operation>
+
+Rappel OIDC — traite la réponse du fournisseur d’identité et crée la session
+
+## Compliance & Consent
+
+Gestion des consentements des utilisateurs et accès aux données d’audit de conformité.
+
+POST /api/consent/<record-operation>
+
+Enregistrer le consentement d’un utilisateur pour une version donnée de la politique
+
+GET /api/<audit-export-operation>
+
+Récupérer les journaux d’audit de conformité et les enregistrements d’accès aux données (administrateurs uniquement)
+
+## License
+
+Vérifiez l’état de la licence de la plateforme et les fonctionnalités actives.
+
+GET /api/license/<status-operation>
+
+Renvoyer l’état de la licence et les fonctionnalités activées pour ce déploiement
+
+#### Réponse :
+
+```
+{
+  "note": "Representative structure only",
+  "details": "Field-level contracts are shared with approved integrators"
+}
+```
+
+## Codes d'Erreur
+
+|  Code |  Message |  Description |
+|  400 |  Mauvaise Requête |  Paramètres de requête invalides |
+|  401 |  Non Autorisé |  Authentification requise |
+|  403 |  Interdit |  Permissions insuffisantes |
+|  404 |  Non Trouvé |  Ressource non trouvée |
+|  429 |  Trop de Requêtes |  Limite de taux dépassée |
+|  500 |  Erreur Serveur Interne |  Erreur serveur survenue |
+
+
+---
+
+Source: https://doc.raghim.com/fr/quick-start.html
+
+# Démarrage rapide auto-hébergé
+
+Installez Raghim sur votre propre infrastructure en quelques minutes. Vous préférez utiliser l’application hébergée ou connecter un assistant IA ? Consultez [Démarrage rapide de l’API](https://doc.raghim.com/fr/api-quickstart.html) ou [Configuration MCP](https://doc.raghim.com/fr/mcp-setup.html).
+
+Déroulement : Objet de cette page -> Prérequis -> Étapes -> Vérification -> Correctifs courants. Utilisez les commandes exactement telles qu’elles sont présentées pour suivre un parcours testé par copier-coller.
+
+## Prérequis
+
+Assurez-vous que votre système répond aux exigences minimales avant l'installation.
+
+### Exigences Système
+
+- OS : Linux (Ubuntu 20.04+, CentOS 7+)
+- RAM : 16 Go minimum, 32 Go ou plus recommandés
+- Stockage : 100 Go+ d'espace disque libre
+- CPU : 4 cœurs minimum, 8 cœurs recommandés
+- GPU / VRAM: GPU NVIDIA avec CUDA pour le modèle de langage, sur cet hôte ou sur un autre serveur de votre réseau. 24 Go+ de VRAM recommandés ; 8 Go minimum pour de petits modèles quantifiés.
+- NVIDIA Container Toolkit: Nécessaire quand le GPU est local (permet à Docker d’utiliser le GPU)
+
+### Exigences Logiciels
+
+- Docker : 20.10+
+- Docker Compose : 2.0+
+- Python : python3 (utilisé par le script de mise à niveau)
+- Git : Dernière version
+
+## Installation
+
+Déployez Raghim AI Enterprise avec le paquet de version. Le serveur a besoin d’Internet pendant l’installation pour télécharger les images de conteneurs ; l’application fonctionne ensuite sans.
+
+1
+
+### Télécharger le Package
+
+Après activation de votre licence, téléchargez le dernier paquet sur downloads.raghim.com :
+
+[Télécharger raghim-enterprise-2.0.1.zip](https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip)
+
+```
+# Extract the package
+unzip raghim-enterprise-<version>.zip
+cd raghim-enterprise-<version>
+```
+
+2
+
+### Exécuter l'installateur
+
+Exécutez `install.sh`, qui détecte votre configuration réseau, génère un fichier `.env` avec des secrets et démarre les services.
+
+```
+./install.sh
+```
+
+Remarque : `install.sh` détecte automatiquement votre configuration réseau et génère un fichier `.env` sécurisé automatiquement — aucune modification manuelle requise pour un déploiement par défaut.
+
+Chargez les poids du modèle : Raghim ne télécharge jamais le modèle de langage. Placez les poids du modèle indiqué dans `VLLM_MODEL` (dans `.env`) dans le volume Docker `vllm_models` avant le démarrage du serveur de modèle. L’installateur indique le nom complet du volume si les poids sont absents.
+
+```
+# On a machine with internet access
+HF_HOME="$PWD/hf" hf download <your VLLM_MODEL>
+
+# Copy the hf folder to the server, then
+docker run --rm -v <vllm_models volume>:/cache -v "$PWD/hf:/src:ro" alpine cp -a /src/. /cache/
+./install.sh
+```
+
+3
+
+### Vérifier l'Installation
+
+Vérifiez que tous les services fonctionnent correctement.
+
+```
+# Run health check
+./scripts/health_check.sh
+```
+
+## Configuration
+
+Configurez votre système Raghim AI Entreprise pour votre environnement.
+
+### Variables d'Environnement
+
+```
+# Essential configuration
+JWT_SECRET_KEY=your-secret-key
+POSTGRES_PASSWORD=your-secure-password
+REDIS_PASSWORD=your-secure-password
+
+# Optional configuration
+VLLM_MODEL=<self-hosted-model-default>
+FRONTEND_URL=https://<app-domain>
+API_URL=https://<api-domain>
+```
+
+### Compte administrateur par défaut
+
+Un compte administrateur par défaut est créé automatiquement au premier démarrage. Un mot de passe aléatoire est généré au moment du déploiement et écrit dans votre configuration d'environnement et un fichier de secrets local — ce n'est jamais une valeur fixe par défaut.
+
+```
+Username: admin
+Password: <generated at deployment time — see your .env / secrets output>
+```
+
+Sécurité : Récupérez le mot de passe généré dans la sortie de votre déploiement immédiatement après celui-ci, connectez-vous et définissez votre propre mot de passe. Le système impose un changement de mot de passe à la première connexion et n’accorde aucun accès tant qu’il n’est pas effectué.
+
+## Premiers Pas
+
+Commencez à utiliser votre système Raghim AI Entreprise.
+
+1
+
+### Accéder au Système
+
+Ouvrez votre navigateur et naviguez vers l'URL frontend.
+
+Frontend : `https://<app-domain>`
+
+API : `https://<api-domain>`
+
+2
+
+### Connexion
+
+Utilisez vos identifiants admin pour vous connecter au système.
+
+3
+
+### Téléverser des Documents
+
+Téléversez vos premiers documents pour commencer à construire votre base de connaissances.
+
+- Formats pris en charge : documents bureautiques, tableurs, présentations, Markdown, balisage structuré et fichiers e-mail
+- Support OCR pour documents scannés
+- Extraction automatique de contenu
+
+4
+
+### Tester les Requêtes IA
+
+Envoyez votre première requête IA pour tester le système.
+
+```
+# Example query
+"What is the main topic of the uploaded documents?"
+```
+
+## Liste de vérification
+
+Exécutez ces vérifications testées par copier-coller après la configuration initiale :
+
+```
+# 1) Containers and health
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
+curl -s https://<api-domain>/<health-endpoint>
+
+# 2) Model server reachable from the backend
+docker compose -f docker-compose/docker-compose.yml --env-file .env exec backend sh -c 'curl -s $VLLM_BASE_URL/v1/models'
+
+# 3) Frontend reachability
+curl -I https://<app-domain>
+```
+
+## Prochaines Étapes
+
+Explorez les fonctionnalités avancées et les options de personnalisation.
+
+### Configuration Avancée
+
+- Gestion des Utilisateurs : Créer des utilisateurs et assigner des rôles
+- Configuration Organisation : Configurer la structure organisationnelle
+- Paramètres de Sécurité : Configurer l'authentification et le chiffrement
+- Intégration API : Configurer l'accès API pour les applications
+
+### Ressources Supplémentaires
+
+- [Guide de Déploiement](https://doc.raghim.com/fr/deployment-guide.html) - Instructions de déploiement détaillées
+- [Guide d'Intégration](https://doc.raghim.com/fr/integration-guide.html) - Intégration API et widget
+- [Guide de Sécurité](https://doc.raghim.com/fr/security-guide.html) - Configuration de sécurité et conformité
+- [Dépannage](https://doc.raghim.com/fr/troubleshooting.html) - Problèmes courants et solutions
+
+### Support
+
+Besoin d'aide ? Contactez notre équipe de support :
+
+- Email : contact@raghim.com
+- Support Technique : Disponible pour les clients Entreprise
+- Documentation : Guides et références complets
+
+
+---
+
+Source: https://doc.raghim.com/fr/deployment-guide.html
+
+# Guide de Déploiement
+
+Guide entreprise de déploiement de la plateforme d’agents IA Raghim AI
+
+Parcours de déploiement : Choisir le mode de déploiement -> Configurer l’environnement -> Déployer -> Vérifier l’état -> Appliquer la procédure de retour arrière ou de correction.
+
+## Prérequis
+
+### Exigences Système
+
+- Système d’exploitation : Linux 64 bits avec Docker (une version récente d’Ubuntu ou de Debian est recommandée)
+- RAM : 16 Go minimum, 32 Go ou plus recommandés
+- Stockage : 100 Go+ d'espace disque libre (images de l'application environ 30 Go ; l'image vLLM et les poids du modèle, 8 à 50 Go selon le modèle, en plus)
+- Processeur : 4 cœurs minimum, 8 cœurs recommandés
+- GPU / VRAM : GPU NVIDIA compatible CUDA pour le modèle de langage, sur cet hôte ou sur un autre serveur de votre réseau. 24 Go de VRAM ou plus recommandés ; 8 Go minimum pour les petits modèles quantifiés. Raghim exécute des modèles ouverts sur votre propre serveur vLLM ; il n’utilise pas de fournisseurs de modèles dans le cloud.
+
+### Exigences Logiciels
+
+- Docker : 20.10+
+- Docker Compose : 2.0+
+- Outils : bash, openssl, curl et python3 (utilisés par les scripts d’installation et de mise à niveau)
+- Accès au registre : l’hôte doit pouvoir joindre Docker Hub pour télécharger les images à l’installation et à la mise à niveau
+
+## Architecture du Système
+
+Comprendre l'architecture du système Raghim AI Entreprise pour un déploiement optimal.
+
+#### Couche d'Accès Externe
+
+• Chiffrement HTTPS/TLS
+
+• Limitation du débit
+
+• Pare-feu (votre infrastructure)
+
+• Configuration CORS
+
+• Restrictions de domaine des widgets
+
+• Analyse antivirus des fichiers téléversés
+
+#### Authentification et Autorisation
+
+• Authentification par jeton JWT
+
+• Authentification multi-facteurs (MFA)
+
+• Authentification unique (SSO)
+
+• Contrôle d'accès basé sur les rôles (RBAC)
+
+• Reconnaissance et confiance des appareils
+
+• Gestion de session
+
+#### Couche de Sécurité Applicative
+
+• Validation et assainissement des entrées
+
+• Détection avancée des menaces
+
+• Détection de lutte de l'IA
+
+• Surveillance des activités suspectes
+
+• Stockage chiffré des identifiants
+
+• Protection contre l'injection de prompt
+
+• Détection et masquage des données personnelles
+
+• Traitement de documents bancaires
+
+#### Couche de Protection des Données
+
+• Stockage chiffré des secrets
+
+• Politiques de sécurité de base de données
+
+• Isolation des données multi-locataires
+
+• Sauvegarde et restauration automatisées
+
+• Journal d’audit signé
+
+• Politiques de rétention des données
+
+• Contrôles d’appui à vos travaux de conformité
+
+• Surveillance des événements de sécurité
+
+#### Appui à la conformité
+
+Des contrôles qui appuient votre programme de conformité. Aucune certification n’est revendiquée.
+
+### Aperçu de l'Architecture
+
+- Couche frontend : Application React avec proxy Nginx
+- Couche backend : Application Python basée sur FastAPI
+- Couche base de données : PostgreSQL + Redis + pgvector
+- Couche IA : modèles ouverts servis par vLLM sur votre propre GPU
+- Couche de sécurité : Sécurité à plusieurs niveaux avec chiffrement et contrôles d’accès
+
+## Déploiement du pack
+
+Un pack de déploiement autonome — une configuration Docker Compose et un petit ensemble de scripts d'installation/exploitation.
+
+1
+
+### Télécharger le Package
+
+Après activation de votre licence, téléchargez le dernier paquet sur downloads.raghim.com :
+
+[Télécharger raghim-enterprise-2.0.1.zip](https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip)
+
+```
+# Extract the package
+unzip raghim-enterprise-2.0.1.zip
+cd raghim-enterprise-2.0.1
+```
+
+2
+
+### Charger les poids du modèle (serveurs avec GPU)
+
+Le programme d’installation ne télécharge jamais de modèle, et le serveur de modèles ne démarre pas sans eux. Créez d’abord `.env`, vérifiez-y `VLLM_MODEL`, puis copiez ce modèle au format du cache Hugging Face dans le volume `vllm_models`. Faites de même pour `VLLM_TRAINING_MODEL` si vous entraînez des modèles. Le modèle d’embedding est déjà intégré à l’image applicative.
+
+```
+./install.sh --write-env-only          # writes .env, starts nothing
+grep -E '^VLLM_(TRAINING_)?MODEL=' .env
+
+# On a machine with internet access (Hugging Face CLI)
+HF_HOME=./hf hf download <value-of-VLLM_MODEL>
+
+# On the server, after copying the ./hf folder there
+docker volume create docker-compose_vllm_models
+docker run --rm -v docker-compose_vllm_models:/cache -v "$PWD/hf:/src:ro" alpine cp -a /src/hub /cache/
+```
+
+Si votre modèle ne renvoie pas de texte de raisonnement séparé, définissez `VLLM_REASONING_PARSER=` (vide) dans `.env`, sinon les réponses sont vides.
+
+3
+
+### Exécuter l'installateur
+
+Exécutez `install.sh`, qui détecte automatiquement votre configuration réseau, génère un `.env` sécurisé avec des secrets générés, télécharge les images de conteneurs requises et démarre la pile.
+
+```
+./install.sh
+```
+
+Remarque : Au premier lancement, vous serez invité à vérifier la configuration d'environnement générée avant le démarrage de la pile.
+
+4
+
+### Déploiement automatisé / CI
+
+Pour les environnements CI/CD ou non surveillés, définissez votre configuration via des variables d'environnement avant l'exécution — le même script ignore les invites interactives lorsqu'il détecte un shell non interactif.
+
+```
+# Automated deployment (non-interactive)
+./install.sh
+```
+
+Avertissement : Le déploiement non interactif génère tout de même des secrets aléatoires forts, mais vérifiez le fichier .env résultant avant d'exposer le déploiement au trafic de production.
+
+## Mise à niveau
+
+Sauvegardez la base de données, puis lancez le script de mise à niveau depuis le dossier de la version avec la version voulue. Il télécharge les nouvelles images, redémarre la pile et attend le backend ; les migrations de base de données s’exécutent au démarrage.
+
+```
+./scripts/backup_now.sh
+./upgrade.sh <version>
+```
+
+## Licence et activation
+
+Un nouveau déploiement démarre avec un essai d'évaluation limité dans le temps ; une licence déjà activée qui expire bénéficie d'une période de grâce de renouvellement distincte. L'application nécessite une licence activée une fois la fenêtre d'essai ou de grâce écoulée.
+
+### Fonctionnement
+
+- Un déploiement tout neuf, jamais activé, fonctionne avec un court essai d'évaluation sans configuration requise — une fois celui-ci terminé sans licence activée, l'application nécessite une activation pour continuer à traiter les requêtes.
+- Un déploiement déjà activé dont la licence a expiré bénéficie d'une courte période de grâce de renouvellement distincte, et non d'un nouvel essai.
+- L'activation fonctionne dans des environnements entièrement hors ligne / isolés : le déploiement génère une demande d'activation spécifique au système, que vous échangez contre un fichier de licence signé — aucune connexion internet persistante n'est requise pour le fonctionnement continu.
+
+### Obtenir une licence
+
+Activez ou achetez une licence sur [raghim.com](https://www.raghim.com/login), ou contactez [sales@raghim.com](mailto:sales@raghim.com). Le tableau de bord administrateur affiche à tout moment l’état de votre licence et le temps d’essai ou de grâce restant.
+
+## Réseau et connecteurs
+
+La version auto-hébergée ne nécessite aucune connexion à Internet en fonctionnement. L’installation et la mise à niveau nécessitent l’accès à Docker Hub pour télécharger les images, et sur les serveurs GPU utilisant apt, le programme peut installer le NVIDIA Container Toolkit. L’application fonctionne sur un réseau Docker interne sans route vers l’extérieur, et le code refuse aussi les adresses externes.
+
+- Pendant l'installation, l'installateur demande si l'application doit joindre d'autres systèmes (connecteurs, pages web publiques, ou services de votre réseau comme une base de données, un serveur mail, le SSO ou un serveur GPU séparé). La réponse est enregistrée dans EGRESS_NETWORK du fichier .env.
+- Les connecteurs (Google, Microsoft, Slack, WhatsApp) sont désactivés par défaut. Un administrateur de l'organisation active chacun dans les paramètres de sécurité et choisit s'il est visible par tous les membres ou seulement par les administrateurs. Ils utilisent les clés d'application de votre organisation, jamais celles de Raghim.
+- L'accès au web public (import de pages web et de sitemaps publics, envoi de webhooks vers des adresses publiques) est un interrupteur séparé, désactivé par défaut. Chaque changement de ces interrupteurs est enregistré dans le journal d'audit.
+- Par défaut, HTTPS utilise un certificat créé sur votre serveur (TLS_MODE=internal). Utilisez TLS_MODE=custom pour votre propre certificat, ou TLS_MODE=auto pour Let’s Encrypt si le serveur est joignable depuis internet.
+
+## Déploiement Cloud
+
+Déployez sur des plateformes cloud avec support GPU externe pour des performances accrues.
+
+### Déploiement GPU auto-hébergé
+
+1
+
+#### Provisionner un hôte équipé d'un GPU
+
+- Toute machine équipée d'un GPU NVIDIA — matériel local ou instance GPU cloud louée — exécutant le pack de déploiement standard
+- Choisissez une image Linux récente avec le runtime NVIDIA Docker installé
+- Configurez l'accès par clé SSH
+
+2
+
+#### Démarrer le service d'inférence auto-hébergé
+
+`./install.sh` détecte un GPU NVIDIA et démarre le serveur de modèles, une fois les poids chargés. Pour le démarrer manuellement :
+
+```
+# Start the stack with the GPU profile
+docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu up -d
+# When EGRESS_NETWORK=true, also add:
+#   -f docker-compose/docker-compose.connectors.yml
+```
+
+## Configuration
+
+Configurez votre déploiement à l'aide de variables d'environnement et de fichiers de configuration.
+
+### Variables d'Environnement
+
+|  Variable |  Description |  Valeur par défaut |
+|  `JWT_SECRET_KEY` |  Secret JWT pour l'authentification |  Généré |
+|  `POSTGRES_PASSWORD` |  Mot de passe de la base de données |  Généré |
+|  `REDIS_PASSWORD` |  Mot de passe du cache Redis |  Généré |
+|  `GPU_ENABLED` |  Activer l'accélération GPU |  selon la détection du GPU |
+|  `FRONTEND_URL` |  URL d'accès Frontend |  `https://<app-domain>` |
+|  `API_URL` |  URL de l'API Backend |  `https://<api-domain>` |
+|  `WIDGET_DOMAINS` |  Domaines d'intégration du widget |  Vide |
+
+### Configuration des Modèles
+
+```
+# Models (override in .env)
+# The embedding model is bundled in the image and loaded offline
+VLLM_MODEL=<model-name>   # the installer writes a default; weights must be loaded first
+# The bundled vllm container, or a vLLM server elsewhere on your network (needs EGRESS_NETWORK=true)
+VLLM_BASE_URL=http://vllm:8000
+
+# Model server tuning
+VLLM_MAX_MODEL_LEN=12288
+VLLM_GPU_MEMORY_UTILIZATION=0.90
+```
+
+## Commandes Compose manuelles
+
+Installez avec `./install.sh`. Au quotidien, lancez ces commandes depuis le dossier de la version. Sur un serveur GPU, ajoutez `-f docker-compose/docker-compose.gpu.yml --profile gpu` ; si `EGRESS_NETWORK=true`, ajoutez `-f docker-compose/docker-compose.connectors.yml` à toute commande `up`.
+
+```
+# Start or update the stack
+docker compose -f docker-compose/docker-compose.yml --env-file .env up -d
+
+# Check services
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
+curl -sk https://<app-domain>/api/health
+
+# Follow backend logs
+docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f backend
+```
+
+## Services facultatifs et intégrés
+
+### Pile de supervision
+
+Le paquet de déploiement comprend une pile de supervision facultative (Prometheus, Grafana et exportateurs de métriques) activable via un profil Docker Compose. Ces services sont désactivés par défaut afin d’économiser les ressources sur les petits déploiements.
+
+```
+# Enable monitoring stack (Prometheus + Grafana + exporters)
+docker compose -f docker-compose/docker-compose.yml --env-file .env --profile monitoring up -d
+
+# Check monitoring services
+docker ps | grep -E "raghim-prometheus|raghim-grafana"
+```
+
+Remarque sur les ressources : La pile de supervision ajoute environ 2 à 4 Go de RAM. Vérifiez que votre hôte dispose d’une capacité suffisante avant de l’activer.
+
+### Connecteurs
+
+Les connecteurs s’exécutent dans le backend ; il n’y a pas de conteneurs de connecteurs séparés. Les réglages se font dans l’application. En cas d’échec d’un connecteur, consultez les journaux du backend et du worker.
+
+```
+docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=50 backend worker
+```
+
+## Vérification du Déploiement
+
+Vérifiez que votre déploiement fonctionne correctement en utilisant les contrôles d'état fournis.
+
+### Contrôle d'État
+
+```
+# Run comprehensive health check
+./scripts/health_check.sh
+```
+
+Ceci vérifiera tous les services et fournira des informations d'état.
+
+### État des Services
+
+```
+# Check running containers
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
+
+# View service logs
+docker compose -f docker-compose/docker-compose.yml --env-file .env logs -f
+```
+
+### URLs d'Accès
+
+Frontend : `https://<app-domain>`
+
+API Backend : `https://<api-domain>`
+
+Contrôle d’état : `https://<api-domain>/api/health`
+
+État du worker : `docker logs raghim-worker`
+
+## Problèmes Courants
+
+### Connexion Refusée
+
+Symptômes : "Ce site est inaccessible" ou "ERR_CONNECTION_REFUSED"
+
+#### Solutions :
+
+- Vérifiez si les conteneurs sont en cours d'exécution :
+- Vérifiez les paramètres du pare-feu (ports 80, 443)
+- Utilisez l'IP externe pour les déploiements VM
+- Testez depuis le serveur :
+
+### GPU Non Détecté
+
+Symptômes : Réponses IA lentes, GPU non utilisé
+
+#### Solutions :
+
+- Installez le runtime NVIDIA Docker
+- Vérifiez `VLLM_BASE_URL` dans .env et que le conteneur vLLM tourne
+- Vérifiez l'installation CUDA
+- Vérifiez la disponibilité du GPU : nvidia-smi
+
+### Problèmes de Mémoire
+
+Symptômes : Erreurs de mémoire insuffisante, performances lentes
+
+#### Solutions :
+
+- Augmentez la RAM du système
+- Réduisez `CELERY_CONCURRENCY` : chaque processus de traitement des documents charge sa propre copie du modèle d’embedding (environ 2,5 Go)
+- Réduisez `VLLM_GPU_MEMORY_UTILIZATION` ou `VLLM_MAX_MODEL_LEN`, ou utilisez un `VLLM_MODEL` plus petit
+- Utilisez des modèles plus petits
+
+### Connexion Base de Données
+
+Symptômes : Erreurs de connexion à la base de données ou échecs de la recherche vectorielle
+
+#### Solutions :
+
+- Vérifiez l’état du conteneur PostgreSQL : `docker logs raghim-postgres`
+- Vérifiez les identifiants de la base de données dans .env
+- Vérifiez la connectivité réseau entre les conteneurs
+- Consultez les journaux de la base de données : `docker ps | grep raghim-postgres`
+- Remarque : pgvector est intégré à PostgreSQL — aucun conteneur ni port distinct n’est utilisé pour une base de données vectorielle
+
+
+---
+
+Source: https://doc.raghim.com/fr/configuration.html
+
+# Guide de Configuration
+
+Guide de configuration entreprise de la plateforme d’agents IA Raghim AI
+
+Processus de configuration : définir les variables d’environnement requises -> ajuster les paramètres du fournisseur et du modèle -> appliquer les contrôles de sécurité -> valider avec les contrôles d’intégrité.
+
+## Variables d’environnement
+
+Configurez votre système à l’aide de variables d’environnement.
+
+Remarque sur la licence : la licence de la plateforme est intégrée à l’image compilée. Aucune variable d’environnement de clé de licence n’est requise.
+
+|  Variable |  Description |  Valeur par défaut |
+|  `JWT_SECRET_KEY` |  Secret JWT pour l'authentification |  Généré |
+|  `POSTGRES_PASSWORD` |  Mot de passe de la base de données PostgreSQL |  Généré |
+|  `REDIS_PASSWORD` |  Mot de passe du cache Redis |  Généré |
+|  `GPU_ENABLED` |  Activer l'accélération GPU |  Selon la détection du GPU |
+|  `LLM_PROVIDER` |  Toujours `vllm` : Raghim exécute des modèles ouverts sur votre propre serveur vLLM. Les fournisseurs de modèles cloud ne font pas partie de la version auto-hébergée. |  `vllm` |
+|  `VLLM_BASE_URL` |  URL de votre serveur vLLM : le conteneur `vllm` fourni, ou un serveur situé ailleurs sur votre réseau (nécessite `EGRESS_NETWORK=true`) |  `http://vllm:8000` |
+|  `VLLM_MODEL` |  Nom du modèle servi par votre instance vLLM |  Écrit dans .env par l’installateur |
+|  `EGRESS_NETWORK` |  Donne au backend et au worker une route vers l’extérieur du réseau interne, pour les connecteurs, l’accès au web public ou les services de votre propre réseau. Demandé par le programme d’installation. |  `false` |
+|  `TLS_MODE` |  Certificat HTTPS : `internal` (créé sur votre serveur), `custom` (le vôtre), `auto` (Let’s Encrypt) ou `off` |  `internal` |
+|  `EMBEDDING_MODEL` |  Modèle d’embedding multilingue (inclus dans l’image) |  Intégré |
+|  `ALLOWED_ORIGINS` |  Origines CORS autorisées, séparées par des virgules. Si le champ est vide, les valeurs par défaut FRONTEND_URL et API_URL sont utilisées. |  Vide |
+|  `WIDGET_DOMAINS` |  Domaines supplémentaires autorisés à intégrer des widgets de chat |  Vide |
+|  `SSO_ENABLED` |  Activer l’authentification unique (SSO) via OpenID Connect (OIDC) |  `false` |
+|  `ENABLE_API_DOCS` |  Expose la documentation OpenAPI sur /docs et /redoc. À laisser désactivé en production. |  `false` |
+|  `RUN_MIGRATIONS_ON_STARTUP` |  Exécuter les migrations de base de données au démarrage de l’API. Définissez la valeur sur false sur les réplicas secondaires. |  `true` |
+|  `AUTH_COOKIE_SECURE` |  Définir l’attribut Secure sur le cookie d’authentification. Doit être true en production (HTTPS). |  `true` |
+|  `FRONTEND_URL` |  URL d'accès Frontend |  https://<app-domain> |
+|  `API_URL` |  URL de l'API Backend |  https://<api-domain> |
+|  `VLLM_TRAINING_MODEL` |  Modèle de base pour l’entraînement ; ses poids doivent être dans le volume `vllm_models` |  Défini dans le fichier compose |
+|  `SSO_ALLOWED_EMAIL_DOMAINS` |  Domaines e-mail autorisés à se connecter via SSO. Vide : autorise tous les comptes de votre fournisseur d’identité; définissez-le. |  Vide |
+|  `LOGIN_DEVICE_STEP_UP` |  Demander un code de récupération lors d’une connexion par mot de passe depuis un appareil ou une adresse IP inconnus |  `false` |
+|  `LLM_PII_MASK_ENABLED` |  Masquer les numéros de carte, IBAN, identifiants nationaux, e-mails et téléphones dans les requêtes envoyées au modèle (les noms ne sont pas couverts) |  `true` |
+|  `AUDIT_HMAC_KEY` |  Clé qui signe les entrées d’audit. Obligatoire ; conservez-la en lieu sûr. |  Généré |
+|  `AUDIT_CHAIN_COPY_HOST_DIR` |  Dossier du serveur, idéalement monté depuis une autre machine, pour une seconde copie de la chaîne d’audit. Demandé par l’installateur. |  Vide |
+|  `AUDIT_CHAIN_HEAD_DIR` |  Mettre `/app/audit_chain_copy` pour écrire la seconde copie dans ce dossier |  Vide |
+|  `AUDIT_CHAIN_HEAD_URL` |  Ou une adresse web de votre réseau qui reçoit la seconde copie |  Vide |
+|  `WEBHOOK_ALLOWED_HOSTS` |  Hôtes internes que les webhooks peuvent appeler, par exemple votre SIEM (séparés par des virgules) |  Vide |
+
+## Configuration Base de Données
+
+Configurez les paramètres de base de données pour des performances optimales.
+
+### Paramètres PostgreSQL
+
+```
+# Database configuration
+POSTGRES_DB=raghim_ai
+POSTGRES_USER=raghim_user
+POSTGRES_PASSWORD=your-secure-password
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+
+# Or use a full connection URL (takes precedence)
+DATABASE_URL=postgresql://raghim_user:your-secure-password@postgres:5432/raghim_ai
+
+# Connection pooling (per API replica)
+DB_POOL_SIZE=10
+DB_MAX_OVERFLOW=20
+DB_POOL_TIMEOUT=10
+DB_STATEMENT_TIMEOUT_MS=30000
+```
+
+### Paramètres Cache Redis
+
+```
+# Redis configuration
+REDIS_HOST=redis
+REDIS_PORT=6379
+REDIS_PASSWORD=secure_password
+```
+
+## Paramètres Modèles IA
+
+Configurez les modèles IA et les paramètres de traitement.
+
+### Configuration Modèle
+
+```
+# vLLM — self-hosted inference (data stays on your infrastructure)
+VLLM_BASE_URL=http://vllm:8000
+VLLM_MODEL=<model-name>   # weights must already be in the vllm_models volume
+
+# The embedding model is bundled in the image; no setting is needed
+```
+
+### Paramètres du serveur de modèles
+
+```
+# Context length and GPU memory share of the model server
+VLLM_MAX_MODEL_LEN=12288
+VLLM_GPU_MEMORY_UTILIZATION=0.90
+VLLM_TENSOR_PARALLEL_SIZE=1   # number of GPUs the model is split across
+```
+
+## Configuration Sécurité
+
+Configurez les paramètres de sécurité et les contrôles d'accès.
+
+### Paramètres Authentification
+
+```
+# JWT configuration (only the secret key is operator-configurable)
+JWT_SECRET_KEY=your-secret-key-minimum-32-chars
+
+# SSO via OpenID Connect
+SSO_ENABLED=false
+SSO_OIDC_DISCOVERY_URL=https://idp.example.com/.well-known/openid-configuration
+SSO_CLIENT_ID=your-client-id
+SSO_CLIENT_SECRET=your-client-secret
+SSO_PROVIDER_NAME=SSO
+# Empty allows every account at your identity provider
+SSO_ALLOWED_EMAIL_DOMAINS=yourcompany.com
+```
+
+### Configuration CORS et cookies
+
+Restreignez l’accès par adresse IP sur votre pare-feu ou proxy inverse. Les limites de débit et seuils d’abus des widgets se règlent par variables d’environnement.
+
+```
+# CORS — restrict to your actual domains
+ALLOWED_ORIGINS=https://your-app-domain.com,https://your-api-domain.com
+
+# Widget embedding — only list domains that host your embedded chat widgets
+WIDGET_DOMAINS=https://your-customer-site.com
+
+# Widget rate limiting (abuse protection)
+WIDGET_RATE_LIMIT_IP_PER_MINUTE=<policy-default>
+
+# Auth cookie — must be true when serving over HTTPS
+AUTH_COOKIE_SECURE=true
+```
+
+## Optimisation Performance
+
+Optimisez les performances système pour votre environnement.
+
+### Allocation des ressources (Docker Compose)
+
+Ces paramètres définissent les limites de ressources Docker Compose pour le conteneur de chaque service.
+
+```
+# Docker Compose resource limits for the backend container
+BACKEND_CPU_LIMIT=8.0
+BACKEND_MEMORY_LIMIT=8G
+BACKEND_CPU_RESERVATION=2.0
+BACKEND_MEMORY_RESERVATION=4G
+
+# Celery worker concurrency (document processing)
+CELERY_CONCURRENCY=4
+```
+
+### Paramètres Optimisation
+
+```
+# API documentation (disable in production)
+ENABLE_API_DOCS=false
+
+# Database migration on startup (disable on secondary API replicas)
+RUN_MIGRATIONS_ON_STARTUP=true
+
+# Scheduled background jobs (disable on secondary API replicas)
+ENABLE_APSCHEDULER=true
+
+# Logging
+LOG_LEVEL=INFO
+```
+
+
+---
+
+Source: https://doc.raghim.com/fr/best-practices.html
+
+# Bonnes Pratiques
+
+Bonnes pratiques d'optimisation, sécurité et déploiement pour Raghim AI Entreprise
+
+Parcours opérationnel : Établir une référence -> appliquer les contrôles -> superviser -> itérer à partir des métriques et des enseignements tirés des incidents.
+
+## Bonnes Pratiques Déploiement
+
+Suivez ces directives pour un déploiement et une configuration optimaux.
+
+### Configuration Environnement
+
+- Utilisez des serveurs dédiés pour la production
+- Implémentez une segmentation réseau appropriée
+- Configurez les règles de pare-feu de manière appropriée
+- Utilisez des certificats SSL/TLS
+
+### Planification Ressources
+
+- Prévoyez assez de RAM (16 Go minimum, 32 Go+ recommandés) ; chaque processus de traitement des documents a besoin d’environ 2,5 Go
+- Planifiez l'accélération GPU si disponible
+- Assurez-vous d'un espace de stockage adéquat
+- Surveillez l'utilisation des ressources
+
+### Stratégie Sauvegarde
+
+- Sauvegardes régulières de base de données
+- Sauvegardes de stockage de documents
+- Sauvegardes de fichiers de configuration
+- Testez les procédures de restauration
+
+### Gestion Mises à Jour
+
+- Planifiez des mises à jour régulières
+- Testez les mises à jour dans l'environnement de staging
+- Maintenez les procédures de retour en arrière
+- Documentez les procédures de mise à jour
+
+### Gestion des services optionnels
+
+- N’activez la pile de supervision que si votre hôte dispose de ressources suffisantes (ajoute environ 2 à 4 Go de RAM)
+- Examinez régulièrement les journaux des connecteurs pour repérer les erreurs d’intégration
+- Désactivez les connecteurs inutilisés pour réduire la surface d’attaque
+- Utilisez les profils Docker Compose pour choisir les services optionnels démarrés au lancement
+
+## Bonnes Pratiques Sécurité
+
+Implémentez des mesures de sécurité complètes pour votre déploiement.
+
+### Authentification & Autorisation
+
+- Mots de Passe Forts : Appliquez des politiques de mots de passe complexes
+- Authentification Multi-Facteurs : Activez l'MFA pour tous les utilisateurs
+- Accès Basé sur les Rôles : Implémentez l'accès au moindre privilège
+- Gestion de Session : Configurez des délais d'expiration de session appropriés
+
+### Protection Données
+
+- Chiffrement : Activez le chiffrement au repos et en transit
+- Contrôles d'Accès : Implémentez la liste blanche IP
+- Classification des Données : Classifiez et protégez les données sensibles
+- Politiques de Rétention : Implémentez des politiques de rétention des données
+
+### Sécurité Réseau
+
+- HTTPS Uniquement : Appliquez HTTPS pour toutes les communications
+- Règles de Pare-feu : Configurez des règles de pare-feu restrictives
+- Accès VPN : Utilisez VPN pour l'accès distant
+- Protection DDoS : Implémentez la protection DDoS
+
+### API & Integration Security
+
+- Disable API docs in production: La documentation API (`/docs`, `/redoc`) est désactivée par défaut ; laissez `ENABLE_API_DOCS` vide ou à `false` en production
+- Scope CORS precisely: Définissez `ALLOWED_ORIGINS` avec la liste exacte de vos domaines — n’utilisez jamais de caractères génériques en production
+- Widget domain control: N’ajoutez à `WIDGET_DOMAINS` que des domaines de confiance ; retirez-les quand l’intégration n’est plus nécessaire
+- Connector least-privilege: N’accordez aux connecteurs de flux que les autorisations minimales nécessaires ; désactivez les connecteurs inutilisés
+- Rotate JWT secret periodically: Renouvelez `JWT_SECRET_KEY` selon votre calendrier de rotation des identifiants ; toutes les sessions actives sont alors invalidées
+
+## Optimisation Performance
+
+Optimisez les performances système pour une meilleure expérience utilisateur.
+
+### Optimisation Système
+
+```
+# Performance tuning (.env)
+CELERY_CONCURRENCY=<set by the installer from CPU and RAM>
+VLLM_GPU_MEMORY_UTILIZATION=0.90
+VLLM_MAX_MODEL_LEN=<context-length>
+# Disable API documentation in production
+ENABLE_API_DOCS=false
+```
+
+### Optimisation Base de Données
+
+- Pool de Connexions : Configurez des tailles de pool appropriées
+- Indexation : Créez des index de base de données appropriés
+- Optimisation des Requêtes : Surveillez et optimisez les requêtes lentes
+- Maintenance Régulière : Planifiez la maintenance de base de données
+
+### Stratégie Cache
+
+- Configuration Redis : Optimisez les paramètres Redis
+- Politiques de Cache : Implémentez un TTL de cache approprié
+- Préchauffage du Cache : Préchargez les données fréquemment accédées
+- Surveillance du Cache : Surveillez les taux de réussite du cache
+
+## Gestion Données
+
+Bonnes pratiques pour la gestion des documents et données.
+
+### Organisation Documents
+
+- Use meaningful collection names
+- Implement document tagging
+- Create logical folder structures
+- Nettoyage régulier des anciens documents
+
+### Qualité Données
+
+- Validez les formats de documents
+- Vérifiez la précision OCR
+- Surveillez la qualité du traitement
+- Implémentez des contrôles de qualité
+
+### Gestion Stockage
+
+- Monitor storage usage
+- Implement compression
+- Archive old data
+- Anticipez la croissance
+
+### Sauvegarde & Récupération
+
+- Automated daily backups
+- Test restore procedures
+- Offsite backup storage
+- Disaster recovery planning
+
+## Surveillance & Maintenance
+
+Implémentez des procédures complètes de surveillance et maintenance.
+
+### Surveillance Système
+
+- Contrôles de Santé : Implémentez des contrôles de santé automatisés
+- Métriques de Performance : Surveillez l'utilisation CPU, mémoire et disque
+- Suivi des Erreurs : Configurez la surveillance et l'alerte d'erreurs
+- Analyse des Logs : Révision et analyse régulières des logs
+- Worker monitoring: Surveillez le conteneur `raghim-worker` en plus des services principaux — les échecs de traitement des documents apparaissent ici en premier : `docker logs raghim-worker`
+- État des services connecteurs : Vérifiez périodiquement que tous les conteneurs des connecteurs fonctionnent ; leurs pannes font échouer sans message les appels d’outils des flux
+
+### Surveillance Activité Utilisateur
+
+- Logs d'Accès : Surveillez les modèles d'accès utilisateur
+- Analytiques d'Utilisation : Suivez les métriques d'utilisation du système
+- Événements de Sécurité : Surveillez les incidents de sécurité
+- Rapports de Conformité : Générez des rapports de conformité
+- Piste d’audit : le propriétaire de l’organisation désigne des auditeurs, qui la consultent et l’exportent sous Administration
+
+### Planning Maintenance
+
+```
+# Recommended maintenance schedule
+Daily:
+- Check system health
+- Review error logs
+- Monitor resource usage
+
+Weekly:
+- Update security patches
+- Review user access
+- Clean temporary files
+
+Monthly:
+- Full system backup
+- Performance review
+- Security audit
+- Update documentation
+
+Quarterly:
+- Disaster recovery test
+- Capacity planning review
+- Security assessment
+- Training updates
+```
+
+### Configuration Alertes
+
+- Alertes Système : Seuils d'utilisation CPU, mémoire, disque
+- Alertes de Service : Surveillance de disponibilité des services
+- Alertes de Sécurité : Tentatives de connexion échouées, activité suspecte
+- Alertes de Performance : Seuils de temps de réponse
+
+
+---
+
+Source: https://doc.raghim.com/fr/troubleshooting.html
+
+# Guide de Dépannage
+
+Problèmes courants et solutions pour le Plateforme d'agents IA entreprise Raghim AI
+
+Démarche de diagnostic : Reproduire -> vérifier l’état de santé -> isoler le service -> appliquer le correctif -> revérifier le comportement du point de terminaison.
+
+## Problèmes de Connexion
+
+### Site Inaccessible
+
+Symptômes : « Ce site est inaccessible » ou « ERR_CONNECTION_REFUSED »
+
+#### Solutions :
+
+- Vérifiez que les conteneurs sont en cours d’exécution : `docker ps`
+- Vérifiez les paramètres du pare-feu (ports 80, 443)
+- Utilisez l’adresse IP externe pour les déploiements sur VM
+- Tester depuis le serveur : curl -k https:///api/health
+- Vérifiez la liaison Docker : assurez-vous que les conteneurs écoutent sur 0.0.0.0
+
+### API Ne Répond Pas
+
+Symptômes : L’API du backend renvoie des délais d’expiration ou des erreurs de connexion
+
+#### Solutions :
+
+- Vérifiez l’état du conteneur backend : `docker logs raghim-backend`
+- Vérifiez les connexions à la base de données
+- Vérifiez les limites de ressources (CPU/mémoire)
+- Redémarrez le service backend
+- Vérifiez la connectivité réseau entre les conteneurs
+
+### Connexion WebSocket Échouée
+
+Symptômes : Le chat en direct ou les fonctions en temps réel ne fonctionnent pas
+
+#### Solutions :
+
+- Vérifiez la connexion WebSocket du chat en direct dans l’onglet réseau de votre navigateur
+- Vérifiez la configuration du proxy dans Nginx
+- Recherchez les erreurs WebSocket dans la console du navigateur
+- Assurez-vous que le navigateur prend en charge WebSocket
+- Vérifiez que le pare-feu autorise les ports WebSocket
+
+### Échecs de connecteurs
+
+Symptômes : les flux utilisant des connecteurs externes échouent, expirent ou renvoient des erreurs
+
+#### Solutions :
+
+- Consultez les journaux : `docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=100 backend worker`
+- Définissez `EGRESS_NETWORK=true` dans .env et relancez `./install.sh` pour ouvrir une route vers l’extérieur
+- Vérifiez qu’un administrateur de l’organisation a activé le connecteur dans les paramètres de sécurité
+
+## Problèmes de Performance
+
+### Réponses IA Lentes
+
+Symptômes : Les réponses de l’IA prennent plus de 10 secondes
+
+#### Solutions :
+
+- Vérifiez que le conteneur vLLM fonctionne : `docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps`
+- Vérifiez la disponibilité du GPU : `nvidia-smi`
+- Réduisez la taille du modèle ou utilisez des modèles quantifiés
+- Diminuez `VLLM_MAX_MODEL_LEN` si vous n’avez pas besoin de contextes longs
+- Préchargez les modèles auto-hébergés avant de servir du trafic
+
+### Utilisation Mémoire Élevée
+
+Symptômes : Le système manque de mémoire
+
+#### Solutions :
+
+- Diminuez `CELERY_CONCURRENCY` : chaque processus worker de traitement des documents charge sa propre copie du modèle d’embedding (environ 2,5 Go)
+- Utilisez un `VLLM_MODEL` plus petit
+- Augmentez la RAM du système
+
+### Traitement Documents Lent
+
+Symptômes : L’import et le traitement des documents sont trop longs
+
+#### Solutions :
+
+- Vérifiez l’état du conteneur pgvector
+- Vérifiez que le modèle d’embedding est chargé
+- Utilisez des modèles d’embedding plus rapides
+- Vérifiez les performances d’E/S du disque
+- Optimisez la stratégie de découpage
+
+## Problèmes de Déploiement
+
+### Docker Compose Échoue
+
+Symptômes : Les conteneurs ne démarrent pas ou s’arrêtent immédiatement
+
+#### Solutions :
+
+- Vérifiez la version de Docker : `docker --version`
+- Vérifiez la version de Docker Compose : `docker compose version`
+- Vérifiez l’espace disque disponible
+- Consultez les journaux : `docker compose -f docker-compose/docker-compose.yml --env-file .env logs`
+- Vérifiez les conflits de ports
+
+### Échec du téléchargement de l'image
+
+Symptômes : `install.sh` ou `docker compose up` échoue lors du téléchargement des images de conteneurs
+
+#### Solutions :
+
+- Vérifiez que le serveur peut joindre Docker Hub (requis à l’installation et à la mise à niveau, pas en fonctionnement)
+- Vérifiez l’espace disque disponible
+- Relancez `docker compose -f docker-compose/docker-compose.yml --env-file .env pull`
+- Vérifiez l’état du démon Docker
+- Redémarrez le service Docker si nécessaire
+
+### Configuration Environnement
+
+Symptômes : Les services démarrent mais se comportent de façon inattendue
+
+#### Solutions :
+
+- Vérifiez la syntaxe du fichier .env
+- Vérifiez que toutes les variables requises sont définies
+- Vérifiez les valeurs et les formats des variables
+- Utilisez le programme d’installation interactif pour une configuration correcte
+- Consultez la documentation des variables d’environnement
+
+### Traitement des documents bloqué
+
+Symptômes : Les documents importés restent indéfiniment à l’état « processing »
+
+#### Solutions :
+
+- Vérifiez le conteneur worker : `docker logs raghim-worker`
+- Vérifiez que le worker est en cours d’exécution : `docker ps | grep raghim-worker`
+- Vérifiez la connectivité du worker à Redis (Celery utilise Redis comme broker)
+- Redémarrez le worker : `docker restart raghim-worker`
+- Vérifiez dans les journaux du worker que le modèle d’embedding est disponible
+- Vérifiez l’espace disque disponible : `df -h`
+
+## Problèmes de Base de Données
+
+### Connexion PostgreSQL Échouée
+
+Symptômes : Erreurs de connexion à la base de données dans les journaux
+
+#### Solutions :
+
+- Vérifiez le conteneur PostgreSQL : `docker logs raghim-postgres`
+- Vérifiez les identifiants de la base de données dans .env
+- Vérifiez l’initialisation de la base de données
+- Vérifiez la connectivité réseau
+- Vérifiez l’espace disque de la base de données
+
+### Problèmes Connexion Redis
+
+Symptômes : Les opérations de cache échouent
+
+#### Solutions :
+
+- Vérifiez le conteneur Redis : `docker logs raghim-redis`
+- Vérifiez la configuration du mot de passe Redis
+- Vérifiez l’utilisation de la mémoire par Redis
+- Redémarrez le conteneur Redis
+- Vérifiez les paramètres de persistance de Redis
+
+### Problèmes pgvector / recherche vectorielle
+
+Symptômes : La recherche vectorielle ne fonctionne pas ou ne renvoie aucun résultat
+
+#### Solutions :
+
+- pgvector s’exécute dans PostgreSQL — vérifiez : `docker logs raghim-postgres`
+- Vérifiez que PostgreSQL est en bon état : `docker ps | grep raghim-postgres`
+- Vérifiez que l’extension pgvector est installée : connectez-vous à la base de données et exécutez `SELECT * FROM pg_extension WHERE extname = 'vector';`
+- Vérifiez que le modèle d’embedding est chargé et accessible
+- Vérifiez l’initialisation des collections dans les journaux du backend : `docker logs raghim-backend`
+- Remarque : il n’y a pas de conteneur de base de données vectorielle distinct — pgvector fait partie du service PostgreSQL
+
+## Problèmes GPU
+
+### Le serveur de modèles redémarre en boucle
+
+Symptômes : le conteneur raghim-vllm redémarre et le backend ne devient jamais opérationnel
+
+#### Solutions :
+
+- Lisez le journal : `docker logs raghim-vllm --tail 50`
+- Modèle introuvable : chargez les poids de `VLLM_MODEL` dans le volume `vllm_models` (guide de déploiement)
+
+### GPU Non Détecté
+
+Symptômes : Le système bascule sur le processeur
+
+#### Solutions :
+
+- Installez le runtime NVIDIA Docker
+- Vérifiez la disponibilité du GPU : `nvidia-smi`
+- Vérifiez l’installation de CUDA
+- Vérifiez `VLLM_BASE_URL` dans .env
+- Vérifiez le support GPU de Docker : `docker run --rm --gpus all nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi`
+
+### Problèmes Mémoire GPU
+
+Symptômes : Erreurs de mémoire CUDA insuffisante
+
+#### Solutions :
+
+- Diminuez `VLLM_GPU_MEMORY_UTILIZATION` ou `VLLM_MAX_MODEL_LEN`
+- Utilisez un `VLLM_MODEL` plus petit ou quantifié
+- Vérifiez l’utilisation de la mémoire GPU : `nvidia-smi`
+- Redémarrez les conteneurs pour libérer la mémoire GPU
+
+### Le service d'inférence auto-hébergé ne démarre pas
+
+Symptômes : Service LLM auto-hébergé inaccessible après activation du profil GPU
+
+#### Solutions :
+
+- Vérifiez que le profil GPU fonctionne : `docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps`
+- Vérifiez que le runtime NVIDIA Docker est installé et détecté
+- Vérifiez les paramètres du pare-feu
+- Vérifiez que `VLLM_BASE_URL` dans `.env` pointe vers le service vLLM
+
+## Problèmes d'Authentification
+
+### Connexion Échouée
+
+Symptômes : Impossible de se connecter avec des identifiants valides
+
+#### Solutions :
+
+- Vérifiez l’état du compte utilisateur dans la base de données
+- Vérifiez le hachage des mots de passe
+- Vérifiez la configuration du secret JWT
+- Consultez les journaux d’authentification
+- Réinitialisez le mot de passe de l’utilisateur si nécessaire
+
+### Token Expiré
+
+Symptômes : Erreurs « Token expired »
+
+#### Solutions :
+
+- Vérifiez les paramètres d’expiration JWT
+- Reconnectez-vous (les sessions ne sont pas renouvelées)
+- Vérifiez la synchronisation de l’horloge système
+- Vérifiez la cohérence de la clé secrète JWT
+- Vérifiez la durée de session de l’organisation
+
+### Permission Refusée
+
+Symptômes : Accès refusé à des utilisateurs valides
+
+#### Solutions :
+
+- Vérifiez le rôle et les autorisations de l’utilisateur
+- Vérifiez l’appartenance à l’organisation
+- Vérifiez les politiques d’accès aux ressources
+- Passez en revue la configuration RBAC
+- Mettez à jour les autorisations de l’utilisateur si nécessaire
+
+### Échec de la connexion SSO
+
+Symptômes : Les redirections de connexion OIDC échouent, renvoient des erreurs ou reviennent en boucle à la page de connexion
+
+#### Solutions :
+
+- Vérifiez `SSO_ENABLED=true` dans .env et que le domaine de l’utilisateur figure dans `SSO_ALLOWED_EMAIL_DOMAINS` (vide, tout compte de votre fournisseur d’identité est accepté)
+- Vérifiez que `SSO_OIDC_DISCOVERY_URL` est accessible depuis l’intérieur du conteneur backend
+- Confirmez que `SSO_CLIENT_ID` et `SSO_CLIENT_SECRET` correspondent aux paramètres de votre fournisseur d’identité
+- Assurez-vous que l’URI de redirection enregistrée dans votre IdP correspond à la route de rappel SSO de la plateforme
+- Recherchez les erreurs OIDC dans les journaux du backend : `docker logs raghim-backend`
+- Vérifiez que votre IdP est accessible depuis le réseau du serveur (non bloqué par un pare-feu)
+
+## Outils de Diagnostic
+
+Utilisez ces outils intégrés pour diagnostiquer et résoudre les problèmes :
+
+### Script Vérification Santé
+
+```
+# Run comprehensive health check
+./scripts/health_check.sh
+```
+
+Vérifie tous les services, endpoints et fournit des informations de statut.
+
+### Sauvegarde manuelle
+
+```
+./scripts/backup_now.sh
+```
+
+### Exporter une sauvegarde
+
+```
+./scripts/export_backup.sh --list
+./scripts/export_backup.sh <destination-folder>
+```
+
+### Journaux des services
+
+```
+./scripts/logs.sh backend --errors
+```
+
+Conseil : Exécutez les outils de diagnostic régulièrement pour identifier les problèmes potentiels avant qu'ils ne deviennent problématiques. Tous les outils fournissent une sortie détaillée et des recommandations pour la résolution.
+
+## Obtenir de l'Aide Supplémentaire
+
+Si vous rencontrez encore des problèmes après avoir essayé les solutions ci-dessus :
+
+### Support Entreprise
+
+Pour les clients Entreprise avec contrats de support actifs :
+
+- Email : contact@raghim.com
+- Support technique prioritaire
+- Accès direct à l'équipe d'ingénierie
+- Solutions et configurations personnalisées
+
+### Ressources Documentation
+
+Ressources supplémentaires pour le dépannage :
+
+- [Guide de Déploiement](https://doc.raghim.com/fr/deployment-guide.html)
+- [Référence API](https://doc.raghim.com/fr/api-reference.html)
+- [Guide de Sécurité](https://doc.raghim.com/fr/security-guide.html)
+- Référence codes d'erreur
+
+### Support Communauté
+
+Pour questions générales et aide communautaire :
+
+- Issues GitHub (pour documentation)
+- Communauté utilisateurs Entreprise
+- Partage de bonnes pratiques
+- Demandes de fonctionnalités
+
+
+---
+
+Source: https://doc.raghim.com/fr/security-guide.html
+
+# Guide de Sécurité
+
+Guide de sécurité complet pour le Plateforme d'agents IA entreprise Raghim AI
+
+Parcours de sécurité : Contrôles d’identité -> Protection des données -> Contrôles réseau -> Audit/conservation -> Revue d’audit.
+
+## Authentification
+
+Mécanismes d'authentification sécurisés pour protéger l'accès à votre système Raghim AI Entreprise.
+
+### Authentification par jeton JWT
+
+- Authentification basée sur jeton sécurisée
+- Les sessions durent 60 minutes par défaut ; chaque organisation peut fixer sa propre durée
+- La déconnexion révoque le jeton
+
+### Authentification Multi-Facteurs
+
+- Prise en charge MFA basée sur TOTP
+- Codes de récupération de secours
+- Les organisations peuvent imposer la MFA
+
+### Authentification unique (SSO)
+
+- OpenID Connect (OIDC) / OAuth 2.0
+- Fournisseurs d’identité compatibles OIDC (Okta, Azure AD, Google Workspace, etc.)
+
+Les fournisseurs d’identité basés sur SAML figurent sur la feuille de route du produit. La prise en charge actuelle du SSO nécessite un fournisseur d’identité compatible OIDC.
+
+### Gestion de Session
+
+- Gestion sécurisée des sessions
+- Expiration automatique de session
+- Invalidation de session
+
+## Autorisation
+
+Contrôle d'accès basé sur les rôles et gestion des permissions.
+
+### Rôles dans l’organisation
+
+- Propriétaire : organisation, membres et facturation ; désigne les Auditeurs
+- Administrateur : membres, widgets, collections et tableau de bord du support
+- Membre : travaille avec les collections de documents
+- Créateur de widgets : gère les widgets de chat
+- Lecteur : aucune autorisation de gestion
+- Auditeur : une autorisation distincte, accordée uniquement par le propriétaire, pour lire et exporter le journal d’audit de l’organisation et les conversations archivées du personnel. Un rôle seul, y compris administrateur, ne donne pas cet accès.
+
+## Chiffrement des Données
+
+Comment les identifiants et le trafic sont protégés, et ce que vous devez protéger vous-même.
+
+### Données au Repos
+
+- Stockage chiffré des identifiants et secrets sensibles
+- Les secrets du serveur sont en clair dans .env et secrets/ : restreignez-en l’accès
+- Les documents et la base de données ne sont pas chiffrés par l’application : utilisez le chiffrement de disque
+
+### Données en Transit
+
+- TLS via le proxy inverse intégré (TLS_MODE : internal, custom ou auto)
+- TLS_MODE=off sert en HTTP simple : à utiliser uniquement derrière votre propre terminaison TLS
+- Communication API sécurisée
+
+### Chiffrement des Identifiants et Secrets
+
+- Jetons OAuth et identifiants de connecteurs chiffrés au repos
+- Clés de chiffrement configurables, propres à chaque environnement
+- Échec explicite plutôt qu'un repli silencieux en clair
+- Isolation des secrets par organisation
+
+### Gestion des Clés
+
+- Stockage sécurisé des clés
+- Clés configurées par environnement, jamais intégrées au code
+- Clés de secours prises en charge pour la continuité lors des migrations
+
+## Sécurité Réseau
+
+Contrôles de sécurité réseau et mécanismes de protection.
+
+### Configuration du Pare-feu
+
+```
+# Recommended firewall rules
+- Allow HTTPS (443) from trusted networks
+- Allow SSH (22) from admin IPs only
+- Block all other incoming traffic
+- Put DDoS protection in front of internet-facing installs
+```
+
+### Contrôles d'Accès IP
+
+- Limitation de débit : limite les tentatives de connexion et les requêtes des widgets pour freiner les abus
+- Restrictions de domaine des widgets : Limiter les widgets intégrables aux domaines approuvés
+
+### Configuration CORS
+
+```
+# Secure CORS settings
+Access-Control-Allow-Origin: https://yourdomain.com
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Authorization, Content-Type
+Access-Control-Max-Age: 86400
+```
+
+## Journalisation d'Audit
+
+Un journal d’audit signé et vérifiable.
+
+### Intégrité
+
+- Les entrées sont signées avec AUDIT_HMAC_KEY et chaînées
+- La chaîne est vérifiée chaque jour
+- Seconde copie facultative hors du serveur, proposée à l’installation
+- Les événements peuvent être envoyés à votre SIEM par webhook (Admin > Paramètres système)
+
+### Ce qui est enregistré
+
+- Connexions, changements de droits et de configuration, accès aux données et appels d’outils
+- Les entrées de chat contiennent des références (documents, modèle, empreintes), pas le texte des messages
+- Les valeurs sensibles sont masquées dans les journaux et les dossiers de décision
+
+### Accès et conservation
+
+- L’export du journal de l’organisation et les conversations archivées exigent la permission d’auditeur
+- Les conversations du personnel sont archivées 7 ans par défaut (réglable)
+- Les entrées de conformité et d’accès aux données sont conservées 7 ans, les événements de sécurité 1 an, les événements système 90 jours
+
+## Architecture de Sécurité
+
+Approche de sécurité multi-couches assurant une protection complète.
+
+#### Couche d'Accès Externe
+
+• Chiffrement HTTPS/TLS
+
+• Limitation du débit
+
+• Pare-feu (votre infrastructure)
+
+• Configuration CORS
+
+• Restrictions de domaine des widgets
+
+• Analyse antivirus des fichiers téléversés
+
+#### Authentification et Autorisation
+
+• Authentification par jeton JWT
+
+• Authentification multi-facteurs (MFA)
+
+• SSO via OpenID Connect (OIDC)
+
+• Contrôle d'accès basé sur les rôles (RBAC)
+
+• Reconnaissance et confiance des appareils
+
+• Gestion de session
+
+#### Couche de Sécurité Applicative
+
+• Validation et assainissement des entrées
+
+• Détection avancée des menaces
+
+• Détection de lutte de l'IA
+
+• Surveillance des activités suspectes
+
+• Stockage chiffré des identifiants
+
+• Protection contre l'injection de prompt
+
+• Détection et masquage des données personnelles
+
+• Traitement de documents bancaires
+
+#### Couche de Protection des Données
+
+• Stockage chiffré des secrets
+
+• Politiques de sécurité de base de données
+
+• Isolation des données multi-locataires
+
+• Sauvegarde et restauration automatisées
+
+• Journal d’audit signé
+
+• Politiques de rétention des données
+
+• Contrôles d’appui à vos travaux de conformité
+
+• Surveillance des événements de sécurité
+
+#### Appui à la conformité
+
+Des contrôles qui appuient votre programme de conformité. Aucune certification n’est revendiquée.
+
+### Aperçu de la Couche de Sécurité
+
+- Couche d’accès externe : Sécurité réseau, protection DDoS et contrôles d’accès
+- Authentification et autorisation : Authentification multifacteur, RBAC et confiance des appareils
+- Sécurité applicative : Détection des menaces, chiffrement des identifiants et protection des données personnelles
+- Protection des données : Chiffrement des secrets, journal d’audit signé et conservation
+- Aide à la conformité : Des contrôles qui appuient vos propres travaux de conformité
+
+## Fonctionnalités de Sécurité Avancée
+
+Capacités de sécurité de niveau entreprise pour les industries réglementées.
+
+### Sécurité des connecteurs de bases de données externes
+
+- Application de la sécurité au niveau des lignes sur les bases de données clientes connectées
+- Accès aux requêtes limité et circonscrit
+- Isolation des requêtes par client
+- Isolation multi-tenant des données au niveau applicatif
+
+### Détection Avancée des Menaces
+
+- Algorithmes de détection de lutte IA
+- Surveillance des activités suspectes
+- Déclencheurs d'escalade automatisés
+- Analyse en temps réel des événements de sécurité
+- Détection des injections de prompt et assainissement des entrées
+- Analyse antimalware des fichiers téléversés (compatible ClamAV)
+
+### Traitement de documents bancaires et financiers
+
+- Analyse des données personnelles avant indexation, avec une règle par collection : allow (par défaut), warn ou block
+- Flux de traitement basés sur des modèles de documents
+- Prise en charge de l'intégration de flux réglementés
+
+### Sécurité de Base de Données
+
+- Systèmes d'autorisations multi-niveaux
+- Journalisation des événements de sécurité
+- Contrôle d'accès basé sur l'équipe
+- Détection d'activités suspectes
+
+## Conformité et Standards
+
+Des contrôles qui appuient vos travaux de conformité. Nous ne revendiquons aucune certification ni audit tiers ; la validation de votre déploiement vous revient.
+
+### Détection et traitement des données personnelles
+
+```
+# Documents : analysés avant indexation
+- Numéros de carte, IBAN, codes bancaires
+- Numéros d’identité nationale et de passeport
+- Règle par collection : allow (par défaut), warn ou block
+- Les documents ne sont pas anonymisés
+
+# Requêtes au modèle (LLM_PII_MASK_ENABLED, activé par défaut)
+- Numéros de carte, IBAN et d’identité, adresses e-mail, téléphones
+- Les noms et adresses ne sont pas masqués
+```
+
+### Conservation et gouvernance des données
+
+```
+# Conservation
+- Conversations archivées du personnel : 7 ans par défaut, réglable par organisation
+- Journal d’audit : jusqu’à 7 ans selon le type d’événement
+- Conservation liée au consentement : courte par défaut (heures, pas années)
+- Fichiers de traitement temporaires : purgés automatiquement
+```
+
+## Sécuriser votre déploiement
+
+Une installation auto-hébergée est exploitée et surveillée par vous. Raghim n’y a pas accès.
+
+- Passez aux nouvelles versions
+- Sauvegardez la base de données et gardez une copie hors du serveur
+- Chiffrez le disque et restreignez l’accès à .env
+- Surveillez les journaux et les alertes d’audit
+- Menez vos propres tests de sécurité avant la mise en production

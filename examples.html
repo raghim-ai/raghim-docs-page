@@ -17,6 +17,12 @@
     <meta property="og:description" content="Integration examples for Raghim AI Enterprise Agent Platform - practical code samples and use cases">
     <meta property="og:url" content="https://doc.raghim.com/examples.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/examples.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/examples.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/examples.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Integration Examples - Raghim AI Enterprise Agent Platform", "headline": "Integration Examples - Raghim AI Enterprise Agent Platform", "description": "Integration examples for Raghim AI Enterprise Agent Platform - practical code samples and use cases", "inLanguage": "en", "url": "https://doc.raghim.com/examples.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Build"}, {"@type": "ListItem", "position": 3, "name": "Integration Examples - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/examples.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.examples.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -74,17 +80,17 @@
                 <h1 data-translate="examples.header.title">Integration Examples</h1>
                 <p class="page-subtitle" data-translate="examples.header.subtitle">Practical examples and code samples for Raghim AI Enterprise integration</p>
             </div>
-            <div class="warning-box" style="margin-top:1.5rem;">
+            <div data-translate="text.examples.t2" class="warning-box" style="margin-top:1.5rem;">
                 <strong>Note:</strong> All code examples on this page are <strong>illustrative pseudocode</strong> demonstrating integration patterns. No official SDK is published. Implement using your preferred HTTP client library (e.g. <code>fetch</code>, <code>axios</code>, <code>requests</code>). Field names shown are representative — validate against your deployment's API responses.
             </div>
 
-            <div class="info-box" style="margin-top:1.5rem;">
+            <div data-translate="text.examples.t3" class="info-box" style="margin-top:1.5rem;">
                             <strong>Implementation Flow:</strong> Start with cURL -> move to SDK/client wrappers -> add retries/timeouts -> add observability.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="examples.toc.title">Examples</h3>
+                    <h3 id="examples" data-translate="examples.toc.title">Examples</h3>
                     <ul class="toc">
                         <li><a href="#javascript" data-translate="examples.toc.javascript">JavaScript Examples</a></li>
                         <li><a href="#python" data-translate="examples.toc.python">Python Examples</a></li>
@@ -98,11 +104,11 @@
 
                 <div class="content">
                     <section id="javascript">
-                        <h2 data-translate="examples.javascript.title">JavaScript Examples</h2>
+                        <h2 id="javascript-examples" data-translate="examples.javascript.title">JavaScript Examples</h2>
                         <p data-translate="examples.javascript.subtitle">Client-side integration examples using JavaScript.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.javascript.basic_api_client">Basic API Client</h3>
+                            <h3 id="basic-api-client" data-translate="examples.javascript.basic_api_client">Basic API Client</h3>
                             <div class="code-block">
                                 <pre><code>class RaghimAIClient {
   constructor(apiUrl, token) {
@@ -140,7 +146,7 @@
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.javascript.usage_example">Usage Example</h3>
+                            <h3 id="usage-example" data-translate="examples.javascript.usage_example">Usage Example</h3>
                             <div class="code-block">
                                 <pre><code>// Initialize client
 const client = new RaghimAIClient('https://&lt;your-domain&gt;/api', 'your-jwt-token');
@@ -157,11 +163,11 @@ console.log(answer.response, answer.sources);</code></pre>
                     </section>
 
                     <section id="python">
-                        <h2 data-translate="examples.python.title">Python Examples</h2>
+                        <h2 id="python-examples" data-translate="examples.python.title">Python Examples</h2>
                         <p data-translate="examples.python.subtitle">Server-side integration examples using Python.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.python.python_client">Python Client</h3>
+                            <h3 id="python-client" data-translate="examples.python.python_client">Python Client</h3>
                             <div class="code-block">
                                 <pre><code>import requests
 
@@ -198,7 +204,7 @@ class RaghimAIClient:
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.javascript.usage_example">Usage Example</h3>
+                            <h3 id="usage-example-2" data-translate="examples.javascript.usage_example">Usage Example</h3>
                             <div class="code-block">
                                 <pre><code># Initialize client
 client = RaghimAIClient('https://&lt;your-domain&gt;/api', 'your-jwt-token')
@@ -215,11 +221,11 @@ print(answer['response'])</code></pre>
                     </section>
 
                     <section id="curl">
-                        <h2 data-translate="examples.curl.title">cURL Examples</h2>
+                        <h2 id="curl-examples" data-translate="examples.curl.title">cURL Examples</h2>
                         <p data-translate="examples.curl.subtitle">Command-line integration examples using cURL.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.curl.authentication">Authentication</h3>
+                            <h3 id="authentication" data-translate="examples.curl.authentication">Authentication</h3>
                             <div class="code-block">
                                 <pre><code># Login to get token (form fields, not JSON)
 curl -X POST https://&lt;your-domain&gt;/api/token \
@@ -229,7 +235,7 @@ curl -X POST https://&lt;your-domain&gt;/api/token \
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.curl.document_upload">Document Upload</h3>
+                            <h3 id="document-upload" data-translate="examples.curl.document_upload">Document Upload</h3>
                             <div class="code-block">
                                 <pre><code># Upload document
 curl -X POST https://&lt;your-domain&gt;/api/documents/upload/background \
@@ -240,7 +246,7 @@ curl -X POST https://&lt;your-domain&gt;/api/documents/upload/background \
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.curl.send_query">Send Query</h3>
+                            <h3 id="send-query" data-translate="examples.curl.send_query">Send Query</h3>
                             <div class="code-block">
                                 <pre><code># Send AI query
 curl -X POST https://&lt;your-domain&gt;/api/chat/agentic \
@@ -255,11 +261,11 @@ curl -X POST https://&lt;your-domain&gt;/api/chat/agentic \
                     </section>
 
                     <section id="widget">
-                        <h2 data-translate="examples.widget.title">Widget Integration</h2>
+                        <h2 id="widget-integration" data-translate="examples.widget.title">Widget Integration</h2>
                         <p data-translate="examples.widget.subtitle">Embed Raghim AI widgets in your applications.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.widget.basic_widget">Basic Widget</h3>
+                            <h3 id="basic-widget" data-translate="examples.widget.basic_widget">Basic Widget</h3>
                             <p data-translate="examples.widget.generated">Each widget is generated from the Connections → Website chat page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page as-is — no separate initialization script is required.</p>
                             <div class="code-block">
                                 <pre><code>&lt;!-- Illustrative only: paste the generated snippet from Connections -&gt; Website chat -&gt; Get Code --&gt;
@@ -268,18 +274,18 @@ curl -X POST https://&lt;your-domain&gt;/api/chat/agentic \
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.widget.custom_styled_widget">Custom Styled Widget</h3>
+                            <h3 id="custom-styled-widget" data-translate="examples.widget.custom_styled_widget">Custom Styled Widget</h3>
                             <p data-translate="examples.widget.theme">Theme, position, colors, and font are configured in the Connections → Website chat page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</p>
                         </div>
                     </section>
 
 
                     <section id="agent-flows-example">
-                        <h2 data-translate="examples.agent_flows.title">Agent Flow Examples</h2>
+                        <h2 id="agent-flow-examples" data-translate="examples.agent_flows.title">Agent Flow Examples</h2>
                         <p data-translate="examples.agent_flows.subtitle">Illustrative examples for triggering and monitoring agent flows via the REST API.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.agent_flows.trigger">Trigger a Flow (cURL)</h3>
+                            <h3 id="trigger-a-flow-curl" data-translate="examples.agent_flows.trigger">Trigger a Flow (cURL)</h3>
                             <div class="code-block">
                                 <pre><code># List available flows
 curl -X GET https://&lt;your-domain&gt;/api/agent/&lt;flows-list-operation&gt; \
@@ -296,7 +302,7 @@ curl -X POST https://&lt;your-domain&gt;/api/agent/&lt;flow-run-operation&gt; \
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.agent_flows.python">Python — Trigger Flow</h3>
+                            <h3 id="python-trigger-flow" data-translate="examples.agent_flows.python">Python — Trigger Flow</h3>
                             <div class="code-block">
                                 <pre><code>import requests
 
@@ -322,11 +328,11 @@ for line in run_response.iter_lines():
                     </section>
 
                     <section id="voice-example">
-                        <h2 data-translate="examples.voice.title">Voice Interface Examples</h2>
+                        <h2 id="voice-interface-examples" data-translate="examples.voice.title">Voice Interface Examples</h2>
                         <p data-translate="examples.voice.subtitle">Illustrative examples for speech-to-text and text-to-speech endpoints.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.voice.stt">Speech-to-Text (cURL)</h3>
+                            <h3 id="speech-to-text-curl" data-translate="examples.voice.stt">Speech-to-Text (cURL)</h3>
                             <div class="code-block">
                                 <pre><code># Transcribe audio file
 curl -X POST https://&lt;your-domain&gt;/api/voice/&lt;transcription-operation&gt; \
@@ -337,7 +343,7 @@ curl -X POST https://&lt;your-domain&gt;/api/voice/&lt;transcription-operation&g
                         </div>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.voice.tts">Text-to-Speech (cURL)</h3>
+                            <h3 id="text-to-speech-curl" data-translate="examples.voice.tts">Text-to-Speech (cURL)</h3>
                             <div class="code-block">
                                 <pre><code># Synthesise text to audio
 curl -X POST https://&lt;your-domain&gt;/api/voice/&lt;synthesis-operation&gt; \
@@ -352,17 +358,17 @@ curl -X POST https://&lt;your-domain&gt;/api/voice/&lt;synthesis-operation&gt; \
                     </section>
 
                     <section id="mcp-tools-example">
-                        <h2 data-translate="examples.mcp_tools.title">MCP Tool Examples</h2>
+                        <h2 id="mcp-tool-examples" data-translate="examples.mcp_tools.title">MCP Tool Examples</h2>
                         <p data-translate="examples.mcp_tools.subtitle">Illustrative examples for working with Model Context Protocol tools configured in your deployment.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="examples.mcp_tools.list">List Available MCP Tools (cURL)</h3>
+                            <h3 id="list-available-mcp-tools-curl" data-translate="examples.mcp_tools.list">List Available MCP Tools (cURL)</h3>
                             <div class="code-block">
                                 <pre><code># List configured MCP servers and tools
 curl -X GET https://&lt;your-domain&gt;/api/mcp-tools/&lt;list-operation&gt; \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"</code></pre>
                             </div>
-                            <p data-translate="examples.mcp.note">MCP tools are invoked within agent flows — they are not called directly via the public REST API. Configure MCP servers through <strong>Connections → Connectors</strong> and reference them in flow node configurations.</p>
+                            <p><span data-translate="text.examples.l1">MCP tools are invoked within agent flows — they are not called directly via the public REST API. Configure MCP servers through</span> <strong data-translate="text.examples.t4">Connections → Connectors</strong> <span data-translate="text.examples.l2">and reference them in flow node configurations.</span></p>
                         </div>
                     </section>
                 </div>

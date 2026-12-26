@@ -209,3 +209,9 @@ This documentation is part of the Raghim AI Enterprise Agent Platform, © 2026 R
 
 **Raghim AI Enterprise Agent Platform v2.0.1**  
 *Professional AI-powered document processing and knowledge management platform*
+
+## Editing the pages
+
+Edit the English pages. Give new text a `data-translate` key and add its French to `assets/js/translations.json` under `fr`,
+then run `python3 tools/build.py`. It writes `fr/`, the Markdown copies, `llms.txt`, the search indexes and the sitemap,
+and stops if any French is missing. Do not edit generated files by hand.

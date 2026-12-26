@@ -14,6 +14,12 @@
     <meta property="og:description" content="Troubleshooting guide for Raghim AI Enterprise Agent Platform - common issues and solutions">
     <meta property="og:url" content="https://doc.raghim.com/troubleshooting.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/troubleshooting.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/troubleshooting.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/troubleshooting.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Troubleshooting - Raghim AI Enterprise Agent Platform", "headline": "Troubleshooting - Raghim AI Enterprise Agent Platform", "description": "Troubleshooting guide for Raghim AI Enterprise Agent Platform - common issues and solutions", "inLanguage": "en", "url": "https://doc.raghim.com/troubleshooting.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Self-host"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting - Raghim AI Enterprise Agent Platform", "item": "https://doc.raghim.com/troubleshooting.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -21,7 +27,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.troubleshooting.t1" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -72,13 +78,13 @@
                 <p class="page-subtitle" data-translate="troubleshooting.header.subtitle">Common issues and solutions for Raghim AI Enterprise Agent Platform</p>
             </div>
 
-            <div class="warning-box" style="margin-top:1.5rem;">
+            <div data-translate="text.troubleshooting.t2" class="warning-box" style="margin-top:1.5rem;">
                             <strong>Triage Flow:</strong> Reproduce -> check health -> isolate service -> apply fix -> re-verify endpoint behavior.
                         </div>
 
             <div class="content-grid">
                 <nav class="sidebar">
-                    <h3 data-translate="troubleshooting.toc.title">Quick Links</h3>
+                    <h3 id="quick-links" data-translate="troubleshooting.toc.title">Quick Links</h3>
                     <ul class="toc">
                         <li><a href="#connection-issues" data-translate="troubleshooting.toc.connection_issues">Connection Issues</a></li>
                         <li><a href="#performance-issues" data-translate="troubleshooting.toc.performance_issues">Performance Issues</a></li>
@@ -93,57 +99,57 @@
 
                 <div class="content">
                     <section id="connection-issues">
-                        <h2 data-translate="troubleshooting.connection_issues.title">Connection Issues</h2>
+                        <h2 id="connection-issues-2" data-translate="troubleshooting.connection_issues.title">Connection Issues</h2>
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.connection_issues.site_cant_be_reached">Site Can't Be Reached</h3>
-                                <p data-translate="troubleshooting.connection_issues.site_cant_be_reached_symptoms"><strong>Symptoms:</strong> "This site can't be reached" or "ERR_CONNECTION_REFUSED"</p>
+                                <h3 id="site-can-t-be-reached" data-translate="troubleshooting.connection_issues.site_cant_be_reached">Site Can't Be Reached</h3>
+                                <p><strong data-translate="text.troubleshooting.t3">Symptoms:</strong> <span data-translate="text.troubleshooting.l1">"This site can't be reached" or "ERR_CONNECTION_REFUSED"</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check if containers are running: <code>docker ps</code></li>
-                                        <li>Verify firewall settings (ports 80, 443)</li>
-                                        <li>Use external IP for VM deployments</li>
+                                        <li data-translate="text.troubleshooting.t4">Check if containers are running: <code>docker ps</code></li>
+                                        <li data-translate="text.troubleshooting.t5">Verify firewall settings (ports 80, 443)</li>
+                                        <li data-translate="text.troubleshooting.t6">Use external IP for VM deployments</li>
                                         <li data-translate="troubleshooting.r201.curl">Test from server: <code>curl -k https://&lt;app-domain&gt;/api/health</code></li>
-                                        <li>Check Docker binding: ensure containers bind to 0.0.0.0</li>
+                                        <li data-translate="text.troubleshooting.t7">Check Docker binding: ensure containers bind to 0.0.0.0</li>
                                     </ul>
                                 </div>
 
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.connection_issues.api_not_responding">API Not Responding</h3>
-                                <p data-translate="troubleshooting.connection_issues.api_not_responding_symptoms"><strong>Symptoms:</strong> Backend API returns timeout or connection errors</p>
+                                <h3 id="api-not-responding" data-translate="troubleshooting.connection_issues.api_not_responding">API Not Responding</h3>
+                                <p><strong data-translate="text.troubleshooting.t8">Symptoms:</strong> <span data-translate="text.troubleshooting.l2">Backend API returns timeout or connection errors</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check backend container status: <code>docker logs raghim-backend</code></li>
-                                        <li>Verify database connections</li>
-                                        <li>Check resource limits (CPU/Memory)</li>
-                                        <li>Restart backend service</li>
-                                        <li>Check network connectivity between containers</li>
+                                        <li data-translate="text.troubleshooting.t9">Check backend container status: <code>docker logs raghim-backend</code></li>
+                                        <li data-translate="text.troubleshooting.t10">Verify database connections</li>
+                                        <li data-translate="text.troubleshooting.t11">Check resource limits (CPU/Memory)</li>
+                                        <li data-translate="text.troubleshooting.t12">Restart backend service</li>
+                                        <li data-translate="text.troubleshooting.t13">Check network connectivity between containers</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.connection_issues.websocket_connection_failed">WebSocket Connection Failed</h3>
-                                <p data-translate="troubleshooting.connection_issues.websocket_connection_failed_symptoms"><strong>Symptoms:</strong> Live chat or real-time features not working</p>
+                                <h3 id="websocket-connection-failed" data-translate="troubleshooting.connection_issues.websocket_connection_failed">WebSocket Connection Failed</h3>
+                                <p><strong data-translate="text.troubleshooting.t14">Symptoms:</strong> <span data-translate="text.troubleshooting.l3">Live chat or real-time features not working</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check the live-chat WebSocket connection in your browser's network tab</li>
-                                        <li>Verify proxy configuration in Nginx</li>
-                                        <li>Check browser console for WebSocket errors</li>
-                                        <li>Ensure WebSocket support in browser</li>
-                                        <li>Check firewall for WebSocket ports</li>
+                                        <li data-translate="text.troubleshooting.t15">Check the live-chat WebSocket connection in your browser's network tab</li>
+                                        <li data-translate="text.troubleshooting.t16">Verify proxy configuration in Nginx</li>
+                                        <li data-translate="text.troubleshooting.t17">Check browser console for WebSocket errors</li>
+                                        <li data-translate="text.troubleshooting.t18">Ensure WebSocket support in browser</li>
+                                        <li data-translate="text.troubleshooting.t19">Check firewall for WebSocket ports</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card" id="connector-issues">
-<h3 data-translate="troubleshooting.r201.connectors.title">Connector Failures</h3>
+<h3 id="connector-failures" data-translate="troubleshooting.r201.connectors.title">Connector Failures</h3>
 <p><span data-translate="troubleshooting.r201.connectors.symptoms">Symptoms: flows using external connectors fail, time out or return errors</span></p>
 <div class="solution">
 <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
@@ -158,48 +164,48 @@
                     </section>
 
                     <section id="performance-issues">
-                        <h2 data-translate="troubleshooting.performance_issues.title">Performance Issues</h2>
+                        <h2 id="performance-issues-2" data-translate="troubleshooting.performance_issues.title">Performance Issues</h2>
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.performance_issues.slow_ai_responses">Slow AI Responses</h3>
-                                <p data-translate="troubleshooting.performance_issues.slow_ai_responses_symptoms"><strong>Symptoms:</strong> AI responses take 10+ seconds</p>
+                                <h3 id="slow-ai-responses" data-translate="troubleshooting.performance_issues.slow_ai_responses">Slow AI Responses</h3>
+                                <p><strong data-translate="text.troubleshooting.t20">Symptoms:</strong> <span data-translate="text.troubleshooting.l4">AI responses take 10+ seconds</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
                                         <li data-translate="troubleshooting.r201.vllm_ps">Check the vLLM container is running: <code>docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps</code></li>
-                                        <li>Check GPU availability: <code>nvidia-smi</code></li>
-                                        <li>Reduce model size or use quantized models</li>
-                                        <li>Lower <code>VLLM_MAX_MODEL_LEN</code> if long contexts are not needed</li>
-                                        <li>Pre-load self-hosted models before serving traffic</li>
+                                        <li data-translate="text.troubleshooting.t21">Check GPU availability: <code>nvidia-smi</code></li>
+                                        <li data-translate="text.troubleshooting.t22">Reduce model size or use quantized models</li>
+                                        <li data-translate="text.troubleshooting.t23">Lower <code>VLLM_MAX_MODEL_LEN</code> if long contexts are not needed</li>
+                                        <li data-translate="text.troubleshooting.t24">Pre-load self-hosted models before serving traffic</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.performance_issues.high_memory_usage">High Memory Usage</h3>
-                                <p data-translate="troubleshooting.performance_issues.high_memory_usage_symptoms"><strong>Symptoms:</strong> System running out of memory</p>
+                                <h3 id="high-memory-usage" data-translate="troubleshooting.performance_issues.high_memory_usage">High Memory Usage</h3>
+                                <p><strong data-translate="text.troubleshooting.t25">Symptoms:</strong> <span data-translate="text.troubleshooting.l5">System running out of memory</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Lower <code>CELERY_CONCURRENCY</code>: each document worker process loads its own copy of the embedding model (about 2.5 GB)</li>
+                                        <li data-translate="text.troubleshooting.t26">Lower <code>CELERY_CONCURRENCY</code>: each document worker process loads its own copy of the embedding model (about 2.5 GB)</li>
                                         <li data-translate="troubleshooting.r201.smaller">Use a smaller <code>VLLM_MODEL</code></li>
-                                        <li>Increase system RAM</li>
+                                        <li data-translate="text.troubleshooting.t27">Increase system RAM</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.performance_issues.slow_document_processing">Slow Document Processing</h3>
-                                <p data-translate="troubleshooting.performance_issues.slow_document_processing_symptoms"><strong>Symptoms:</strong> Document upload and processing takes too long</p>
+                                <h3 id="slow-document-processing" data-translate="troubleshooting.performance_issues.slow_document_processing">Slow Document Processing</h3>
+                                <p><strong data-translate="text.troubleshooting.t28">Symptoms:</strong> <span data-translate="text.troubleshooting.l6">Document upload and processing takes too long</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check pgvector container status</li>
-                                        <li>Verify embedding model is loaded</li>
-                                        <li>Use faster embedding models</li>
-                                        <li>Check disk I/O performance</li>
-                                        <li>Optimize chunking strategy</li>
+                                        <li data-translate="text.troubleshooting.t29">Check pgvector container status</li>
+                                        <li data-translate="text.troubleshooting.t30">Verify embedding model is loaded</li>
+                                        <li data-translate="text.troubleshooting.t31">Use faster embedding models</li>
+                                        <li data-translate="text.troubleshooting.t32">Check disk I/O performance</li>
+                                        <li data-translate="text.troubleshooting.t33">Optimize chunking strategy</li>
                                     </ul>
                                 </div>
                             </div>
@@ -207,66 +213,66 @@
                     </section>
 
                     <section id="deployment-issues">
-                        <h2 data-translate="troubleshooting.deployment_issues.title">Deployment Issues</h2>
+                        <h2 id="deployment-issues-2" data-translate="troubleshooting.deployment_issues.title">Deployment Issues</h2>
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.deployment_issues.docker_compose_fails">Docker Compose Fails</h3>
-                                <p data-translate="troubleshooting.deployment_issues.docker_compose_fails_symptoms"><strong>Symptoms:</strong> Containers fail to start or exit immediately</p>
+                                <h3 id="docker-compose-fails" data-translate="troubleshooting.deployment_issues.docker_compose_fails">Docker Compose Fails</h3>
+                                <p><strong data-translate="text.troubleshooting.t34">Symptoms:</strong> <span data-translate="text.troubleshooting.l7">Containers fail to start or exit immediately</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check Docker version: <code>docker --version</code></li>
+                                        <li data-translate="text.troubleshooting.t35">Check Docker version: <code>docker --version</code></li>
                                         <li data-translate="troubleshooting.r201.cver">Verify Docker Compose version: <code>docker compose version</code></li>
-                                        <li>Check available disk space</li>
+                                        <li data-translate="text.troubleshooting.t36">Check available disk space</li>
                                         <li data-translate="troubleshooting.r201.clogs">Review container logs: <code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs</code></li>
-                                        <li>Check port conflicts</li>
+                                        <li data-translate="text.troubleshooting.t37">Check port conflicts</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.deployment_issues.image_loading_failed">Image Pull Failed</h3>
-                                <p data-translate="troubleshooting.deployment_issues.image_loading_failed_symptoms"><strong>Symptoms:</strong> <code>install.sh</code> or <code>docker compose up</code> fails while pulling container images</p>
+                                <h3 id="image-pull-failed" data-translate="troubleshooting.deployment_issues.image_loading_failed">Image Pull Failed</h3>
+                                <p><strong data-translate="text.troubleshooting.t38">Symptoms:</strong> <code>install.sh</code> <span data-translate="text.troubleshooting.l8">or</span> <code>docker compose up</code> <span data-translate="text.troubleshooting.l9">fails while pulling container images</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
                                         <li data-translate="troubleshooting.r201.hub">Verify the host can reach Docker Hub (needed at install and upgrade, not at runtime)</li>
-                                        <li>Check available disk space</li>
+                                        <li data-translate="text.troubleshooting.t39">Check available disk space</li>
                                         <li data-translate="troubleshooting.r201.pull">Re-run <code>docker compose -f docker-compose/docker-compose.yml --env-file .env pull</code></li>
-                                        <li>Check Docker daemon status</li>
-                                        <li>Restart Docker service if needed</li>
+                                        <li data-translate="text.troubleshooting.t40">Check Docker daemon status</li>
+                                        <li data-translate="text.troubleshooting.t41">Restart Docker service if needed</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.deployment_issues.environment_configuration">Environment Configuration</h3>
-                                <p data-translate="troubleshooting.deployment_issues.environment_configuration_symptoms"><strong>Symptoms:</strong> Services start but behave unexpectedly</p>
+                                <h3 id="environment-configuration" data-translate="troubleshooting.deployment_issues.environment_configuration">Environment Configuration</h3>
+                                <p><strong data-translate="text.troubleshooting.t42">Symptoms:</strong> <span data-translate="text.troubleshooting.l10">Services start but behave unexpectedly</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check .env file syntax</li>
-                                        <li>Verify all required variables are set</li>
-                                        <li>Check variable values and formats</li>
-                                        <li>Use interactive installer for proper setup</li>
-                                        <li>Review environment variable documentation</li>
+                                        <li data-translate="text.troubleshooting.t43">Check .env file syntax</li>
+                                        <li data-translate="text.troubleshooting.t44">Verify all required variables are set</li>
+                                        <li data-translate="text.troubleshooting.t45">Check variable values and formats</li>
+                                        <li data-translate="text.troubleshooting.t46">Use interactive installer for proper setup</li>
+                                        <li data-translate="text.troubleshooting.t47">Review environment variable documentation</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3>Document Processing Stalled</h3>
-                                <p><strong>Symptoms:</strong> Uploaded documents remain in "processing" state indefinitely</p>
+                                <h3 data-translate="text.troubleshooting.t48" id="document-processing-stalled">Document Processing Stalled</h3>
+                                <p data-translate="text.troubleshooting.t49"><strong>Symptoms:</strong> Uploaded documents remain in "processing" state indefinitely</p>
                                 <div class="solution">
-                                    <h4>Solutions:</h4>
+                                    <h4 data-translate="text.troubleshooting.t50">Solutions:</h4>
                                     <ul>
-                                        <li>Check worker container: <code>docker logs raghim-worker</code></li>
-                                        <li>Verify worker is running: <code>docker ps | grep raghim-worker</code></li>
-                                        <li>Check Redis connectivity from worker (Celery uses Redis as broker)</li>
-                                        <li>Restart worker: <code>docker restart raghim-worker</code></li>
-                                        <li>Verify embedding model availability in worker logs</li>
-                                        <li>Check available disk space: <code>df -h</code></li>
+                                        <li data-translate="text.troubleshooting.t51">Check worker container: <code>docker logs raghim-worker</code></li>
+                                        <li data-translate="text.troubleshooting.t52">Verify worker is running: <code>docker ps | grep raghim-worker</code></li>
+                                        <li data-translate="text.troubleshooting.t53">Check Redis connectivity from worker (Celery uses Redis as broker)</li>
+                                        <li data-translate="text.troubleshooting.t54">Restart worker: <code>docker restart raghim-worker</code></li>
+                                        <li data-translate="text.troubleshooting.t55">Verify embedding model availability in worker logs</li>
+                                        <li data-translate="text.troubleshooting.t56">Check available disk space: <code>df -h</code></li>
                                     </ul>
                                 </div>
                             </div>
@@ -274,51 +280,51 @@
                     </section>
 
                     <section id="database-issues">
-                        <h2 data-translate="troubleshooting.database_issues.title">Database Issues</h2>
+                        <h2 id="database-issues-2" data-translate="troubleshooting.database_issues.title">Database Issues</h2>
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.database_issues.postgresql_connection_failed">PostgreSQL Connection Failed</h3>
-                                <p data-translate="troubleshooting.database_issues.postgresql_connection_failed_symptoms"><strong>Symptoms:</strong> Database connection errors in logs</p>
+                                <h3 id="postgresql-connection-failed" data-translate="troubleshooting.database_issues.postgresql_connection_failed">PostgreSQL Connection Failed</h3>
+                                <p><strong data-translate="text.troubleshooting.t57">Symptoms:</strong> <span data-translate="text.troubleshooting.l11">Database connection errors in logs</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check PostgreSQL container: <code>docker logs raghim-postgres</code></li>
-                                        <li>Verify database credentials in .env</li>
-                                        <li>Check database initialization</li>
-                                        <li>Verify network connectivity</li>
-                                        <li>Check database disk space</li>
+                                        <li data-translate="text.troubleshooting.t58">Check PostgreSQL container: <code>docker logs raghim-postgres</code></li>
+                                        <li data-translate="text.troubleshooting.t59">Verify database credentials in .env</li>
+                                        <li data-translate="text.troubleshooting.t60">Check database initialization</li>
+                                        <li data-translate="text.troubleshooting.t61">Verify network connectivity</li>
+                                        <li data-translate="text.troubleshooting.t62">Check database disk space</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.database_issues.redis_connection_issues">Redis Connection Issues</h3>
-                                <p data-translate="troubleshooting.database_issues.redis_connection_issues_symptoms"><strong>Symptoms:</strong> Cache operations failing</p>
+                                <h3 id="redis-connection-issues" data-translate="troubleshooting.database_issues.redis_connection_issues">Redis Connection Issues</h3>
+                                <p><strong data-translate="text.troubleshooting.t63">Symptoms:</strong> <span data-translate="text.troubleshooting.l12">Cache operations failing</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check Redis container: <code>docker logs raghim-redis</code></li>
-                                        <li>Verify Redis password configuration</li>
-                                        <li>Check Redis memory usage</li>
-                                        <li>Restart Redis container</li>
-                                        <li>Check Redis persistence settings</li>
+                                        <li data-translate="text.troubleshooting.t64">Check Redis container: <code>docker logs raghim-redis</code></li>
+                                        <li data-translate="text.troubleshooting.t65">Verify Redis password configuration</li>
+                                        <li data-translate="text.troubleshooting.t66">Check Redis memory usage</li>
+                                        <li data-translate="text.troubleshooting.t67">Restart Redis container</li>
+                                        <li data-translate="text.troubleshooting.t68">Check Redis persistence settings</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.database_issues.pgvector_issues">pgvector / Vector Search Issues</h3>
-                                <p data-translate="troubleshooting.database_issues.pgvector_issues_symptoms"><strong>Symptoms:</strong> Vector search not working or returning no results</p>
+                                <h3 id="pgvector-vector-search-issues" data-translate="troubleshooting.database_issues.pgvector_issues">pgvector / Vector Search Issues</h3>
+                                <p><strong data-translate="text.troubleshooting.t69">Symptoms:</strong> <span data-translate="text.troubleshooting.l13">Vector search not working or returning no results</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>pgvector runs inside PostgreSQL — check: <code>docker logs raghim-postgres</code></li>
-                                        <li>Verify PostgreSQL is healthy: <code>docker ps | grep raghim-postgres</code></li>
-                                        <li>Check pgvector extension is installed: connect to the database and run <code>SELECT * FROM pg_extension WHERE extname = 'vector';</code></li>
-                                        <li>Verify embedding model is loaded and accessible</li>
-                                        <li>Check collection initialisation in the backend logs: <code>docker logs raghim-backend</code></li>
-                                        <li>Note: there is no separate vector database container — pgvector is part of the PostgreSQL service</li>
+                                        <li data-translate="text.troubleshooting.t70">pgvector runs inside PostgreSQL — check: <code>docker logs raghim-postgres</code></li>
+                                        <li data-translate="text.troubleshooting.t71">Verify PostgreSQL is healthy: <code>docker ps | grep raghim-postgres</code></li>
+                                        <li data-translate="text.troubleshooting.t72">Check pgvector extension is installed: connect to the database and run <code>SELECT * FROM pg_extension WHERE extname = 'vector';</code></li>
+                                        <li data-translate="text.troubleshooting.t73">Verify embedding model is loaded and accessible</li>
+                                        <li data-translate="text.troubleshooting.t74">Check collection initialisation in the backend logs: <code>docker logs raghim-backend</code></li>
+                                        <li data-translate="text.troubleshooting.t75">Note: there is no separate vector database container — pgvector is part of the PostgreSQL service</li>
                                     </ul>
                                 </div>
                             </div>
@@ -326,11 +332,11 @@
                     </section>
 
                     <section id="gpu-issues">
-                        <h2 data-translate="troubleshooting.gpu_issues.title">GPU Issues</h2>
+                        <h2 id="gpu-issues-2" data-translate="troubleshooting.gpu_issues.title">GPU Issues</h2>
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-<h3 data-translate="troubleshooting.r201.vllm.title">Model Server Keeps Restarting</h3>
+<h3 id="model-server-keeps-restarting" data-translate="troubleshooting.r201.vllm.title">Model Server Keeps Restarting</h3>
 <p><span data-translate="troubleshooting.r201.vllm.symptoms">Symptoms: the raghim-vllm container restarts and the backend never becomes healthy</span></p>
 <div class="solution">
 <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
@@ -342,44 +348,44 @@
 </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.gpu_issues.gpu_not_detected">GPU Not Detected</h3>
-                                <p data-translate="troubleshooting.gpu_issues.gpu_not_detected_symptoms"><strong>Symptoms:</strong> System falls back to CPU processing</p>
+                                <h3 id="gpu-not-detected" data-translate="troubleshooting.gpu_issues.gpu_not_detected">GPU Not Detected</h3>
+                                <p><strong data-translate="text.troubleshooting.t76">Symptoms:</strong> <span data-translate="text.troubleshooting.l14">System falls back to CPU processing</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Install NVIDIA Docker runtime</li>
-                                        <li>Check GPU availability: <code>nvidia-smi</code></li>
-                                        <li>Verify CUDA installation</li>
-                                        <li>Check <code>VLLM_BASE_URL</code> in .env</li>
+                                        <li data-translate="text.troubleshooting.t77">Install NVIDIA Docker runtime</li>
+                                        <li data-translate="text.troubleshooting.t78">Check GPU availability: <code>nvidia-smi</code></li>
+                                        <li data-translate="text.troubleshooting.t79">Verify CUDA installation</li>
+                                        <li data-translate="text.troubleshooting.t80">Check <code>VLLM_BASE_URL</code> in .env</li>
                                         <li data-translate="troubleshooting.r201.cuda">Check Docker GPU support: <code>docker run --rm --gpus all nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi</code></li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.gpu_issues.gpu_memory_issues">GPU Memory Issues</h3>
-                                <p data-translate="troubleshooting.gpu_issues.gpu_memory_issues_symptoms"><strong>Symptoms:</strong> CUDA out of memory errors</p>
+                                <h3 id="gpu-memory-issues" data-translate="troubleshooting.gpu_issues.gpu_memory_issues">GPU Memory Issues</h3>
+                                <p><strong data-translate="text.troubleshooting.t81">Symptoms:</strong> <span data-translate="text.troubleshooting.l15">CUDA out of memory errors</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Lower <code>VLLM_GPU_MEMORY_UTILIZATION</code> or <code>VLLM_MAX_MODEL_LEN</code></li>
-                                        <li>Use a smaller or quantised <code>VLLM_MODEL</code></li>
-                                        <li>Check GPU memory usage: <code>nvidia-smi</code></li>
-                                        <li>Restart containers to clear GPU memory</li>
+                                        <li data-translate="text.troubleshooting.t82">Lower <code>VLLM_GPU_MEMORY_UTILIZATION</code> or <code>VLLM_MAX_MODEL_LEN</code></li>
+                                        <li data-translate="text.troubleshooting.t83">Use a smaller or quantised <code>VLLM_MODEL</code></li>
+                                        <li data-translate="text.troubleshooting.t84">Check GPU memory usage: <code>nvidia-smi</code></li>
+                                        <li data-translate="text.troubleshooting.t85">Restart containers to clear GPU memory</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.gpu_issues.external_gpu_connection">Self-Hosted Inference Service Not Starting</h3>
-                                <p data-translate="troubleshooting.gpu_issues.external_gpu_connection_symptoms"><strong>Symptoms:</strong> Self-hosted LLM service not accessible after enabling the GPU profile</p>
+                                <h3 id="self-hosted-inference-service-not-starting" data-translate="troubleshooting.gpu_issues.external_gpu_connection">Self-Hosted Inference Service Not Starting</h3>
+                                <p><strong data-translate="text.troubleshooting.t86">Symptoms:</strong> <span data-translate="text.troubleshooting.l16">Self-hosted LLM service not accessible after enabling the GPU profile</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
                                         <li data-translate="troubleshooting.r201.gpups">Verify the GPU profile is running: <code>docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps</code></li>
-                                        <li>Check NVIDIA Docker runtime is installed and detected</li>
-                                        <li>Check firewall settings</li>
-                                        <li>Verify <code>VLLM_BASE_URL</code> in <code>.env</code> points at the vLLM service</li>
+                                        <li data-translate="text.troubleshooting.t87">Check NVIDIA Docker runtime is installed and detected</li>
+                                        <li data-translate="text.troubleshooting.t88">Check firewall settings</li>
+                                        <li data-translate="text.troubleshooting.t89">Verify <code>VLLM_BASE_URL</code> in <code>.env</code> points at the vLLM service</li>
                                     </ul>
                                 </div>
                             </div>
@@ -387,66 +393,66 @@
                     </section>
 
                     <section id="authentication-issues">
-                        <h2 data-translate="troubleshooting.authentication_issues.title">Authentication Issues</h2>
+                        <h2 id="authentication-issues-2" data-translate="troubleshooting.authentication_issues.title">Authentication Issues</h2>
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.authentication_issues.login_failed">Login Failed</h3>
-                                <p data-translate="troubleshooting.authentication_issues.login_failed_symptoms"><strong>Symptoms:</strong> Cannot log in with valid credentials</p>
+                                <h3 id="login-failed" data-translate="troubleshooting.authentication_issues.login_failed">Login Failed</h3>
+                                <p><strong data-translate="text.troubleshooting.t90">Symptoms:</strong> <span data-translate="text.troubleshooting.l17">Cannot log in with valid credentials</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check user account status in database</li>
-                                        <li>Verify password hashing</li>
-                                        <li>Check JWT secret configuration</li>
-                                        <li>Review authentication logs</li>
-                                        <li>Reset user password if needed</li>
+                                        <li data-translate="text.troubleshooting.t91">Check user account status in database</li>
+                                        <li data-translate="text.troubleshooting.t92">Verify password hashing</li>
+                                        <li data-translate="text.troubleshooting.t93">Check JWT secret configuration</li>
+                                        <li data-translate="text.troubleshooting.t94">Review authentication logs</li>
+                                        <li data-translate="text.troubleshooting.t95">Reset user password if needed</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.authentication_issues.token_expired">Token Expired</h3>
-                                <p data-translate="troubleshooting.authentication_issues.token_expired_symptoms"><strong>Symptoms:</strong> "Token expired" errors</p>
+                                <h3 id="token-expired" data-translate="troubleshooting.authentication_issues.token_expired">Token Expired</h3>
+                                <p><strong data-translate="text.troubleshooting.t96">Symptoms:</strong> <span data-translate="text.troubleshooting.l18">"Token expired" errors</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check JWT expiration settings</li>
+                                        <li data-translate="text.troubleshooting.t97">Check JWT expiration settings</li>
                                         <li data-translate="troubleshooting.r201.relogin">Sign in again (sessions are not refreshed)</li>
-                                        <li>Verify system clock synchronization</li>
-                                        <li>Check JWT secret key consistency</li>
+                                        <li data-translate="text.troubleshooting.t98">Verify system clock synchronization</li>
+                                        <li data-translate="text.troubleshooting.t99">Check JWT secret key consistency</li>
                                         <li data-translate="troubleshooting.r201.timeout">Check the organisation’s session timeout</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3 data-translate="troubleshooting.authentication_issues.permission_denied">Permission Denied</h3>
-                                <p data-translate="troubleshooting.authentication_issues.permission_denied_symptoms"><strong>Symptoms:</strong> Access denied for valid users</p>
+                                <h3 id="permission-denied" data-translate="troubleshooting.authentication_issues.permission_denied">Permission Denied</h3>
+                                <p><strong data-translate="text.troubleshooting.t100">Symptoms:</strong> <span data-translate="text.troubleshooting.l19">Access denied for valid users</span></p>
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check user role and permissions</li>
-                                        <li>Verify organization membership</li>
-                                        <li>Check resource access policies</li>
-                                        <li>Review RBAC configuration</li>
-                                        <li>Update user permissions if needed</li>
+                                        <li data-translate="text.troubleshooting.t101">Check user role and permissions</li>
+                                        <li data-translate="text.troubleshooting.t102">Verify organization membership</li>
+                                        <li data-translate="text.troubleshooting.t103">Check resource access policies</li>
+                                        <li data-translate="text.troubleshooting.t104">Review RBAC configuration</li>
+                                        <li data-translate="text.troubleshooting.t105">Update user permissions if needed</li>
                                     </ul>
                                 </div>
                             </div>
 
                             <div class="issue-card">
-                                <h3>SSO Login Failed</h3>
-                                <p><strong>Symptoms:</strong> OIDC login redirects fail, return errors, or loop back to login page</p>
+                                <h3 data-translate="text.troubleshooting.t106" id="sso-login-failed">SSO Login Failed</h3>
+                                <p data-translate="text.troubleshooting.t107"><strong>Symptoms:</strong> OIDC login redirects fail, return errors, or loop back to login page</p>
                                 <div class="solution">
-                                    <h4>Solutions:</h4>
+                                    <h4 data-translate="text.troubleshooting.t108">Solutions:</h4>
                                     <ul>
                                         <li data-translate="troubleshooting.r201.sso">Verify <code>SSO_ENABLED=true</code> in .env, and that the user’s email domain is in <code>SSO_ALLOWED_EMAIL_DOMAINS</code> (leaving it empty admits every account at your identity provider)</li>
-                                        <li>Check <code>SSO_OIDC_DISCOVERY_URL</code> is reachable from inside the backend container</li>
-                                        <li>Confirm <code>SSO_CLIENT_ID</code> and <code>SSO_CLIENT_SECRET</code> match your identity provider settings</li>
-                                        <li>Ensure the redirect URI registered in your IdP matches the platform's SSO callback route</li>
-                                        <li>Review backend logs for OIDC errors: <code>docker logs raghim-backend</code></li>
-                                        <li>Verify your IdP is accessible from the server network (not blocked by firewall)</li>
+                                        <li data-translate="text.troubleshooting.t109">Check <code>SSO_OIDC_DISCOVERY_URL</code> is reachable from inside the backend container</li>
+                                        <li data-translate="text.troubleshooting.t110">Confirm <code>SSO_CLIENT_ID</code> and <code>SSO_CLIENT_SECRET</code> match your identity provider settings</li>
+                                        <li data-translate="text.troubleshooting.t111">Ensure the redirect URI registered in your IdP matches the platform's SSO callback route</li>
+                                        <li data-translate="text.troubleshooting.t112">Review backend logs for OIDC errors: <code>docker logs raghim-backend</code></li>
+                                        <li data-translate="text.troubleshooting.t113">Verify your IdP is accessible from the server network (not blocked by firewall)</li>
                                     </ul>
                                 </div>
                             </div>
@@ -454,11 +460,11 @@
                     </section>
 
                     <section id="diagnostic-tools">
-                        <h2 data-translate="troubleshooting.diagnostic_tools.title">Diagnostic Tools</h2>
+                        <h2 id="diagnostic-tools-2" data-translate="troubleshooting.diagnostic_tools.title">Diagnostic Tools</h2>
                         <p data-translate="troubleshooting.diagnostic_tools.subtitle">Use these built-in tools to diagnose and resolve issues:</p>
                         <div class="verification-steps">
                             <div class="verification-step">
-                                <h3 data-translate="troubleshooting.diagnostic_tools.health_check_script">Health Check Script</h3>
+                                <h3 id="health-check-script" data-translate="troubleshooting.diagnostic_tools.health_check_script">Health Check Script</h3>
                                 <div class="code-block">
                                     <pre><code># Run comprehensive health check
 ./scripts/health_check.sh</code></pre>
@@ -467,20 +473,20 @@
                             </div>
 
                             <div class="verification-step">
-<h3 data-translate="troubleshooting.r201.tools.backup">Manual Backup</h3>
+<h3 id="manual-backup" data-translate="troubleshooting.r201.tools.backup">Manual Backup</h3>
 <div class="code-block">
 <pre><code>./scripts/backup_now.sh</code></pre>
 </div>
 </div>
 <div class="verification-step">
-<h3 data-translate="troubleshooting.r201.tools.export">Export a Backup</h3>
+<h3 id="export-a-backup" data-translate="troubleshooting.r201.tools.export">Export a Backup</h3>
 <div class="code-block">
 <pre><code>./scripts/export_backup.sh --list
 ./scripts/export_backup.sh &lt;destination-folder&gt;</code></pre>
 </div>
 </div>
 <div class="verification-step">
-<h3 data-translate="troubleshooting.r201.tools.logs">Service Logs</h3>
+<h3 id="service-logs" data-translate="troubleshooting.r201.tools.logs">Service Logs</h3>
 <div class="code-block">
 <pre><code>./scripts/logs.sh backend --errors</code></pre>
 </div>
@@ -493,12 +499,12 @@
                     </section>
 
                     <section id="getting-help">
-                        <h2 data-translate="troubleshooting.getting_help.title">Getting Additional Help</h2>
+                        <h2 id="getting-additional-help" data-translate="troubleshooting.getting_help.title">Getting Additional Help</h2>
                         <p data-translate="troubleshooting.getting_help.subtitle">If you're still experiencing issues after trying the solutions above:</p>
 
                         <div class="support-options">
                             <div class="support-card">
-                                <h3 data-translate="troubleshooting.getting_help.enterprise_support">Enterprise Support</h3>
+                                <h3 id="enterprise-support" data-translate="troubleshooting.getting_help.enterprise_support">Enterprise Support</h3>
                                 <p data-translate="troubleshooting.getting_help.enterprise_support_desc">For Enterprise customers with active support contracts:</p>
                                 <ul>
                                     <li data-translate="troubleshooting.getting_help.enterprise_support_email">Email: contact@raghim.com</li>
@@ -509,7 +515,7 @@
                             </div>
 
                             <div class="support-card">
-                                <h3 data-translate="troubleshooting.getting_help.documentation_resources">Documentation Resources</h3>
+                                <h3 id="documentation-resources" data-translate="troubleshooting.getting_help.documentation_resources">Documentation Resources</h3>
                                 <p data-translate="troubleshooting.getting_help.documentation_resources_desc">Additional resources for troubleshooting:</p>
                                 <ul>
                                     <li><a href="deployment-guide.html" data-translate="troubleshooting.getting_help.deployment_guide">Deployment Guide</a></li>
@@ -520,7 +526,7 @@
                             </div>
 
                             <div class="support-card">
-                                <h3 data-translate="troubleshooting.getting_help.community_support">Community Support</h3>
+                                <h3 id="community-support" data-translate="troubleshooting.getting_help.community_support">Community Support</h3>
                                 <p data-translate="troubleshooting.getting_help.community_support_desc">For general questions and community help:</p>
                                 <ul>
                                     <li data-translate="troubleshooting.getting_help.github_issues">GitHub Issues (for documentation)</li>

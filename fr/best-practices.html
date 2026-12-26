@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="best_practices.meta.title">Bonnes Pratiques - Plateforme d'agents IA entreprise Raghim AI</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" type="image/x-icon" href="/assets/images/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logo192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/logo512.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo192.png">
+    <meta name="description" content="Bonnes pratiques pour Raghim AI Enterprise Agent Platform - recommandations d’optimisation, de sécurité et de déploiement" data-translate="best_practices.meta.description">Bonnes pratiques pour le Plateforme d'agents IA entreprise Raghim AI - optimisation, sécurité et directives de déploiement
+    <link rel="canonical" href="https://doc.raghim.com/fr/best-practices.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Raghim AI Documentation">
+    <meta property="og:title" content="Best Practices - Raghim AI Enterprise Agent Platform">
+    <meta property="og:description" content="Bonnes pratiques pour Raghim AI Enterprise Agent Platform - recommandations d’optimisation, de sécurité et de déploiement">
+    <meta property="og:url" content="https://doc.raghim.com/fr/best-practices.html">
+    <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/best-practices.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/best-practices.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/fr/best-practices.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Bonnes Pratiques - Plateforme d'agents IA entreprise Raghim AI", "headline": "Bonnes Pratiques - Plateforme d'agents IA entreprise Raghim AI", "description": "Bonnes pratiques pour Raghim AI Enterprise Agent Platform - recommandations d’optimisation, de sécurité et de déploiement", "inLanguage": "fr", "url": "https://doc.raghim.com/fr/best-practices.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Auto-hébergement"}, {"@type": "ListItem", "position": 3, "name": "Bonnes Pratiques - Plateforme d'agents IA entreprise Raghim AI", "item": "https://doc.raghim.com/fr/best-practices.html"}]}}</script>
+    <!--/build-->
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
+                    <span data-translate="text.best_practices.t1" class="brand-text">raghim <small>docs</small></span>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <a href="index.html" class="nav-link" data-translate="nav.home">Accueil</a>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.use">Utiliser Raghim</button>
+                        <div class="nav-sub">
+                            <a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a>
+                            <a href="using-raghim.html" data-translate="nav.using_app">Utiliser l'application</a>
+                            <a href="first-flow.html" data-translate="nav.first_flow">Votre premier flux</a>
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <button type="button" class="nav-link nav-group-btn" aria-haspopup="true" data-translate="nav.build">Développer</button>
+                        <div class="nav-sub">
+                            <a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a>
+                            <a href="mcp-setup.html" data-translate="nav.mcp">Configuration MCP</a>
+                            <a href="integration-guide.html" data-translate="nav.integration">Guide d'intégration</a>
+                            <a href="examples.html" data-translate="nav.examples">Exemples</a>
+                            <a href="api-reference.html" data-translate="nav.api">Référence API</a>
+                        </div>
+                    </div>
+                    <div class="nav-group active">
+                        <button type="button" class="nav-link nav-group-btn active" aria-haspopup="true" data-translate="nav.selfhost">Auto-hébergement</button>
+                        <div class="nav-sub">
+                            <a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a>
+                            <a href="deployment-guide.html" data-translate="nav.deployment">Déploiement</a>
+                            <a href="configuration.html" data-translate="nav.configuration">Configuration</a>
+                            <a href="best-practices.html" class="active" aria-current="page" data-translate="nav.best_practices">Meilleures Pratiques</a>
+                            <a href="troubleshooting.html" data-translate="nav.troubleshooting">Dépannage</a>
+                        </div>
+                    </div>
+                    <a href="security-guide.html" class="nav-link" data-translate="nav.security">Sécurité</a>
+                    <div class="doc-search"><input type="search" id="doc-search" placeholder="Search docs (press /)" aria-label="Search documentation" autocomplete="off"><div id="doc-search-results" hidden></div></div>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 data-translate="best_practices.header.title">Bonnes Pratiques</h1>
+                <p class="page-subtitle" data-translate="best_practices.header.subtitle">Bonnes pratiques d'optimisation, sécurité et déploiement pour Raghim AI Entreprise</p>
+            </div>
+
+            <div data-translate="text.best_practices.t2" class="info-box" style="margin-top:1.5rem;"><strong>Parcours opérationnel :</strong> Établir une référence -> appliquer les contrôles -> superviser -> itérer à partir des métriques et des enseignements tirés des incidents.</div>
+
+            <div class="content-grid">
+                <nav class="sidebar">
+                    <h3 id="best-practices" data-translate="best_practices.toc.title">Bonnes Pratiques</h3>
+                    <ul class="toc">
+                        <li><a href="#deployment" data-translate="best_practices.toc.deployment">Bonnes Pratiques Déploiement</a></li>
+                        <li><a href="#security" data-translate="best_practices.toc.security">Bonnes Pratiques Sécurité</a></li>
+                        <li><a href="#performance" data-translate="best_practices.toc.performance">Optimisation Performance</a></li>
+                        <li><a href="#data-management" data-translate="best_practices.toc.data_management">Gestion Données</a></li>
+                        <li><a href="#monitoring" data-translate="best_practices.toc.monitoring">Surveillance & Maintenance</a></li>
+                    </ul>
+                </nav>
+
+                <div class="content">
+                    <section id="deployment">
+                        <h2 id="deployment-best-practices" data-translate="best_practices.deployment.title">Bonnes Pratiques Déploiement</h2>
+                        <p data-translate="best_practices.deployment.subtitle">Suivez ces directives pour un déploiement et une configuration optimaux.</p>
+
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <h3 id="environment-setup" data-translate="best_practices.deployment.environment_setup.title">Configuration Environnement</h3>
+                                <ul>
+                                    <li data-translate="best_practices.deployment.environment_setup.dedicated_servers">Utilisez des serveurs dédiés pour la production</li>
+                                    <li data-translate="best_practices.deployment.environment_setup.network_segmentation">Implémentez une segmentation réseau appropriée</li>
+                                    <li data-translate="best_practices.deployment.environment_setup.firewall_rules">Configurez les règles de pare-feu de manière appropriée</li>
+                                    <li data-translate="best_practices.deployment.environment_setup.ssl_certificates">Utilisez des certificats SSL/TLS</li>
+                                </ul>
+                            </div>
+
+
+                            <div class="security-card">
+                                <h3 id="resource-planning" data-translate="best_practices.deployment.resource_planning.title">Planification Ressources</h3>
+                                <ul>
+                                    <li data-translate="best_practices.deployment.resource_planning.ram_allocation">Prévoyez assez de RAM (16 Go minimum, 32 Go+ recommandés) ; chaque processus de traitement des documents a besoin d’environ 2,5 Go</li>
+                                    <li data-translate="best_practices.deployment.resource_planning.gpu_acceleration">Planifiez l'accélération GPU si disponible</li>
+                                    <li data-translate="best_practices.deployment.resource_planning.storage_space">Assurez-vous d'un espace de stockage adéquat</li>
+                                    <li data-translate="best_practices.deployment.resource_planning.resource_monitoring">Surveillez l'utilisation des ressources</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="backup-strategy" data-translate="best_practices.deployment.backup_strategy.title">Stratégie Sauvegarde</h3>
+                                <ul>
+                                    <li data-translate="best_practices.deployment.backup_strategy.database_backups">Sauvegardes régulières de base de données</li>
+                                    <li data-translate="best_practices.deployment.backup_strategy.document_backups">Sauvegardes de stockage de documents</li>
+                                    <li data-translate="best_practices.deployment.backup_strategy.config_backups">Sauvegardes de fichiers de configuration</li>
+                                    <li data-translate="best_practices.deployment.backup_strategy.restore_procedures">Testez les procédures de restauration</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="update-management" data-translate="best_practices.deployment.update_management.title">Gestion Mises à Jour</h3>
+                                <ul>
+                                    <li data-translate="best_practices.deployment.update_management.schedule_updates">Planifiez des mises à jour régulières</li>
+                                    <li data-translate="best_practices.deployment.update_management.test_staging">Testez les mises à jour dans l'environnement de staging</li>
+                                    <li data-translate="best_practices.deployment.update_management.rollback_procedures">Maintenez les procédures de retour en arrière</li>
+                                    <li data-translate="best_practices.deployment.update_management.document_procedures">Documentez les procédures de mise à jour</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="optional-services-management" data-translate="best_practices.deployment.optional_services.title">Gestion des services optionnels</h3>
+                                <ul>
+                                    <li data-translate="best_practices.deployment.optional_services.monitoring">N’activez la pile de supervision que si votre hôte dispose de ressources suffisantes (ajoute environ 2 à 4 Go de RAM)</li>
+                                    <li data-translate="best_practices.deployment.optional_services.connector_logs">Examinez régulièrement les journaux des connecteurs pour repérer les erreurs d’intégration</li>
+                                    <li data-translate="best_practices.deployment.optional_services.disable_unused">Désactivez les connecteurs inutilisés pour réduire la surface d’attaque</li>
+                                    <li data-translate="best_practices.deployment.optional_services.profiles">Utilisez les profils Docker Compose pour choisir les services optionnels démarrés au lancement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="security">
+                        <h2 id="security-best-practices" data-translate="best_practices.security.title">Bonnes Pratiques Sécurité</h2>
+                        <p data-translate="best_practices.security.subtitle">Implémentez des mesures de sécurité complètes pour votre déploiement.</p>
+
+                        <div class="integration-section">
+                            <h3 id="authentication-authorization" data-translate="best_practices.security.authentication_authorization">Authentification & Autorisation</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.security.auth.strong_passwords_label">Mots de Passe Forts :</strong> <span data-translate="best_practices.security.auth.strong_passwords">Appliquez des politiques de mots de passe complexes</span></li>
+                                <li><strong data-translate="best_practices.security.auth.mfa_label">Authentification Multi-Facteurs :</strong> <span data-translate="best_practices.security.auth.mfa">Activez l'MFA pour tous les utilisateurs</span></li>
+                                <li><strong data-translate="best_practices.security.auth.rbac_label">Accès Basé sur les Rôles :</strong> <span data-translate="best_practices.security.auth.rbac">Implémentez l'accès au moindre privilège</span></li>
+                                <li><strong data-translate="best_practices.security.auth.session_label">Gestion de Session :</strong> <span data-translate="best_practices.security.auth.session">Configurez des délais d'expiration de session appropriés</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="data-protection" data-translate="best_practices.security.data_protection">Protection Données</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.security.data.encryption_label">Chiffrement :</strong> <span data-translate="best_practices.security.data.encryption">Activez le chiffrement au repos et en transit</span></li>
+                                <li><strong data-translate="best_practices.security.data.access_controls_label">Contrôles d'Accès :</strong> <span data-translate="best_practices.security.data.access_controls">Implémentez la liste blanche IP</span></li>
+                                <li><strong data-translate="best_practices.security.data.classification_label">Classification des Données :</strong> <span data-translate="best_practices.security.data.classification">Classifiez et protégez les données sensibles</span></li>
+                                <li><strong data-translate="best_practices.security.data.retention_label">Politiques de Rétention :</strong> <span data-translate="best_practices.security.data.retention">Implémentez des politiques de rétention des données</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="network-security" data-translate="best_practices.security.network_security">Sécurité Réseau</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.security.network.https_label">HTTPS Uniquement :</strong> <span data-translate="best_practices.security.network.https">Appliquez HTTPS pour toutes les communications</span></li>
+                                <li><strong data-translate="best_practices.security.network.firewall_label">Règles de Pare-feu :</strong> <span data-translate="best_practices.security.network.firewall">Configurez des règles de pare-feu restrictives</span></li>
+                                <li><strong data-translate="best_practices.security.network.vpn_label">Accès VPN :</strong> <span data-translate="best_practices.security.network.vpn">Utilisez VPN pour l'accès distant</span></li>
+                                <li><strong data-translate="best_practices.security.network.ddos_label">Protection DDoS :</strong> <span data-translate="best_practices.security.network.ddos">Implémentez la protection DDoS</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="api-integration-security" data-translate="best_practices.security.api_integration">API & Integration Security</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.security.api.docs_label">Disable API docs in production:</strong> <span data-translate="best_practices.security.api.docs">La documentation API (<code>/docs</code>, <code>/redoc</code>) est désactivée par défaut ; laissez <code>ENABLE_API_DOCS</code> vide ou à <code>false</code> en production</span></li>
+                                <li><strong data-translate="best_practices.security.api.cors_label">Scope CORS precisely:</strong> <span data-translate="best_practices.security.api.cors">Définissez <code>ALLOWED_ORIGINS</code> avec la liste exacte de vos domaines — n’utilisez jamais de caractères génériques en production</span></li>
+                                <li><strong data-translate="best_practices.security.api.widget_label">Widget domain control:</strong> <span data-translate="best_practices.security.api.widget">N’ajoutez à <code>WIDGET_DOMAINS</code> que des domaines de confiance ; retirez-les quand l’intégration n’est plus nécessaire</span></li>
+                                <li><strong data-translate="best_practices.security.api.connector_label">Connector least-privilege:</strong> <span data-translate="best_practices.security.api.connector">N’accordez aux connecteurs de flux que les autorisations minimales nécessaires ; désactivez les connecteurs inutilisés</span></li>
+                                <li><strong data-translate="best_practices.security.api.jwt_label">Rotate JWT secret periodically:</strong> <span data-translate="best_practices.security.api.jwt">Renouvelez <code>JWT_SECRET_KEY</code> selon votre calendrier de rotation des identifiants ; toutes les sessions actives sont alors invalidées</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="performance">
+                        <h2 id="performance-optimization" data-translate="best_practices.performance.title">Optimisation Performance</h2>
+                        <p data-translate="best_practices.performance.subtitle">Optimisez les performances système pour une meilleure expérience utilisateur.</p>
+
+                        <div class="integration-section">
+                            <h3 id="system-optimization" data-translate="best_practices.performance.system_optimization">Optimisation Système</h3>
+                            <div class="code-block">
+                                <pre><code># Performance tuning (.env)
+CELERY_CONCURRENCY=&lt;set by the installer from CPU and RAM&gt;
+VLLM_GPU_MEMORY_UTILIZATION=0.90
+VLLM_MAX_MODEL_LEN=&lt;context-length&gt;
+# Disable API documentation in production
+ENABLE_API_DOCS=false</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="database-optimization" data-translate="best_practices.performance.database_optimization">Optimisation Base de Données</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.performance.db.connection_pooling_label">Pool de Connexions :</strong> <span data-translate="best_practices.performance.db.connection_pooling">Configurez des tailles de pool appropriées</span></li>
+                                <li><strong data-translate="best_practices.performance.db.indexing_label">Indexation :</strong> <span data-translate="best_practices.performance.db.indexing">Créez des index de base de données appropriés</span></li>
+                                <li><strong data-translate="best_practices.performance.db.query_optimization_label">Optimisation des Requêtes :</strong> <span data-translate="best_practices.performance.db.query_optimization">Surveillez et optimisez les requêtes lentes</span></li>
+                                <li><strong data-translate="best_practices.performance.db.maintenance_label">Maintenance Régulière :</strong> <span data-translate="best_practices.performance.db.maintenance">Planifiez la maintenance de base de données</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="caching-strategy" data-translate="best_practices.performance.caching_strategy">Stratégie Cache</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.performance.cache.redis_config_label">Configuration Redis :</strong> <span data-translate="best_practices.performance.cache.redis_config">Optimisez les paramètres Redis</span></li>
+                                <li><strong data-translate="best_practices.performance.cache.policies_label">Politiques de Cache :</strong> <span data-translate="best_practices.performance.cache.policies">Implémentez un TTL de cache approprié</span></li>
+                                <li><strong data-translate="best_practices.performance.cache.warming_label">Préchauffage du Cache :</strong> <span data-translate="best_practices.performance.cache.warming">Préchargez les données fréquemment accédées</span></li>
+                                <li><strong data-translate="best_practices.performance.cache.monitoring_label">Surveillance du Cache :</strong> <span data-translate="best_practices.performance.cache.monitoring">Surveillez les taux de réussite du cache</span></li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="data-management">
+                        <h2 id="data-management-2" data-translate="best_practices.data_management.title">Gestion Données</h2>
+                        <p data-translate="best_practices.data_management.subtitle">Bonnes pratiques pour la gestion des documents et données.</p>
+
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <h3 id="document-organization" data-translate="best_practices.data_management.document_organization.title">Organisation Documents</h3>
+                                <ul>
+                                    <li data-translate="best_practices.data_management.doc_org.collection_names">Use meaningful collection names</li>
+                                    <li data-translate="best_practices.data_management.doc_org.document_tagging">Implement document tagging</li>
+                                    <li data-translate="best_practices.data_management.doc_org.folder_structures">Create logical folder structures</li>
+                                    <li data-translate="best_practices.data_management.doc_org.cleanup">Nettoyage régulier des anciens documents</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="data-quality" data-translate="best_practices.data_management.data_quality.title">Qualité Données</h3>
+                                <ul>
+                                    <li data-translate="best_practices.data_management.data_quality.validate_formats">Validez les formats de documents</li>
+                                    <li data-translate="best_practices.data_management.data_quality.check_ocr">Vérifiez la précision OCR</li>
+                                    <li data-translate="best_practices.data_management.data_quality.monitor_processing">Surveillez la qualité du traitement</li>
+                                    <li data-translate="best_practices.data_management.data_quality.quality_controls">Implémentez des contrôles de qualité</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="storage-management" data-translate="best_practices.data_management.storage_management.title">Gestion Stockage</h3>
+                                <ul>
+                                    <li data-translate="best_practices.data_management.storage.monitor_usage">Monitor storage usage</li>
+                                    <li data-translate="best_practices.data_management.storage.implement_compression">Implement compression</li>
+                                    <li data-translate="best_practices.data_management.storage.archive_old_data">Archive old data</li>
+                                    <li data-translate="best_practices.data_management.storage.plan_growth">Anticipez la croissance</li>
+                                </ul>
+                            </div>
+
+                            <div class="security-card">
+                                <h3 id="backup-recovery" data-translate="best_practices.data_management.backup_recovery.title">Sauvegarde & Récupération</h3>
+                                <ul>
+                                    <li data-translate="best_practices.data_management.backup.automated_backups">Automated daily backups</li>
+                                    <li data-translate="best_practices.data_management.backup.test_restore">Test restore procedures</li>
+                                    <li data-translate="best_practices.data_management.backup.offsite_storage">Offsite backup storage</li>
+                                    <li data-translate="best_practices.data_management.backup.disaster_recovery">Disaster recovery planning</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="monitoring">
+                        <h2 id="monitoring-maintenance" data-translate="best_practices.monitoring.title">Surveillance & Maintenance</h2>
+                        <p data-translate="best_practices.monitoring.subtitle">Implémentez des procédures complètes de surveillance et maintenance.</p>
+
+                        <div class="integration-section">
+                            <h3 id="system-monitoring" data-translate="best_practices.monitoring.system_monitoring">Surveillance Système</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.monitoring.system.health_checks_label">Contrôles de Santé :</strong> <span data-translate="best_practices.monitoring.system.health_checks">Implémentez des contrôles de santé automatisés</span></li>
+                                <li><strong data-translate="best_practices.monitoring.system.performance_metrics_label">Métriques de Performance :</strong> <span data-translate="best_practices.monitoring.system.performance_metrics">Surveillez l'utilisation CPU, mémoire et disque</span></li>
+                                <li><strong data-translate="best_practices.monitoring.system.error_tracking_label">Suivi des Erreurs :</strong> <span data-translate="best_practices.monitoring.system.error_tracking">Configurez la surveillance et l'alerte d'erreurs</span></li>
+                                <li><strong data-translate="best_practices.monitoring.system.log_analysis_label">Analyse des Logs :</strong> <span data-translate="best_practices.monitoring.system.log_analysis">Révision et analyse régulières des logs</span></li>
+                                <li><strong data-translate="best_practices.monitoring.system.worker_label">Worker monitoring:</strong> <span data-translate="best_practices.monitoring.system.worker">Surveillez le conteneur <code>raghim-worker</code> en plus des services principaux — les échecs de traitement des documents apparaissent ici en premier : <code>docker logs raghim-worker</code></span></li>
+                                <li><strong data-translate="best_practices.monitoring.system.connector_label">État des services connecteurs :</strong> <span data-translate="best_practices.monitoring.system.connector">Vérifiez périodiquement que tous les conteneurs des connecteurs fonctionnent ; leurs pannes font échouer sans message les appels d’outils des flux</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="user-activity-monitoring" data-translate="best_practices.monitoring.user_activity_monitoring">Surveillance Activité Utilisateur</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.monitoring.user.access_logs_label">Logs d'Accès :</strong> <span data-translate="best_practices.monitoring.user.access_logs">Surveillez les modèles d'accès utilisateur</span></li>
+                                <li><strong data-translate="best_practices.monitoring.user.usage_analytics_label">Analytiques d'Utilisation :</strong> <span data-translate="best_practices.monitoring.user.usage_analytics">Suivez les métriques d'utilisation du système</span></li>
+                                <li><strong data-translate="best_practices.monitoring.user.security_events_label">Événements de Sécurité :</strong> <span data-translate="best_practices.monitoring.user.security_events">Surveillez les incidents de sécurité</span></li>
+                                <li><strong data-translate="best_practices.monitoring.user.compliance_reporting_label">Rapports de Conformité :</strong> <span data-translate="best_practices.monitoring.user.compliance_reporting">Générez des rapports de conformité</span></li>
+                                <li data-translate="best_practices.monitoring.audit_trail">Piste d’audit : le propriétaire de l’organisation désigne des auditeurs, qui la consultent et l’exportent sous Administration</li>
+                            </ul>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="maintenance-schedule" data-translate="best_practices.monitoring.maintenance_schedule">Planning Maintenance</h3>
+                            <div class="code-block">
+                                <pre><code># Recommended maintenance schedule
+Daily:
+- Check system health
+- Review error logs
+- Monitor resource usage
+
+Weekly:
+- Update security patches
+- Review user access
+- Clean temporary files
+
+Monthly:
+- Full system backup
+- Performance review
+- Security audit
+- Update documentation
+
+Quarterly:
+- Disaster recovery test
+- Capacity planning review
+- Security assessment
+- Training updates</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="integration-section">
+                            <h3 id="alerting-configuration" data-translate="best_practices.monitoring.alerting_configuration">Configuration Alertes</h3>
+                            <ul>
+                                <li><strong data-translate="best_practices.monitoring.alerts.system_alerts_label">Alertes Système :</strong> <span data-translate="best_practices.monitoring.alerts.system_alerts">Seuils d'utilisation CPU, mémoire, disque</span></li>
+                                <li><strong data-translate="best_practices.monitoring.alerts.service_alerts_label">Alertes de Service :</strong> <span data-translate="best_practices.monitoring.alerts.service_alerts">Surveillance de disponibilité des services</span></li>
+                                <li><strong data-translate="best_practices.monitoring.alerts.security_alerts_label">Alertes de Sécurité :</strong> <span data-translate="best_practices.monitoring.alerts.security_alerts">Tentatives de connexion échouées, activité suspecte</span></li>
+                                <li><strong data-translate="best_practices.monitoring.alerts.performance_alerts_label">Alertes de Performance :</strong> <span data-translate="best_practices.monitoring.alerts.performance_alerts">Seuils de temps de réponse</span></li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    <div class="container"><nav class="page-nav" aria-label="Page navigation"><a class="page-nav-prev" href="configuration.html"><span data-translate="nav.previous">Précédent</span><strong data-translate="nav.configuration">Configuration</strong></a><a class="page-nav-next" href="troubleshooting.html"><span data-translate="nav.next">Suivant</span><strong data-translate="nav.troubleshooting">Dépannage</strong></a></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/assets/images/logo192.png" alt="Raghim AI Logo" class="footer-logo">
+                    <p data-translate="footer.brand">Raghim AI Enterprise Agent Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.documentation">Documentation</h4>
+                    <ul>
+                        <li><a href="what-is-raghim.html" data-translate="nav.what_is">Qu'est-ce que Raghim ?</a></li>
+                        <li><a href="api-quickstart.html" data-translate="nav.api_quickstart">Démarrage API</a></li>
+                        <li><a href="quick-start.html" data-translate="nav.quick_start">Démarrage rapide auto-hébergé</a></li>
+                        <li><a href="security-guide.html" data-translate="nav.security">Sécurité</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.support">Support</h4>
+                    <ul>
+                        <li data-translate="footer.support_links.contact">E-mail : contact@raghim.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/assets/js/script.js"></script>
+    <script src="/assets/js/search.js"></script>
+    <script src="/assets/js/simple-lang-switcher.js"></script>
+</body>
+</html>
+
+
+
+

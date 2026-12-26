@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Quickstart - Raghim AI</title>
+    <title data-translate="text.api_quickstart.t1">API Quickstart - Raghim AI</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="icon" type="image/x-icon" href="assets/images/favicon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logo192.png">
@@ -17,6 +17,12 @@
     <meta property="og:description" content="Log in, upload a document and ask a question with the Raghim API in three calls">
     <meta property="og:url" content="https://doc.raghim.com/api-quickstart.html">
     <meta property="og:image" content="https://doc.raghim.com/assets/images/logo512.png">
+    <!--build-->
+    <link rel="alternate" hreflang="en" href="https://doc.raghim.com/api-quickstart.html">
+    <link rel="alternate" hreflang="fr" href="https://doc.raghim.com/fr/api-quickstart.html">
+    <link rel="alternate" type="text/markdown" href="https://doc.raghim.com/api-quickstart.md">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "API Quickstart - Raghim AI", "headline": "API Quickstart - Raghim AI", "description": "Log in, upload a document and ask a question with the Raghim API in three calls", "inLanguage": "en", "url": "https://doc.raghim.com/api-quickstart.html", "publisher": {"@type": "Organization", "name": "Raghim", "url": "https://www.raghim.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Docs", "item": "https://doc.raghim.com/"}, {"@type": "ListItem", "position": 2, "name": "Build"}, {"@type": "ListItem", "position": 3, "name": "API Quickstart - Raghim AI", "item": "https://doc.raghim.com/api-quickstart.html"}]}}</script>
+    <!--/build-->
 </head>
 <body>
     <header class="header">
@@ -24,7 +30,7 @@
             <div class="nav-container">
                 <div class="nav-brand">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span class="brand-text" data-translate="nav.brand">Raghim AI Enterprise</span>
+                    <span data-translate="text.api_quickstart.t2" class="brand-text">raghim <small>docs</small></span>
                 </div>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link" data-translate="nav.home">Home</a>
@@ -71,34 +77,34 @@
     <main class="main-content">
         <div class="container">
             <div class="page-header">
-                <h1>API Quickstart</h1>
-                <p class="page-subtitle">Log in, upload, ask: three calls</p>
+                <h1 data-translate="text.api_quickstart.t3">API Quickstart</h1>
+                <p data-translate="text.api_quickstart.t4" class="page-subtitle">Log in, upload, ask: three calls</p>
             </div>
 
-            <div class="info-box"><strong>Replace</strong> <code>https://app.raghim.com</code> with your own host if you self-host. All calls below are authenticated as you and only see your own organization's data.</div>
+            <div data-translate="text.api_quickstart.t5" class="info-box"><strong>Replace</strong> <code>https://app.raghim.com</code> with your own host if you self-host. All calls below are authenticated as you and only see your own organization's data.</div>
 
-            <section class="integration-section"><h2>1. Log in</h2>
-            <p>Exchange your username and password for a token (form encoded, not JSON).</p>
+            <section class="integration-section"><h2 data-translate="text.api_quickstart.t6" id="1-log-in">1. Log in</h2>
+            <p data-translate="text.api_quickstart.t7">Exchange your username and password for a token (form encoded, not JSON).</p>
             <div class="code-block"><pre><code>curl -X POST https://app.raghim.com/api/token \
   -d "username=you@example.com" -d "password=YOUR_PASSWORD"
 # {"access_token": "eyJ...", "token_type": "bearer"}</code></pre></div>
-            <p>Accounts with 2FA enabled receive a challenge response instead and need the extra verification step first. For long-lived automation use an <a href="mcp-setup.html">access token</a> with the MCP endpoint rather than storing a password.</p></section>
+            <p data-translate="text.api_quickstart.t8">Accounts with 2FA enabled receive a challenge response instead and need the extra verification step first. For long-lived automation use an <a href="mcp-setup.html">access token</a> with the MCP endpoint rather than storing a password.</p></section>
 
-            <section class="integration-section"><h2>2. Upload a document</h2>
+            <section class="integration-section"><h2 data-translate="text.api_quickstart.t9" id="2-upload-a-document">2. Upload a document</h2>
             <div class="code-block"><pre><code>curl -X POST https://app.raghim.com/api/documents/upload/background \
   -H "Authorization: Bearer $TOKEN" \
   -F "files=@handbook.pdf" \
   -F "collection_name=my-docs"</code></pre></div>
-            <p>Processing runs in the background (chunking, embedding). Wait until the document shows as processed in the app before asking questions about it.</p></section>
+            <p data-translate="text.api_quickstart.t10">Processing runs in the background (chunking, embedding). Wait until the document shows as processed in the app before asking questions about it.</p></section>
 
-            <section class="integration-section"><h2>3. Ask a question</h2>
+            <section class="integration-section"><h2 data-translate="text.api_quickstart.t11" id="3-ask-a-question">3. Ask a question</h2>
             <div class="code-block"><pre><code>curl -X POST https://app.raghim.com/api/chat/agentic \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"message": "What is our refund policy?", "collections": ["my-docs"]}'
 # {"response": "...", "sources": [...]}</code></pre></div>
-            <p>The answer comes back in <code>response</code>, with the passages it used in <code>sources</code>.</p></section>
+            <p data-translate="text.api_quickstart.t12">The answer comes back in <code>response</code>, with the passages it used in <code>sources</code>.</p></section>
 
-            <div class="info-box"><strong>Using Claude, Cursor or another AI client?</strong> Skip the raw API and connect through MCP: <a href="mcp-setup.html">MCP setup</a>.</div>
+            <div data-translate="text.api_quickstart.t13" class="info-box"><strong>Using Claude, Cursor or another AI client?</strong> Skip the raw API and connect through MCP: <a href="mcp-setup.html">MCP setup</a>.</div>
 
         </div>
     <div class="container"><nav class="page-nav" aria-label="Page navigation"><span></span><a class="page-nav-next" href="mcp-setup.html"><span data-translate="nav.next">Next</span><strong data-translate="nav.mcp">MCP Setup</strong></a></nav></div>

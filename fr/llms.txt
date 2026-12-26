@@ -1,0 +1,29 @@
+# Documentation Raghim
+
+> Raghim répond aux questions sur vos documents et exécute des flux d’agents, hébergé ou sur vos serveurs.
+
+## Utiliser Raghim
+
+- [Qu’est-ce que Raghim ?](https://doc.raghim.com/fr/what-is-raghim.md)
+- [Utiliser l’application](https://doc.raghim.com/fr/using-raghim.md)
+- [Votre premier flux](https://doc.raghim.com/fr/first-flow.md)
+
+## Développer
+
+- [Démarrage rapide de l’API](https://doc.raghim.com/fr/api-quickstart.md)
+- [Configuration MCP](https://doc.raghim.com/fr/mcp-setup.md)
+- [Guide d'Intégration](https://doc.raghim.com/fr/integration-guide.md)
+- [Exemples d'Intégration](https://doc.raghim.com/fr/examples.md)
+- [Référence API](https://doc.raghim.com/fr/api-reference.md)
+
+## Auto-hébergement
+
+- [Démarrage rapide auto-hébergé](https://doc.raghim.com/fr/quick-start.md)
+- [Guide de Déploiement](https://doc.raghim.com/fr/deployment-guide.md)
+- [Guide de Configuration](https://doc.raghim.com/fr/configuration.md)
+- [Bonnes Pratiques](https://doc.raghim.com/fr/best-practices.md)
+- [Guide de Dépannage](https://doc.raghim.com/fr/troubleshooting.md)
+
+## Sécurité
+
+- [Guide de Sécurité](https://doc.raghim.com/fr/security-guide.md)
