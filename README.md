@@ -207,5 +207,5 @@ This documentation is part of the Raghim AI Enterprise Agent Platform, © 2026 R
 
 ---
 
-**Raghim AI Enterprise Agent Platform v2.0.0**  
+**Raghim AI Enterprise Agent Platform v2.0.1**  
 *Professional AI-powered document processing and knowledge management platform*

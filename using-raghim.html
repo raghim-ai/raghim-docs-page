@@ -78,23 +78,23 @@
             <div class="info-box">This guide uses the hosted app at <a href="https://app.raghim.com">app.raghim.com</a>. A self-hosted install has the same screens at your own address. Screen labels may differ slightly between versions.</div>
 
             <section class="integration-section"><h2>1. Upload your documents</h2>
-            <p>Sign in and open the <strong>Upload</strong> tab on the dashboard. Add your files and, if you like, type a collection name to group them. Without a name, Raghim creates a collection for you. Processing (reading, splitting and indexing the text) happens in the background, so a large file can take a few minutes before it is searchable. Scanned documents are read with OCR.</p></section>
+            <p>Sign in, open <strong>Documents</strong> in the top bar and click <strong>Add documents</strong>. Add your files and, if you like, type a collection name to group them. Without a name, Raghim creates a collection for you. Processing happens in the background, so a large file can take a few minutes before it is searchable. Scanned documents are read with OCR.</p></section>
 
             <section class="integration-section"><h2>2. Manage collections</h2>
-            <p>Open <strong>Collections</strong> to see everything you have uploaded. From there you can search collections, share one to your team, or delete one. Deleting a collection removes its documents permanently.</p>
+            <p>The <strong>Documents</strong> page lists everything you have uploaded. From there you can search collections, share one with your team or organisation, or delete one. Deleting a collection removes its documents permanently.</p>
             <p>If you upload a file directly inside the chat, it becomes a temporary collection under <strong>Chat uploads</strong>. Use <strong>Keep as collection</strong> to make it permanent, otherwise it expires.</p></section>
 
-            <section class="integration-section"><h2>3. Chat with your agent</h2>
-            <p>Open <strong>Chat</strong>. Under <strong>Collection Selection</strong>, choose which collections the agent may use, then type your question and press Enter (Shift+Enter for a new line). Ask in English or French.</p>
+            <section class="integration-section"><h2>3. Ask your documents</h2>
+            <p>Open <strong>Discussions</strong>, then <strong>Ask your documents</strong>. Type your question and press Enter (Shift+Enter for a new line). Ask in English or French. To limit the answer to certain documents, open the chat <strong>Settings</strong> and pick them under <strong>Collection filter</strong>; left empty, all your collections are searched.</p>
             <ul>
-              <li>Answers cite the passages they came from, so you can check them.</li>
-              <li>To mix documents with database data, choose up to 3 tables under <strong>SQL Table Selection</strong>.</li>
-              <li>You can speak your question with the voice button, and export an answer as a PDF.</li>
-              <li>If you have a deployed <a href="first-flow.html">flow</a> set as active, the agent runs that flow instead of the default pipeline.</li>
+              <li>Sources are shown with each answer, so you can check them.</li>
+              <li>Recent discussions are listed so you can reopen them. Sources are not shown again on a reopened discussion.</li>
+              <li>You can speak your question with the voice button.</li>
+              <li>To run a <a href="first-flow.html">flow</a> from the chat, choose it under <strong>Active flow</strong> in the chat settings. It must be switched on first.</li>
             </ul></section>
 
             <section class="integration-section"><h2>4. Put a chat widget on your website</h2>
-            <p>Open <strong>Widget Manager</strong> and click <strong>Create Widget</strong>, picking the collections it should answer from. Then click <strong>Get Code</strong> and paste the snippet into your site.</p>
+            <p>Open <strong>Connections</strong>, then <strong>Website chat</strong>, and click <strong>Create Widget</strong>, picking the collections it should answer from. Then click <strong>Get Code</strong> and paste the snippet into your site.</p>
             <p>A widget only loads on approved domains. On the hosted app, use <strong>Get Code</strong> then <strong>Request Domain Whitelisting</strong>. On a self-hosted install, your administrator adds domains to the <code>WIDGET_DOMAINS</code> setting.</p></section>
 
             <section class="integration-section"><h2>Tips</h2>
@@ -134,7 +134,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

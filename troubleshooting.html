@@ -105,7 +105,7 @@
                                         <li>Check if containers are running: <code>docker ps</code></li>
                                         <li>Verify firewall settings (ports 80, 443)</li>
                                         <li>Use external IP for VM deployments</li>
-                                        <li>Test from server: <code>curl https://&lt;app-domain&gt;</code></li>
+                                        <li data-translate="troubleshooting.r201.curl">Test from server: <code>curl -k https://&lt;app-domain&gt;/api/health</code></li>
                                         <li>Check Docker binding: ensure containers bind to 0.0.0.0</li>
                                     </ul>
                                 </div>
@@ -143,18 +143,15 @@
                             </div>
 
                             <div class="issue-card" id="connector-issues">
-                                <h3>Workflow Connector Service Unavailable</h3>
-                                <p><strong>Symptoms:</strong> Agent flows using external connectors fail, time out, or return connector errors</p>
-                                <div class="solution">
-                                    <h4>Solutions:</h4>
-                                    <ul>
-                                        <li>Verify all connector services are running: <code>docker compose ps</code></li>
-                                        <li>Review connector service logs: <code>docker compose logs --tail=100</code></li>
-                                        <li>Check connector configuration in Admin → Integrations</li>
-                                        <li>Verify network connectivity between backend and connector containers</li>
-                                        <li>Restart connector services if needed: <code>docker compose restart</code></li>
-                                        <li>Confirm the backend can reach connector endpoints via internal Docker DNS</li>
-                                    </ul>
+<h3 data-translate="troubleshooting.r201.connectors.title">Connector Failures</h3>
+<p><span data-translate="troubleshooting.r201.connectors.symptoms">Symptoms: flows using external connectors fail, time out or return errors</span></p>
+<div class="solution">
+<h4 data-translate="troubleshooting.solutions">Solutions:</h4>
+<ul>
+<li data-translate="troubleshooting.r201.connectors.logs">Check the logs: <code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=100 backend worker</code></li>
+<li data-translate="troubleshooting.r201.connectors.egress">Set <code>EGRESS_NETWORK=true</code> in .env and re-run <code>./install.sh</code>, so the application has a route out</li>
+<li data-translate="troubleshooting.r201.connectors.admin">Check that an organisation admin has turned the connector on in Security settings</li>
+</ul>
                                 </div>
                             </div>
                         </div>
@@ -170,7 +167,7 @@
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Check the vLLM container is running and uses the GPU: <code>docker compose ps</code></li>
+                                        <li data-translate="troubleshooting.r201.vllm_ps">Check the vLLM container is running: <code>docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps</code></li>
                                         <li>Check GPU availability: <code>nvidia-smi</code></li>
                                         <li>Reduce model size or use quantized models</li>
                                         <li>Lower <code>VLLM_MAX_MODEL_LEN</code> if long contexts are not needed</li>
@@ -186,9 +183,8 @@
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
                                         <li>Lower <code>CELERY_CONCURRENCY</code>: each document worker process loads its own copy of the embedding model (about 2.5 GB)</li>
-                                        <li>Use smaller models (3B instead of 7B)</li>
+                                        <li data-translate="troubleshooting.r201.smaller">Use a smaller <code>VLLM_MODEL</code></li>
                                         <li>Increase system RAM</li>
-                                        <li>Enable memory cleanup: <code>./scripts/health_check.sh</code></li>
                                     </ul>
                                 </div>
                             </div>
@@ -221,9 +217,9 @@
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
                                         <li>Check Docker version: <code>docker --version</code></li>
-                                        <li>Verify Docker Compose version: <code>docker-compose --version</code></li>
+                                        <li data-translate="troubleshooting.r201.cver">Verify Docker Compose version: <code>docker compose version</code></li>
                                         <li>Check available disk space</li>
-                                        <li>Review container logs: <code>docker-compose logs</code></li>
+                                        <li data-translate="troubleshooting.r201.clogs">Review container logs: <code>docker compose -f docker-compose/docker-compose.yml --env-file .env logs</code></li>
                                         <li>Check port conflicts</li>
                                     </ul>
                                 </div>
@@ -235,9 +231,9 @@
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Verify outbound internet access from the host</li>
+                                        <li data-translate="troubleshooting.r201.hub">Verify the host can reach Docker Hub (needed at install and upgrade, not at runtime)</li>
                                         <li>Check available disk space</li>
-                                        <li>Re-run <code>docker compose pull</code> manually</li>
+                                        <li data-translate="troubleshooting.r201.pull">Re-run <code>docker compose -f docker-compose/docker-compose.yml --env-file .env pull</code></li>
                                         <li>Check Docker daemon status</li>
                                         <li>Restart Docker service if needed</li>
                                     </ul>
@@ -334,6 +330,18 @@
                         
                         <div class="troubleshooting-grid">
                             <div class="issue-card">
+<h3 data-translate="troubleshooting.r201.vllm.title">Model Server Keeps Restarting</h3>
+<p><span data-translate="troubleshooting.r201.vllm.symptoms">Symptoms: the raghim-vllm container restarts and the backend never becomes healthy</span></p>
+<div class="solution">
+<h4 data-translate="troubleshooting.solutions">Solutions:</h4>
+<ul>
+<li data-translate="troubleshooting.r201.vllm.logs">Read the log: <code>docker logs raghim-vllm --tail 50</code></li>
+<li data-translate="troubleshooting.r201.vllm.weights">Model not found: load the weights of <code>VLLM_MODEL</code> into the <code>vllm_models</code> volume (see the Deployment Guide)</li>
+</ul>
+</div>
+</div>
+
+                            <div class="issue-card">
                                 <h3 data-translate="troubleshooting.gpu_issues.gpu_not_detected">GPU Not Detected</h3>
                                 <p data-translate="troubleshooting.gpu_issues.gpu_not_detected_symptoms"><strong>Symptoms:</strong> System falls back to CPU processing</p>
                                 <div class="solution">
@@ -343,7 +351,7 @@
                                         <li>Check GPU availability: <code>nvidia-smi</code></li>
                                         <li>Verify CUDA installation</li>
                                         <li>Check <code>VLLM_BASE_URL</code> in .env</li>
-                                        <li>Check Docker GPU support: <code>docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi</code></li>
+                                        <li data-translate="troubleshooting.r201.cuda">Check Docker GPU support: <code>docker run --rm --gpus all nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi</code></li>
                                     </ul>
                                 </div>
                             </div>
@@ -368,7 +376,7 @@
                                 <div class="solution">
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
-                                        <li>Verify the GPU profile is running: <code>docker compose --profile gpu ps</code></li>
+                                        <li data-translate="troubleshooting.r201.gpups">Verify the GPU profile is running: <code>docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps</code></li>
                                         <li>Check NVIDIA Docker runtime is installed and detected</li>
                                         <li>Check firewall settings</li>
                                         <li>Verify <code>VLLM_BASE_URL</code> in <code>.env</code> points at the vLLM service</li>
@@ -404,10 +412,10 @@
                                     <h4 data-translate="troubleshooting.solutions">Solutions:</h4>
                                     <ul>
                                         <li>Check JWT expiration settings</li>
-                                        <li>Refresh token or re-login</li>
+                                        <li data-translate="troubleshooting.r201.relogin">Sign in again (sessions are not refreshed)</li>
                                         <li>Verify system clock synchronization</li>
                                         <li>Check JWT secret key consistency</li>
-                                        <li>Review token refresh logic</li>
+                                        <li data-translate="troubleshooting.r201.timeout">Check the organisation’s session timeout</li>
                                     </ul>
                                 </div>
                             </div>
@@ -433,7 +441,7 @@
                                 <div class="solution">
                                     <h4>Solutions:</h4>
                                     <ul>
-                                        <li>Verify <code>SSO_ENABLED=true</code> is set in .env</li>
+                                        <li data-translate="troubleshooting.r201.sso">Verify <code>SSO_ENABLED=true</code> in .env, and that the user’s email domain is in <code>SSO_ALLOWED_EMAIL_DOMAINS</code> (leaving it empty admits every account at your identity provider)</li>
                                         <li>Check <code>SSO_OIDC_DISCOVERY_URL</code> is reachable from inside the backend container</li>
                                         <li>Confirm <code>SSO_CLIENT_ID</code> and <code>SSO_CLIENT_SECRET</code> match your identity provider settings</li>
                                         <li>Ensure the redirect URI registered in your IdP matches the platform's SSO callback route</li>
@@ -448,10 +456,6 @@
                     <section id="diagnostic-tools">
                         <h2 data-translate="troubleshooting.diagnostic_tools.title">Diagnostic Tools</h2>
                         <p data-translate="troubleshooting.diagnostic_tools.subtitle">Use these built-in tools to diagnose and resolve issues:</p>
-                        <div class="info-box" style="margin-top:1rem;">
-                            <strong>Note:</strong> Advanced diagnostic scripts (<code>quick_health_check.sh</code>, <code>database_diagnostic.sh</code>, <code>comprehensive_diagnostic.sh</code>) are included in supported distribution packages. If not present in your package, use the Docker logging and health check commands shown in each section above.
-                        </div>
-
                         <div class="verification-steps">
                             <div class="verification-step">
                                 <h3 data-translate="troubleshooting.diagnostic_tools.health_check_script">Health Check Script</h3>
@@ -463,32 +467,25 @@
                             </div>
 
                             <div class="verification-step">
-                                <h3 data-translate="troubleshooting.diagnostic_tools.quick_health_check">Quick Health Check</h3>
-                                <div class="code-block">
-                                    <pre><code># Quick system status
-./scripts/quick_health_check.sh</code></pre>
-                                </div>
-                                <p data-translate="troubleshooting.diagnostic_tools.quick_health_check_desc">Fast check of critical services and endpoints.</p>
-                            </div>
-
-                            <div class="verification-step">
-                                <h3 data-translate="troubleshooting.diagnostic_tools.database_diagnostic">Database Diagnostic</h3>
-                                <div class="code-block">
-                                    <pre><code># Database-specific diagnostics
-./scripts/database_diagnostic.sh</code></pre>
-                                </div>
-                                <p data-translate="troubleshooting.diagnostic_tools.database_diagnostic_desc">Comprehensive database health and performance check.</p>
-                            </div>
-
-                            <div class="verification-step">
-                                <h3 data-translate="troubleshooting.diagnostic_tools.comprehensive_diagnostic">Comprehensive Diagnostic</h3>
-                                <div class="code-block">
-                                    <pre><code># Full system diagnostic
-./scripts/comprehensive_diagnostic.sh</code></pre>
-                                </div>
-                                <p data-translate="troubleshooting.diagnostic_tools.comprehensive_diagnostic_desc">Enterprise system analysis including logs, resources, and configuration.</p>
-                            </div>
-                        </div>
+<h3 data-translate="troubleshooting.r201.tools.backup">Manual Backup</h3>
+<div class="code-block">
+<pre><code>./scripts/backup_now.sh</code></pre>
+</div>
+</div>
+<div class="verification-step">
+<h3 data-translate="troubleshooting.r201.tools.export">Export a Backup</h3>
+<div class="code-block">
+<pre><code>./scripts/export_backup.sh --list
+./scripts/export_backup.sh &lt;destination-folder&gt;</code></pre>
+</div>
+</div>
+<div class="verification-step">
+<h3 data-translate="troubleshooting.r201.tools.logs">Service Logs</h3>
+<div class="code-block">
+<pre><code>./scripts/logs.sh backend --errors</code></pre>
+</div>
+</div>
+</div>
 
                         <div class="info-box">
                             <strong data-translate="troubleshooting.diagnostic_tools.tip_label">Tip:</strong> <span data-translate="troubleshooting.diagnostic_tools.tip_text">Run diagnostic tools regularly to identify potential issues before they become problems. All tools provide detailed output and recommendations for resolution.</span>
@@ -564,7 +561,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

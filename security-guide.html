@@ -76,7 +76,7 @@
             </div>
 
             <div class="info-box" style="margin-top:1.5rem;">
-                            <strong>Security Flow:</strong> Identity controls -> Data protections -> Network controls -> Audit/retention -> Compliance evidence review.
+                            <strong>Security Flow:</strong> Identity controls -> Data protections -> Network controls -> Audit/retention -> Audit review.
                         </div>
 
             <div class="content-grid">
@@ -91,7 +91,7 @@
                         <li><a href="#architecture" data-translate="security_guide.toc.architecture">Security Architecture</a></li>
                         <li><a href="#advanced-security" data-translate="security_guide.toc.advanced_security">Advanced Security</a></li>
                         <li><a href="#compliance" data-translate="security_guide.toc.compliance">Compliance & Standards</a></li>
-                        <li><a href="#security-certifications" data-translate="security_guide.toc.security_certifications">Security Testing</a></li>
+                        <li><a href="#security-certifications" data-translate="security_guide.toc.security_certifications">Keeping Secure</a></li>
                     </ul>
                 </nav>
 
@@ -105,9 +105,8 @@
                                 <h3 data-translate="security_guide.authentication.jwt.title">JWT Token Authentication</h3>
                                 <ul>
                                     <li data-translate="security_guide.authentication.jwt.items.secure">Secure token-based authentication</li>
-                                    <li data-translate="security_guide.authentication.jwt.items.expiration">Configurable token expiration</li>
-                                    <li data-translate="security_guide.authentication.jwt.items.refresh">Refresh token support</li>
-                                    <li data-translate="security_guide.authentication.jwt.items.revocation">Token revocation capabilities</li>
+                                    <li data-translate="security_guide.authentication.jwt.items.expiration">Sessions last 60 minutes by default; each organisation can set its own timeout</li>
+                                    <li data-translate="security_guide.authentication.jwt.items.revocation">Signing out revokes the token</li>
                                 </ul>
                             </div>
 
@@ -117,7 +116,7 @@
                                 <ul>
                                     <li data-translate="security_guide.authentication.mfa.items.totp">TOTP-based MFA support</li>
                                     <li data-translate="security_guide.authentication.mfa.items.email">Backup recovery codes</li>
-                                    <li>Additional MFA methods available on the product roadmap</li>
+                                    <li data-translate="security_guide.authentication.mfa.items.require">Organisations can require MFA</li>
                                 </ul>
                             </div>
 
@@ -135,7 +134,6 @@
                                 <ul>
                                     <li data-translate="security_guide.authentication.session.items.secure_handling">Secure session handling</li>
                                     <li data-translate="security_guide.authentication.session.items.timeout">Automatic session timeout</li>
-                                    <li data-translate="security_guide.authentication.session.items.concurrent">Concurrent session limits</li>
                                     <li data-translate="security_guide.authentication.session.items.invalidation">Session invalidation</li>
                                 </ul>
                             </div>
@@ -147,53 +145,37 @@
                         <p data-translate="security_guide.authorization.subtitle">Role-based access control and permission management.</p>
 
                         <div class="integration-section">
-                            <h3 data-translate="security_guide.authorization.rbac.title">Role-Based Access Control (RBAC)</h3>
-                            <div class="code-block">
-                                <pre><code># User roles
-- Admin: Full system access
-- Manager: Organization management
-- User: Standard user access
-- Viewer: Read-only access
-
-# Resource permissions
-- documents:read, write, delete
-- users:read, write, delete
-- analytics:read
-- settings:read, write</code></pre>
-                            </div>
-                        </div>
-
-                        <div class="integration-section">
-                            <h3 data-translate="security_guide.authorization.org_perms.title">Organization-Level Permissions</h3>
-                            <ul>
-                                <li data-translate="security_guide.authorization.org_perms.admin"><strong>Organization Admin:</strong> Full organization control</li>
-                                <li data-translate="security_guide.authorization.org_perms.manager"><strong>Department Manager:</strong> Department-level access</li>
-                                <li data-translate="security_guide.authorization.org_perms.lead"><strong>Team Lead:</strong> Team management</li>
-                                <li data-translate="security_guide.authorization.org_perms.member"><strong>Member:</strong> Basic user access</li>
-                            </ul>
-                        </div>
+<h3 data-translate="security_guide.authorization.roles.title">Organisation Roles</h3>
+<ul>
+<li data-translate="security_guide.authorization.roles.owner"><strong>Owner:</strong> organisation, members and billing; chooses the Auditors</li>
+<li data-translate="security_guide.authorization.roles.admin"><strong>Admin:</strong> members, widgets, collections and support dashboard</li>
+<li data-translate="security_guide.authorization.roles.member"><strong>Member:</strong> works with document collections</li>
+<li data-translate="security_guide.authorization.roles.widget"><strong>Widget creator:</strong> manages chat widgets</li>
+<li data-translate="security_guide.authorization.roles.viewer"><strong>Viewer:</strong> no management permissions</li>
+<li data-translate="security_guide.authorization.roles.auditor"><strong>Auditor:</strong> a separate permission, granted only by the owner, to read and export the organisation’s audit log and archived staff chats. A role alone, including admin, does not give this access.</li>
+</ul>
+</div>
                     </section>
 
                     <section id="encryption">
                         <h2 data-translate="security_guide.encryption.title">Data Encryption</h2>
-                        <p data-translate="security_guide.encryption.subtitle">Comprehensive encryption for data protection at rest and in transit.</p>
+                        <p data-translate="security_guide.encryption.subtitle">How credentials and traffic are protected, and what you should protect yourself.</p>
 
                         <div class="security-grid">
                             <div class="security-card">
                                 <h3 data-translate="security_guide.encryption.rest.title">Data at Rest</h3>
                                 <ul>
                                     <li data-translate="security_guide.encryption.rest.items.aes">Encrypted storage of sensitive credentials and secrets</li>
-                                    <li data-translate="security_guide.encryption.rest.items.storage">No plaintext secrets at rest</li>
-                                    <li data-translate="security_guide.encryption.rest.items.keymgmt">Secure key management</li>
-                                    <li data-translate="security_guide.encryption.rest.items.hsm">Dedicated encryption keys per secret category</li>
+                                    <li data-translate="security_guide.encryption.rest.items.storage">Server secrets are kept in plain text in .env and secrets/: restrict access to them</li>
+                                    <li data-translate="security_guide.encryption.rest.items.keymgmt">Documents and the database are not encrypted by the application: use disk encryption</li>
                                 </ul>
                             </div>
 
                             <div class="security-card">
                                 <h3 data-translate="security_guide.encryption.transit.title">Data in Transit</h3>
                                 <ul>
-                                    <li data-translate="security_guide.encryption.transit.items.tls">TLS 1.3 encryption</li>
-                                    <li data-translate="security_guide.encryption.transit.items.https">HTTPS enforcement</li>
+                                    <li data-translate="security_guide.encryption.transit.items.tls">TLS through the built-in reverse proxy (TLS_MODE: internal, custom or auto)</li>
+                                    <li data-translate="security_guide.encryption.transit.items.https">TLS_MODE=off serves plain HTTP: use it only behind your own TLS terminator</li>
                                     <li data-translate="security_guide.encryption.transit.items.api">Secure API communication</li>
                                 </ul>
                             </div>
@@ -230,15 +212,14 @@
 - Allow HTTPS (443) from trusted networks
 - Allow SSH (22) from admin IPs only
 - Block all other incoming traffic
-- Enable DDoS protection</code></pre>
+- Put DDoS protection in front of internet-facing installs</code></pre>
                             </div>
                         </div>
 
                         <div class="integration-section">
                             <h3 data-translate="security_guide.network.ip_controls.title">IP Access Controls</h3>
                             <ul>
-                                <li data-translate="security_guide.network.ip_controls.whitelist"><strong>IP Whitelisting:</strong> Restrict access to specific IP ranges</li>
-                                <li data-translate="security_guide.network.ip_controls.rate"><strong>Rate Limiting:</strong> Prevent abuse and DDoS attacks</li>
+                                <li data-translate="security_guide.network.ip_controls.rate"><strong>Rate Limiting:</strong> limits sign-in attempts and widget requests to curb abuse</li>
                                 <li data-translate="security_guide.network.ip_controls.widget"><strong>Widget Domain Restrictions:</strong> Restrict embeddable widgets to approved domains</li>
                             </ul>
                         </div>
@@ -257,49 +238,35 @@ Access-Control-Max-Age: 86400</code></pre>
 
                     <section id="audit-logging">
                         <h2 data-translate="security_guide.audit.title">Audit Logging</h2>
-                        <p data-translate="security_guide.audit.subtitle">Comprehensive logging and monitoring for security compliance.</p>
+                        <p data-translate="security_guide.audit.subtitle">A signed audit trail you can verify.</p>
 
                         <div class="security-grid">
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.audit.security_events.title">Security Events</h3>
-                                <ul>
-                                    <li data-translate="security_guide.audit.security_events.items.logins">Login attempts and failures</li>
-                                    <li data-translate="security_guide.audit.security_events.items.permissions">Permission changes</li>
-                                    <li data-translate="security_guide.audit.security_events.items.data_access">Data access events</li>
-                                    <li data-translate="security_guide.audit.security_events.items.config">System configuration changes</li>
-                                </ul>
-                            </div>
-
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.audit.user_activity.title">User Activity</h3>
-                                <ul>
-                                    <li data-translate="security_guide.audit.user_activity.items.docs">Document uploads and downloads</li>
-                                    <li data-translate="security_guide.audit.user_activity.items.search">Query and search activities</li>
-                                    <li data-translate="security_guide.audit.user_activity.items.management">User management actions</li>
-                                    <li data-translate="security_guide.audit.user_activity.items.api">API usage patterns</li>
-                                </ul>
-                            </div>
-
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.audit.system_events.title">System Events</h3>
-                                <ul>
-                                    <li data-translate="security_guide.audit.system_events.items.lifecycle">System startup and shutdown</li>
-                                    <li data-translate="security_guide.audit.system_events.items.errors">Error and exception logs</li>
-                                    <li data-translate="security_guide.audit.system_events.items.metrics">Performance metrics</li>
-                                    <li data-translate="security_guide.audit.system_events.items.resources">Resource utilization</li>
-                                </ul>
-                            </div>
-
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.audit.compliance.title">Compliance Reporting</h3>
-                                <ul>
-                                    <li data-translate="security_guide.audit.compliance.items.reports">Automated compliance reports</li>
-                                    <li data-translate="security_guide.audit.compliance.items.retention">Data retention tracking</li>
-                                    <li data-translate="security_guide.audit.compliance.items.trails">Access audit trails</li>
-                                    <li data-translate="security_guide.audit.compliance.items.regulatory">Regulatory compliance</li>
-                                </ul>
-                            </div>
-                        </div>
+<div class="security-card">
+<h3 data-translate="security_guide.audit.trail.integrity.title">Integrity</h3>
+<ul>
+<li data-translate="security_guide.audit.trail.integrity.chain">Entries are signed with AUDIT_HMAC_KEY and chained</li>
+<li data-translate="security_guide.audit.trail.integrity.verify">The chain is verified every day</li>
+<li data-translate="security_guide.audit.trail.integrity.copy">Optional second copy outside the server, asked at install</li>
+<li data-translate="security_guide.audit.trail.integrity.siem">Events can be sent to your SIEM by webhook (Admin > System settings)</li>
+</ul>
+</div>
+<div class="security-card">
+<h3 data-translate="security_guide.audit.trail.content.title">What Is Recorded</h3>
+<ul>
+<li data-translate="security_guide.audit.trail.content.events">Sign-ins, permission and configuration changes, data access and tool calls</li>
+<li data-translate="security_guide.audit.trail.content.refs">Chat entries hold references (documents, model, fingerprints), not the message text</li>
+<li data-translate="security_guide.audit.trail.content.mask">Sensitive values are masked in logs and decision records</li>
+</ul>
+</div>
+<div class="security-card">
+<h3 data-translate="security_guide.audit.trail.access.title">Access and Retention</h3>
+<ul>
+<li data-translate="security_guide.audit.trail.access.auditor">The organisation’s log export and archived staff chats require the Auditor permission</li>
+<li data-translate="security_guide.audit.trail.access.chats">Staff chats are archived for 7 years by default (adjustable)</li>
+<li data-translate="security_guide.audit.trail.access.logs">Compliance and data-access log entries are kept 7 years, security events 1 year, system events 90 days</li>
+</ul>
+</div>
+</div>
                     </section>
 
                     <section id="architecture">
@@ -312,9 +279,9 @@ Access-Control-Max-Age: 86400</code></pre>
                                     <h4 data-translate="security_guide.architecture.layers.external.title">External Access Layer</h4>
                                     <div class="arch-content">
                                         <div class="arch-left">
-                                            <p data-translate="security_guide.architecture.layers.external.items.tls">• HTTPS/TLS 1.3 Encryption</p>
-                                            <p data-translate="security_guide.architecture.layers.external.items.ip">• IP Whitelisting & Rate Limiting</p>
-                                            <p data-translate="security_guide.architecture.layers.external.items.ddos">• DDoS Protection & Firewall</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.tls">• HTTPS/TLS Encryption</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.ip">• Rate Limiting</p>
+                                            <p data-translate="security_guide.architecture.layers.external.items.ddos">• Firewall (your infrastructure)</p>
                                         </div>
                                         <div class="arch-right">
                                             <p data-translate="security_guide.architecture.layers.external.items.cors">• CORS Configuration</p>
@@ -352,7 +319,7 @@ Access-Control-Max-Age: 86400</code></pre>
                                         <div class="arch-right">
                                             <p data-translate="security_guide.architecture.layers.app.items.client_encryption">• Encrypted Credential Storage</p>
                                             <p data-translate="security_guide.architecture.layers.app.items.zero_knowledge">• Prompt Injection Protection</p>
-                                            <p data-translate="security_guide.architecture.layers.app.items.pii">• PII Detection & Anonymization</p>
+                                            <p data-translate="security_guide.architecture.layers.app.items.pii">• PII Detection & Masking</p>
                                             <p data-translate="security_guide.architecture.layers.app.items.banking">• Banking Document Processing</p>
                                         </div>
                                     </div>
@@ -368,18 +335,18 @@ Access-Control-Max-Age: 86400</code></pre>
                                             <p data-translate="security_guide.architecture.layers.data.items.backup">• Automated Backup & Recovery</p>
                                         </div>
                                         <div class="arch-right">
-                                            <p data-translate="security_guide.architecture.layers.data.items.audit">• Audit Logging & Compliance</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.audit">• Signed Audit Logging</p>
                                             <p data-translate="security_guide.architecture.layers.data.items.retention">• Data Retention Policies</p>
-                                            <p data-translate="security_guide.architecture.layers.data.items.regulatory">• Regulatory Compliance (GDPR, HIPAA)</p>
+                                            <p data-translate="security_guide.architecture.layers.data.items.regulatory">• Controls Supporting Compliance Work</p>
                                             <p data-translate="security_guide.architecture.layers.data.items.monitoring">• Security Event Monitoring</p>
                                         </div>
                                     </div>
                                 </div>
                                 
                                 <div class="arch-layer compliance-layer">
-                                    <h4 data-translate="security_guide.architecture.layers.compliance.title">Compliance & Standards</h4>
+                                    <h4 data-translate="security_guide.architecture.layers.compliance.title">Compliance Support</h4>
                                     <div class="arch-content">
-                                        <p>GDPR • CCPA • HIPAA • SOX • PCI DSS • ISO 27001 • SOC 2 • NIST</p>
+                                        <p data-translate="security_guide.architecture.layers.compliance.note">Controls that support your compliance programme. No certification is claimed.</p>
                                     </div>
                                 </div>
                             </div>
@@ -391,8 +358,8 @@ Access-Control-Max-Age: 86400</code></pre>
                                 <li data-translate="security_guide.architecture.overview.external"><strong>External Access Layer:</strong> Network security, DDoS protection, and access controls</li>
                                 <li data-translate="security_guide.architecture.overview.auth"><strong>Authentication & Authorization:</strong> Multi-factor authentication, RBAC, and device trust</li>
                                 <li data-translate="security_guide.architecture.overview.app"><strong>Application Security:</strong> Threat detection, credential encryption, and PII protection</li>
-                                <li data-translate="security_guide.architecture.overview.data"><strong>Data Protection:</strong> Encryption at rest, audit logging, and compliance</li>
-                                <li data-translate="security_guide.architecture.overview.compliance"><strong>Compliance Standards:</strong> Regulatory compliance and industry standards</li>
+                                <li data-translate="security_guide.architecture.overview.data"><strong>Data Protection:</strong> Secret encryption, signed audit logging and retention</li>
+                                <li data-translate="security_guide.architecture.overview.compliance"><strong>Compliance Support:</strong> Controls that support your own compliance work</li>
                             </ul>
                         </div>
                     </section>
@@ -427,9 +394,8 @@ Access-Control-Max-Age: 86400</code></pre>
                             <div class="security-card">
                                 <h3 data-translate="security_guide.advanced.banking.title">Banking & Financial Document Processing</h3>
                                 <ul>
-                                    <li data-translate="security_guide.advanced.banking.items.client">Automated PII detection before indexing</li>
+                                    <li data-translate="security_guide.advanced.banking.items.client">PII scan before indexing, with a per-collection policy: allow (default), warn or block</li>
                                     <li data-translate="security_guide.advanced.banking.items.zero">Document-template based processing workflows</li>
-                                    <li data-translate="security_guide.advanced.banking.items.anonymized">Anonymized data storage</li>
                                     <li data-translate="security_guide.advanced.banking.items.privacy">Regulated-workflow integration support</li>
                                 </ul>
                             </div>
@@ -448,154 +414,46 @@ Access-Control-Max-Age: 86400</code></pre>
 
                     <section id="compliance">
                         <h2 data-translate="security_guide.compliance.title">Compliance & Standards</h2>
-                        <p data-translate="security_guide.compliance.subtitle">Comprehensive compliance framework for regulated industries.</p>
-
-                        <div class="integration-section">
-                            <h3 data-translate="security_guide.compliance.matrix.title">Regulatory Compliance Matrix</h3>
-                            <div class="info-box" style="margin-bottom:1rem;">
-                                <strong>Note:</strong> The matrix below describes compliance controls built into the platform. Customers are responsible for validating that their specific deployment configuration, data handling procedures, and organisational processes meet applicable regulatory requirements. Third-party audit and certification is the customer's responsibility.
-                            </div>
-                            <div class="compliance-table">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th data-translate="security_guide.compliance.matrix.headers.standard">Standard</th>
-                                            <th data-translate="security_guide.compliance.matrix.headers.coverage">Coverage</th>
-                                            <th data-translate="security_guide.compliance.matrix.headers.features">Features</th>
-                                            <th data-translate="security_guide.compliance.matrix.headers.status">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>GDPR</strong></td>
-                                            <td data-translate="security_guide.compliance.matrix.values.full">Full</td>
-                                            <td data-translate="security_guide.compliance.matrix.features.gdpr">Data anonymization, consent management, right to be forgotten</td>
-                                            <td data-translate="security_guide.compliance.matrix.status.compliant">Controls in place</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>CCPA</strong></td>
-                                            <td data-translate="security_guide.compliance.matrix.values.full">Full</td>
-                                            <td data-translate="security_guide.compliance.matrix.features.ccpa">Consumer data rights, opt-out mechanisms, data transparency</td>
-                                            <td data-translate="security_guide.compliance.matrix.status.compliant">Controls in place</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>HIPAA</strong></td>
-                                            <td data-translate="security_guide.compliance.matrix.values.full">Full</td>
-                                            <td data-translate="security_guide.compliance.matrix.features.hipaa">Healthcare data encryption, access controls, audit trails</td>
-                                            <td data-translate="security_guide.compliance.matrix.status.compliant">Controls in place</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>SOX</strong></td>
-                                            <td data-translate="security_guide.compliance.matrix.values.full">Full</td>
-                                            <td data-translate="security_guide.compliance.matrix.features.sox">Financial reporting controls, audit logging, data integrity</td>
-                                            <td data-translate="security_guide.compliance.matrix.status.compliant">Controls in place</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>PCI DSS</strong></td>
-                                            <td data-translate="security_guide.compliance.matrix.values.full">Full</td>
-                                            <td data-translate="security_guide.compliance.matrix.features.pci">Payment data protection, network security, monitoring</td>
-                                            <td data-translate="security_guide.compliance.matrix.status.compliant">Controls in place</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>ISO 27001</strong></td>
-                                            <td data-translate="security_guide.compliance.matrix.values.full">Full</td>
-                                            <td data-translate="security_guide.compliance.matrix.features.iso">Information security management, risk assessment</td>
-                                            <td data-translate="security_guide.compliance.matrix.status.compliant">Controls in place</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="integration-section">
-                            <h3 data-translate="security_guide.compliance.banking_financial.title">Banking & Financial Compliance</h3>
-                                <p>The platform provides technical controls designed to support the following regulatory frameworks. Formal compliance requires additional organisational processes and third-party validation.</p>
-                            <ul>
-                                <li data-translate="security_guide.compliance.banking_financial.basel"><strong>Basel III:</strong> Risk management and capital adequacy</li>
-                                <li data-translate="security_guide.compliance.banking_financial.mifid"><strong>MiFID II:</strong> Financial instruments and market transparency</li>
-                                <li data-translate="security_guide.compliance.banking_financial.fatca"><strong>FATCA:</strong> Foreign account tax compliance</li>
-                                <li data-translate="security_guide.compliance.banking_financial.amlkvc"><strong>AML/KYC:</strong> Anti-money laundering and know-your-customer</li>
-                            </ul>
-                        </div>
+                        <p data-translate="security_guide.compliance.subtitle">Controls that support your compliance work. We claim no certification or third-party audit; you are responsible for validating your deployment.</p>
 
                         <div class="integration-section">
                             <h3 data-translate="security_guide.compliance.pii.title">PII Detection & Handling</h3>
                             <div class="code-block">
-                                <pre><code data-translate="security_guide.compliance.pii.block"># Automated PII detection
-- Credit card numbers
-- Social security numbers
-- Bank account numbers
-- Email addresses
-- Phone numbers
-- Names and addresses
+                                <pre><code data-translate="security_guide.compliance.pii.block"># Documents: scanned before indexing
+- Card numbers, IBAN, bank codes
+- National ID and passport numbers
+- Policy per collection: allow (default), warn or block
+- Documents are not anonymised
 
-# Handling mechanisms
-- Automatic anonymization
-- Encryption at rest
-- Access logging
-- Consent tracking</code></pre>
+# Requests to the model (LLM_PII_MASK_ENABLED, on by default)
+- Card, IBAN and national ID numbers, email addresses, phone numbers
+- Names and addresses are not masked</code></pre>
                             </div>
                         </div>
 
                         <div class="integration-section">
                             <h3 data-translate="security_guide.compliance.retention.title">Data Retention & Governance</h3>
                             <div class="code-block">
-                                <pre><code data-translate="security_guide.compliance.retention.block"># Configurable retention policies
-- Retention windows are organization-configurable
-- Default consent-based retention is short-lived (hours, not years)
-- Document data: Per organization policy
-- Temporary processing files: auto-purged
-- PII data: Per consent agreement
-- Banking data: Per regulatory requirements</code></pre>
+                                <pre><code data-translate="security_guide.compliance.retention.block"># Retention
+- Archived staff chats: 7 years by default, set per organisation
+- Audit log: up to 7 years, by event type
+- Consent-based retention: short-lived by default (hours, not years)
+- Temporary processing files: auto-purged</code></pre>
                             </div>
                         </div>
                     </section>
 
                     <section id="security-certifications">
-                        <h2 data-translate="security_guide.testing.title">Security Testing & Certifications</h2>
-                        <p data-translate="security_guide.testing.subtitle">Comprehensive security validation and testing procedures.</p>
+                        <h2 data-translate="security_guide.testing.title">Keeping Your Deployment Secure</h2>
+                        <p data-translate="security_guide.testing.subtitle">A self-hosted install is run and monitored by you. Raghim has no access to it.</p>
 
-                        <div class="security-grid">
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.testing.pen.title">Penetration Testing</h3>
-                                <ul>
-                                    <li data-translate="security_guide.testing.pen.items.quarterly">Quarterly security assessments</li>
-                                    <li data-translate="security_guide.testing.pen.items.scans">Automated vulnerability scanning</li>
-                                    <li data-translate="security_guide.testing.pen.items.manual">Manual penetration testing</li>
-                                    <li data-translate="security_guide.testing.pen.items.thirdparty">Third-party security audits</li>
-                                </ul>
-                            </div>
-
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.testing.monitoring.title">Security Monitoring</h3>
-                                <ul>
-                                    <li data-translate="security_guide.testing.monitoring.items.realtime">Real-time threat detection</li>
-                                    <li data-translate="security_guide.testing.monitoring.items.correlation">Security event correlation</li>
-                                    <li data-translate="security_guide.testing.monitoring.items.response">Automated incident response</li>
-                                    <li data-translate="security_guide.testing.monitoring.items.alwayson">24/7 security monitoring</li>
-                                </ul>
-                            </div>
-
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.testing.vuln.title">Vulnerability Management</h3>
-                                <ul>
-                                    <li data-translate="security_guide.testing.vuln.items.updates">Regular security updates</li>
-                                    <li data-translate="security_guide.testing.vuln.items.patch">Patch management system</li>
-                                    <li data-translate="security_guide.testing.vuln.items.advisories">Security advisory notifications</li>
-                                    <li data-translate="security_guide.testing.vuln.items.zero">Zero-day vulnerability response</li>
-                                </ul>
-                            </div>
-
-                            <div class="security-card">
-                                <h3 data-translate="security_guide.testing.training.title">Security Training</h3>
-                                <ul>
-                                    <li data-translate="security_guide.testing.training.items.developer">Developer security training</li>
-                                    <li data-translate="security_guide.testing.training.items.awareness">Security awareness programs</li>
-                                    <li data-translate="security_guide.testing.training.items.incident">Incident response training</li>
-                                    <li data-translate="security_guide.testing.training.items.compliance">Compliance training modules</li>
-                                </ul>
-                            </div>
-                        </div>
+                        <ul>
+<li data-translate="security_guide.testing.operator.upgrade">Upgrade to new releases</li>
+<li data-translate="security_guide.testing.operator.backup">Back up the database and keep a copy off the server</li>
+<li data-translate="security_guide.testing.operator.disk">Encrypt the disk and restrict access to .env</li>
+<li data-translate="security_guide.testing.operator.monitor">Monitor logs and audit alerts</li>
+<li data-translate="security_guide.testing.operator.test">Run your own security testing before production</li>
+</ul>
                     </section>
                 </div>
             </div>
@@ -626,7 +484,7 @@ Access-Control-Max-Age: 86400</code></pre>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p>&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

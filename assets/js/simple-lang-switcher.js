@@ -166,6 +166,12 @@ async function applyTranslations(lang) {
         
         elements.forEach(element => {
             const key = element.dataset.translate;
+            if (element.dataset.original === undefined) element.dataset.original = element.innerHTML;
+            // English lives in the HTML; translations.json only supplies other languages
+            if (lang === 'en') {
+                element.innerHTML = element.dataset.original;
+                return;
+            }
             const translation = getTranslation(translations[lang], key);
             
             if (translation) {
@@ -173,6 +179,13 @@ async function applyTranslations(lang) {
                     element.value = translation;
                 } else {
                     element.textContent = translation;
+                    const source = document.createElement('template');
+                    source.innerHTML = element.dataset.original;
+                    let html = element.innerHTML;
+                    source.content.querySelectorAll('code').forEach(code => {
+                        html = html.replace(code.innerHTML, () => code.outerHTML);
+                    });
+                    element.innerHTML = html;
                 }
                 console.log('Translated', key, 'to', translation);
             } else {

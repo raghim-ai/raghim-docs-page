@@ -30,7 +30,7 @@
       "subtitle": "Secure AI-Powered Document Intelligence & Knowledge Management",
       "get_started": "Get Started",
       "learn_more": "Learn More",
-      "version": "Version 2.0.20",
+      "version": "Version 2.0.1",
       "enterprise_ready": "Enterprise Ready",
       "offline_deployment": "Offline Deployment"
     },
@@ -43,7 +43,7 @@
       "multilingual": "Multi-Language Support",
       "multilingual_desc": "Built-in multilingual capabilities with advanced translation and cross-language processing.",
       "enterprise_security": "Enterprise Security",
-      "enterprise_security_desc": "Multi-layered security with role-based access control, threat detection, encrypted credential storage, and comprehensive compliance."
+      "enterprise_security_desc": "Role-based access control, multi-factor authentication, encrypted credential storage and audit trails: controls that support your security and compliance programme."
     },
     "capabilities": {
       "title": "Core Capabilities",
@@ -119,7 +119,7 @@
       }
     },
     "security": {
-      "title": "Security & Compliance",
+      "title": "Security & Controls",
       "advanced_auth": "Advanced Authentication",
       "advanced_auth_items": {
         "jwt": "JWT token authentication",
@@ -141,23 +141,23 @@
       },
       "threat_detection": "Threat Detection & Monitoring",
       "threat_detection_items": {
-        "ai_detection": "AI struggle detection algorithms",
+        "ai_detection": "Rate limiting on sign-in",
         "suspicious_activity": "Suspicious activity monitoring",
-        "real_time_analysis": "Real-time security event analysis",
-        "incident_response": "Automated incident response"
+        "real_time_analysis": "Security event logging",
+        "incident_response": "Signed audit trail for auditors"
       },
-      "compliance": "Compliance & Standards",
+      "compliance": "Compliance Support",
       "compliance_items": {
-        "regulations": "GDPR, CCPA, HIPAA, SOX compliance",
-        "standards": "PCI DSS, ISO 27001, SOC 2",
-        "banking_regs": "industry and regional regulatory controls",
-        "automated_reporting": "Automated compliance reporting"
+        "regulations": "Controls that support your privacy obligations",
+        "standards": "Access control, encryption and logging you can map to your own framework",
+        "banking_regs": "Data retention settings you define",
+        "automated_reporting": "Audit and compliance data export"
       }
     },
     "deployment": {
       "title": "Deployment Options",
       "offline_package": "Offline Enterprise Package",
-      "offline_package_desc": "Complete self-contained deployment solution with all dependencies included.",
+      "offline_package_desc": "Self-contained deployment package. Installation downloads container images; the running platform works without internet.",
       "offline_features": {
         "self_contained": "Self-contained deployment package",
         "pre_configured": "Pre-configured environment",
@@ -257,13 +257,13 @@
       },
       "support": "Support",
       "support_links": {
-        "contact": "Contact",
+        "contact": "Email: contact@raghim.com",
         "security": "Security",
         "best_practices": "Best Practices",
         "technical_support": "Technical Support",
         "enterprise_support": "Enterprise Support"
       },
-      "copyright": "© 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0",
+      "copyright": "© 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1",
       "brand": "Raghim AI Enterprise Agent Platform"
     },
     "deployment_guide": {
@@ -285,14 +285,15 @@
         "troubleshooting": "Troubleshooting",
         "optional_services": "Optional Services",
         "licensing": "Licensing & Activation",
-        "network": "Network & Connectors"
+        "network": "Network & Connectors",
+        "upgrade": "Upgrade"
       },
       "prerequisites": {
         "title": "Prerequisites",
         "system_requirements": "System Requirements",
         "software_requirements": "Software Requirements",
         "items": {
-          "os": "OS: Linux (Ubuntu 18.04+, CentOS 7+, Alpine 3.10+)",
+          "os": "OS: 64-bit Linux with Docker (a recent Ubuntu or Debian is recommended)",
           "ram": "RAM: 16GB minimum, 32GB+ recommended",
           "storage": "Storage: 100GB+ free disk space (application images about 30 GB; the vLLM image and model weights, 8–50 GB depending on the model, come on top)",
           "cpu": "CPU: 4 cores minimum, 8 cores recommended",
@@ -301,8 +302,8 @@
         "software": {
           "docker": "Docker: 20.10+",
           "compose": "Docker Compose: 2.0+",
-          "python": "Python: 3.7+ (for installer)",
-          "git": "Git: Latest version"
+          "python": "Tools: bash, openssl, curl and python3 (used by the install and upgrade scripts)",
+          "git": "Registry access: the host must reach Docker Hub to pull images at install and upgrade"
         }
       },
       "architecture": {
@@ -312,9 +313,9 @@
           "external": {
             "title": "External Access Layer",
             "items": {
-              "tls": "• HTTPS/TLS 1.3 Encryption",
-              "ip": "• IP Whitelisting & Rate Limiting",
-              "ddos": "• DDoS Protection & Firewall",
+              "tls": "• HTTPS/TLS Encryption",
+              "ip": "• Rate Limiting",
+              "ddos": "• Firewall (your infrastructure)",
               "cors": "• CORS Configuration",
               "vpn": "• Widget Domain Restrictions",
               "geo": "• File Upload Malware Scanning"
@@ -340,7 +341,7 @@
               "suspicious": "• Suspicious Activity Monitoring",
               "client_encryption": "• Encrypted Credential Storage",
               "zero_knowledge": "• Prompt Injection Protection",
-              "pii": "• PII Detection & Anonymization",
+              "pii": "• PII Detection & Masking",
               "banking": "• Banking Document Processing"
             }
           },
@@ -351,14 +352,15 @@
               "policies": "• Database Security Policies",
               "isolation": "• Multi-Tenant Data Isolation",
               "backup": "• Automated Backup & Recovery",
-              "audit": "• Audit Logging & Compliance",
+              "audit": "• Signed Audit Logging",
               "retention": "• Data Retention Policies",
-              "regulatory": "• Regulatory Compliance (GDPR, HIPAA)",
+              "regulatory": "• Controls Supporting Compliance Work",
               "monitoring": "• Security Event Monitoring"
             }
           },
           "compliance": {
-            "title": "Compliance & Standards"
+            "title": "Compliance Support",
+            "note": "Controls that support your compliance programme. No certification is claimed."
           }
         },
         "overview": {
@@ -389,6 +391,11 @@
             "desc": "For CI/CD or unattended environments, set your configuration via environment variables before running — the same script skips interactive prompts when it detects a non-interactive shell.",
             "warning_label": "Warning:",
             "warning": "Non-interactive deployment still generates strong random secrets, but review the resulting .env before exposing the deployment to production traffic."
+          },
+          "weights": {
+            "title": "Load the Model Weights (GPU hosts)",
+            "desc": "The installer never downloads models, and the model server does not start without them. Create .env first, check VLLM_MODEL in it, then copy that model in Hugging Face cache format into the vllm_models volume. Do the same for VLLM_TRAINING_MODEL if you will train models. The embedding model is already built into the application image.",
+            "note": "If your model does not return separate reasoning text, set VLLM_REASONING_PARSER= (empty) in .env, otherwise replies come back empty."
           }
         }
       },
@@ -406,7 +413,7 @@
             },
             "ssh": {
               "title": "Start the Self-Hosted Inference Service",
-              "desc": "The self-hosted language-model service is an optional profile on the same deployment package — no separate download or manual scripts required."
+              "desc": "./install.sh detects an NVIDIA GPU and starts the model server for you, once the model weights are loaded. To start it by hand:"
             }
           }
         },
@@ -461,7 +468,7 @@
           },
           "generated": "Generated",
           "required": "Required",
-          "true": "true",
+          "true": "set by GPU detection",
           "empty": "Empty"
         },
         "models": {
@@ -491,6 +498,9 @@
           },
           "chromadb": {
             "label": "pgvector:"
+          },
+          "worker": {
+            "label": "Worker Status:"
           }
         }
       },
@@ -547,11 +557,23 @@
       },
       "network": {
         "title": "Network & Connectors",
-        "intro": "The self-hosted release needs no internet connection. The application runs on an internal Docker network with no route out, and outside addresses are refused in the code as well.",
+        "intro": "The self-hosted release needs no internet connection at runtime. Installing and upgrading need access to Docker Hub to pull images, and on apt-based GPU hosts the installer may install the NVIDIA Container Toolkit. The application runs on an internal Docker network with no route out, and outside addresses are refused in the code as well.",
         "egress": "During install, the installer asks whether the application should reach other systems (connectors, public web pages, or services on your own network such as a database, mail server, SSO or a separate GPU server). Your answer is saved as EGRESS_NETWORK in .env.",
         "connectors": "Connectors (Google, Microsoft, Slack, WhatsApp) are off by default. An organisation admin turns each one on in Security settings and chooses whether all members or only admins see it. They use your organisation’s own app keys, never Raghim’s.",
         "public_web": "Public web access (importing public web pages and sitemaps, and sending webhooks to public addresses) is a separate admin switch, off by default. Every change to these switches is recorded in the audit log.",
         "tls": "HTTPS uses a certificate made on your server by default (TLS_MODE=internal). Set TLS_MODE=custom to use your own certificate, or TLS_MODE=auto for Let’s Encrypt when the server is reachable from the internet."
+      },
+      "upgrade": {
+        "title": "Upgrade",
+        "desc": "Back up the database, then run the upgrade script from the release folder with the version you want. It pulls the new images, restarts the stack and waits for the backend; database migrations run on startup."
+      },
+      "manual": {
+        "title": "Manual Compose Commands",
+        "desc": "Use ./install.sh to install. For day-to-day work, run these from the release folder. On GPU hosts add -f docker-compose/docker-compose.gpu.yml --profile gpu; when EGRESS_NETWORK=true add -f docker-compose/docker-compose.connectors.yml to any up command."
+      },
+      "connectors": {
+        "title": "Connectors",
+        "desc": "Connectors run inside the backend; there are no separate connector containers. Settings are managed in the app. If a connector fails, check the backend and worker logs."
       }
     },
     "security_guide": {
@@ -572,7 +594,7 @@
         "architecture": "Security Architecture",
         "advanced_security": "Advanced Security",
         "compliance": "Compliance & Standards",
-        "security_certifications": "Security Testing"
+        "security_certifications": "Keeping Secure"
       },
       "authentication": {
         "title": "Authentication",
@@ -581,9 +603,9 @@
           "title": "JWT Token Authentication",
           "items": {
             "secure": "Secure token-based authentication",
-            "expiration": "Configurable token expiration",
+            "expiration": "Sessions last 60 minutes by default; each organisation can set its own timeout",
             "refresh": "Refresh token support",
-            "revocation": "Token revocation capabilities"
+            "revocation": "Signing out revokes the token"
           }
         },
         "mfa": {
@@ -592,7 +614,8 @@
             "totp": "TOTP-based MFA support",
             "sms": "SMS verification options",
             "email": "Backup recovery codes",
-            "hardware": "Hardware token compatibility"
+            "hardware": "Hardware token compatibility",
+            "require": "Organisations can require MFA"
           }
         },
         "sso": {
@@ -626,26 +649,34 @@
           "manager": "Department Manager: Department-level access",
           "lead": "Team Lead: Team management",
           "member": "Member: Basic user access"
+        },
+        "roles": {
+          "owner": "Owner: organisation, members and billing; chooses the Auditors",
+          "admin": "Admin: members, widgets, collections and support dashboard",
+          "member": "Member: works with document collections",
+          "widget": "Widget creator: manages chat widgets",
+          "viewer": "Viewer: no management permissions",
+          "auditor": "Auditor: a separate permission, granted only by the owner, to read and export the organisation’s audit log and archived staff chats. A role alone, including admin, does not give this access.",
+          "title": "Organisation Roles"
         }
       },
       "encryption": {
         "title": "Data Encryption",
-        "subtitle": "Comprehensive encryption for data protection at rest and in transit.",
+        "subtitle": "How credentials and traffic are protected, and what you should protect yourself.",
         "rest": {
           "title": "Data at Rest",
           "items": {
             "aes": "Encrypted storage of sensitive credentials and secrets",
-            "storage": "No plaintext secrets at rest",
-            "keymgmt": "Secure key management",
+            "storage": "Server secrets are kept in plain text in .env and secrets/: restrict access to them",
+            "keymgmt": "Documents and the database are not encrypted by the application: use disk encryption",
             "hsm": "Dedicated encryption keys per secret category"
           }
         },
         "transit": {
           "title": "Data in Transit",
           "items": {
-            "tls": "TLS 1.3 encryption",
-            "https": "HTTPS enforcement",
-            "pinning": "Certificate pinning",
+            "tls": "TLS through the built-in reverse proxy (TLS_MODE: internal, custom or auto)",
+            "https": "TLS_MODE=off serves plain HTTP: use it only behind your own TLS terminator",
             "api": "Secure API communication"
           }
         },
@@ -679,7 +710,7 @@
           "whitelist": "IP Whitelisting: Restrict access to specific IP ranges",
           "geo": "Geographic Restrictions: Block access from certain countries",
           "vpn": "VPN Detection: Detect and block VPN traffic",
-          "rate": "<strong>Rate Limiting:</strong> Prevent abuse and DDoS attacks",
+          "rate": "Rate Limiting: limits sign-in attempts and widget requests to curb abuse",
           "widget": "<strong>Widget Domain Restrictions:</strong> Restrict embeddable widgets to approved domains"
         },
         "cors": {
@@ -688,7 +719,7 @@
       },
       "audit": {
         "title": "Audit Logging",
-        "subtitle": "Comprehensive logging and monitoring for security compliance.",
+        "subtitle": "A signed audit trail you can verify.",
         "security_events": {
           "title": "Security Events",
           "items": {
@@ -724,6 +755,27 @@
             "trails": "Access audit trails",
             "regulatory": "Regulatory compliance"
           }
+        },
+        "trail": {
+          "integrity": {
+            "chain": "Entries are signed with AUDIT_HMAC_KEY and chained",
+            "verify": "The chain is verified every day",
+            "copy": "Optional second copy outside the server, asked at install",
+            "siem": "Events can be sent to your SIEM by webhook (Admin > System settings)",
+            "title": "Integrity"
+          },
+          "content": {
+            "events": "Sign-ins, permission and configuration changes, data access and tool calls",
+            "refs": "Chat entries hold references (documents, model, fingerprints), not the message text",
+            "mask": "Sensitive values are masked in logs and decision records",
+            "title": "What Is Recorded"
+          },
+          "access": {
+            "auditor": "The organisation’s log export and archived staff chats require the Auditor permission",
+            "chats": "Staff chats are archived for 7 years by default (adjustable)",
+            "logs": "Compliance and data-access log entries are kept 7 years, security events 1 year, system events 90 days",
+            "title": "Access and Retention"
+          }
         }
       },
       "architecture": {
@@ -733,9 +785,9 @@
           "external": {
             "title": "External Access Layer",
             "items": {
-              "tls": "• HTTPS/TLS 1.3 Encryption",
-              "ip": "• IP Whitelisting & Rate Limiting",
-              "ddos": "• DDoS Protection & Firewall",
+              "tls": "• HTTPS/TLS Encryption",
+              "ip": "• Rate Limiting",
+              "ddos": "• Firewall (your infrastructure)",
               "cors": "• CORS Configuration",
               "vpn": "• Widget Domain Restrictions",
               "geo": "• File Upload Malware Scanning"
@@ -761,7 +813,7 @@
               "suspicious": "• Suspicious Activity Monitoring",
               "client_encryption": "• Encrypted Credential Storage",
               "zero_knowledge": "• Prompt Injection Protection",
-              "pii": "• PII Detection & Anonymization",
+              "pii": "• PII Detection & Masking",
               "banking": "• Banking Document Processing"
             }
           },
@@ -772,14 +824,15 @@
               "policies": "• Database Security Policies",
               "isolation": "• Multi-Tenant Data Isolation",
               "backup": "• Automated Backup & Recovery",
-              "audit": "• Audit Logging & Compliance",
+              "audit": "• Signed Audit Logging",
               "retention": "• Data Retention Policies",
-              "regulatory": "• Regulatory Compliance (GDPR, HIPAA)",
+              "regulatory": "• Controls Supporting Compliance Work",
               "monitoring": "• Security Event Monitoring"
             }
           },
           "compliance": {
-            "title": "Compliance & Standards"
+            "title": "Compliance Support",
+            "note": "Controls that support your compliance programme. No certification is claimed."
           }
         },
         "overview": {
@@ -787,8 +840,8 @@
           "external": "External Access Layer: Network security, DDoS protection, and access controls",
           "auth": "<strong>Authentication & Authorization:</strong> Multi-factor authentication, RBAC, and device trust",
           "app": "<strong>Application Security:</strong> Threat detection, credential encryption, and PII protection",
-          "data": "Data Protection: Encryption at rest, audit logging, and compliance",
-          "compliance": "Compliance Standards: Regulatory compliance and industry standards"
+          "data": "Data Protection: Secret encryption, signed audit logging and retention",
+          "compliance": "Compliance Support: Controls that support your own compliance work"
         }
       },
       "advanced": {
@@ -815,7 +868,7 @@
         "banking": {
           "title": "Banking & Financial Document Processing",
           "items": {
-            "client": "Automated PII detection before indexing",
+            "client": "PII scan before indexing, with a per-collection policy: allow (default), warn or block",
             "zero": "Document-template based processing workflows",
             "anonymized": "Anonymized data storage",
             "privacy": "Regulated-workflow integration support"
@@ -833,56 +886,25 @@
       },
       "compliance": {
         "title": "Compliance & Standards",
-        "subtitle": "Comprehensive compliance framework for regulated industries.",
-        "matrix": {
-          "title": "Regulatory Compliance Matrix",
-          "headers": {
-            "standard": "Standard",
-            "coverage": "Coverage",
-            "features": "Features",
-            "status": "Status"
-          },
-          "values": {
-            "full": "Full"
-          },
-          "features": {
-            "gdpr": "Data anonymization, consent management, right to be forgotten",
-            "ccpa": "Consumer data rights, opt-out mechanisms, data transparency",
-            "hipaa": "Healthcare data encryption, access controls, audit trails",
-            "sox": "Financial reporting controls, audit logging, data integrity",
-            "pci": "Payment data protection, network security, monitoring",
-            "iso": "Information security management, risk assessment"
-          },
-          "status": {
-            "compliant": "✅ Compliant"
-          }
-        },
-        "banking_financial": {
-          "title": "Banking & Financial Compliance",
-          "basel": "Basel III: Risk management and capital adequacy",
-          "mifid": "MiFID II: Financial instruments and market transparency",
-          "fatca": "FATCA: Foreign account tax compliance",
-          "amlkvc": "AML/KYC: Anti-money laundering and know-your-customer"
-        },
+        "subtitle": "Controls that support your compliance work. We claim no certification or third-party audit; you are responsible for validating your deployment.",
         "pii": {
           "title": "PII Detection & Handling",
-          "block": "# Automated PII detection\n- Credit card numbers\n- Social security numbers\n- Bank account numbers\n- Email addresses\n- Phone numbers\n- Names and addresses\n\n# Handling mechanisms\n- Automatic anonymization\n- Encryption at rest\n- Access logging\n- Consent tracking"
+          "block": "# Documents: scanned before indexing\n- Card numbers, IBAN, bank codes\n- National ID and passport numbers\n- Policy per collection: allow (default), warn or block\n- Documents are not anonymised\n\n# Requests to the model (LLM_PII_MASK_ENABLED, on by default)\n- Card, IBAN and national ID numbers, email addresses, phone numbers\n- Names and addresses are not masked"
         },
         "retention": {
           "title": "Data Retention & Governance",
-          "block": "# Configurable retention policies\n- Retention windows are organization-configurable\n- Default consent-based retention is short-lived (hours, not years)\n- Document data: Per organization policy\n- Temporary processing files: auto-purged\n- PII data: Per consent agreement\n- Banking data: Per regulatory requirements"
+          "block": "# Retention\n- Archived staff chats: 7 years by default, set per organisation\n- Audit log: up to 7 years, by event type\n- Consent-based retention: short-lived by default (hours, not years)\n- Temporary processing files: auto-purged"
         }
       },
       "testing": {
-        "title": "Security Testing & Certifications",
-        "subtitle": "Comprehensive security validation and testing procedures.",
+        "title": "Keeping Your Deployment Secure",
+        "subtitle": "A self-hosted install is run and monitored by you. Raghim has no access to it.",
         "pen": {
           "title": "Penetration Testing",
           "items": {
             "quarterly": "Quarterly security assessments",
             "scans": "Automated vulnerability scanning",
-            "manual": "Manual penetration testing",
-            "thirdparty": "Third-party security audits"
+            "manual": "Manual penetration testing"
           }
         },
         "monitoring": {
@@ -890,8 +912,7 @@
           "items": {
             "realtime": "Real-time threat detection",
             "correlation": "Security event correlation",
-            "response": "Automated incident response",
-            "alwayson": "24/7 security monitoring"
+            "response": "Automated incident response"
           }
         },
         "vuln": {
@@ -911,6 +932,13 @@
             "incident": "Incident response training",
             "compliance": "Compliance training modules"
           }
+        },
+        "operator": {
+          "upgrade": "Upgrade to new releases",
+          "backup": "Back up the database and keep a copy off the server",
+          "disk": "Encrypt the disk and restrict access to .env",
+          "monitor": "Monitor logs and audit alerts",
+          "test": "Run your own security testing before production"
         }
       }
     },
@@ -986,8 +1014,8 @@
       },
       "automation": {
         "title": "Workflow Automation & MCP Integration",
-        "subtitle": "The platform includes a built-in workflow automation layer and Model Context Protocol (MCP) support for connecting external tools and systems.",
-        "connectors": "Workflow Connector Configuration",
+        "subtitle": "Connect external tools and systems to agent flows with connectors and the Model Context Protocol (MCP).",
+        "connectors": "Connectors",
         "mcp": "MCP Tool Integration",
         "agent_flows": "Agent Flow Triggers"
       }
@@ -1027,7 +1055,7 @@
         "docker_compose": "Docker Compose:",
         "docker_compose_value": "2.0+",
         "python": "Python:",
-        "python_value": "3.7+",
+        "python_value": "python3 (used by the upgrade script)",
         "git": "Git:",
         "git_value": "Latest version",
         "gpu": "GPU / VRAM:",
@@ -1037,15 +1065,17 @@
       },
       "installation": {
         "title": "Installation",
-        "subtitle": "Deploy Raghim AI Enterprise using the offline package.",
+        "subtitle": "Deploy Raghim AI Enterprise using the release package. The server needs internet access during installation to pull the container images; the application then runs without it.",
         "download": "Download Package",
         "download_desc": "After activating your license, download the latest package from downloads.raghim.com:",
         "run_installer": "Run the Installer",
-        "run_installer_desc": "Run install.sh, which auto-detects your network configuration, generates a secure .env, and starts the stack.",
+        "run_installer_desc": "Run <code>install.sh</code>, which detects your network configuration, generates a <code>.env</code> with secrets, and starts the stack.",
         "note_label": "Note:",
         "note": "install.sh auto-detects your network configuration and generates a secure .env file automatically — no manual editing required for a default deployment.",
         "verify": "Verify Installation",
-        "verify_desc": "Check that all services are running correctly."
+        "verify_desc": "Check that all services are running correctly.",
+        "weights_label": "Load the model weights:",
+        "weights": "Raghim never downloads the language model. Put the weights of the model named in <code>VLLM_MODEL</code> (in <code>.env</code>) into the <code>vllm_models</code> Docker volume before the model server starts. The installer tells you the full volume name if the weights are missing."
       },
       "configuration": {
         "title": "Configuration",
@@ -1137,7 +1167,22 @@
         "cache_password_default": "Generated",
         "gpu_enabled_desc": "Enable GPU acceleration",
         "frontend_url_desc": "Frontend access URL",
-        "api_url_desc": "Backend API URL"
+        "api_url_desc": "Backend API URL",
+        "gpu_enabled_default": "Set by GPU detection",
+        "vllm_model_default": "Written to .env by the installer",
+        "embedding_default": "Bundled",
+        "empty": "Empty",
+        "generated": "Generated",
+        "compose_default": "Set in the compose file",
+        "training_model_desc": "Base model used for training; its weights must be in the vllm_models volume",
+        "sso_domains_desc": "Email domains allowed to sign in with SSO. Empty allows every account at your identity provider; set it.",
+        "step_up_desc": "Ask for a recovery code on a password sign-in from an unknown device or IP address",
+        "pii_mask_desc": "Mask card, IBAN, national ID, email and phone values in requests sent to the model (names are not covered)",
+        "audit_key_desc": "Key that signs audit entries. Required; keep it safe.",
+        "audit_host_dir_desc": "Folder on the host, ideally mounted from another machine, for a second copy of the audit chain. Asked by the installer.",
+        "audit_dir_desc": "Set to /app/audit_chain_copy to write the second copy into that folder",
+        "audit_url_desc": "Or a web address on your network that receives the second copy",
+        "webhook_hosts_desc": "Internal hosts that webhooks may call, such as your SIEM (comma-separated)"
       },
       "database": {
         "title": "Database Configuration",
@@ -1155,7 +1200,8 @@
         "title": "Security Configuration",
         "subtitle": "Configure security settings and access controls.",
         "auth_settings": "Authentication Settings",
-        "access_control": "Access Control"
+        "access_control": "Access Control",
+        "access_note": "Restrict access by IP address at your firewall or reverse proxy. Widget rate limits and abuse thresholds are configurable with environment variables."
       },
       "performance": {
         "title": "Performance Tuning",
@@ -1438,6 +1484,38 @@
         "enterprise_community": "Enterprise user community",
         "best_practices": "Best practices sharing",
         "feature_requests": "Feature requests"
+      },
+      "r201": {
+        "curl": "Test from server: curl -k https://<app-domain>/api/health",
+        "connectors": {
+          "logs": "Check the logs: docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=100 backend worker",
+          "egress": "Set EGRESS_NETWORK=true in .env and re-run ./install.sh, so the application has a route out",
+          "admin": "Check that an organisation admin has turned the connector on in Security settings",
+          "title": "Connector Failures",
+          "symptoms": "Symptoms: flows using external connectors fail, time out or return errors"
+        },
+        "vllm_ps": "Check the vLLM container is running: docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps",
+        "smaller": "Use a smaller VLLM_MODEL",
+        "clogs": "Review container logs: docker compose -f docker-compose/docker-compose.yml --env-file .env logs",
+        "cver": "Verify Docker Compose version: docker compose version",
+        "hub": "Verify the host can reach Docker Hub (needed at install and upgrade, not at runtime)",
+        "pull": "Re-run docker compose -f docker-compose/docker-compose.yml --env-file .env pull",
+        "relogin": "Sign in again (sessions are not refreshed)",
+        "timeout": "Check the organisation’s session timeout",
+        "sso": "Verify SSO_ENABLED=true in .env, and that the user’s email domain is in SSO_ALLOWED_EMAIL_DOMAINS (leaving it empty admits every account at your identity provider)",
+        "cuda": "Check Docker GPU support: docker run --rm --gpus all nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi",
+        "gpups": "Verify the GPU profile is running: docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps",
+        "vllm": {
+          "logs": "Read the log: docker logs raghim-vllm --tail 50",
+          "weights": "Model not found: load the weights of VLLM_MODEL into the vllm_models volume (see the Deployment Guide)",
+          "title": "Model Server Keeps Restarting",
+          "symptoms": "Symptoms: the raghim-vllm container restarts and the backend never becomes healthy"
+        },
+        "tools": {
+          "backup": "Manual Backup",
+          "export": "Export a Backup",
+          "logs": "Service Logs"
+        }
       }
     },
     "examples": {
@@ -1732,7 +1810,8 @@
           "security_alerts": "Failed login attempts, suspicious activity",
           "performance_alerts_label": "Performance Alerts:",
           "performance_alerts": "Response time thresholds"
-        }
+        },
+        "audit_trail": "Audit trail: the organisation owner names Auditors, who review and export it under Administration"
       }
     }
   },
@@ -1767,7 +1846,7 @@
       "subtitle": "Intelligence Documentaire Sécurisée et Gestion des Connaissances",
       "get_started": "Commencer",
       "learn_more": "En Savoir Plus",
-      "version": "Version 2.0.20",
+      "version": "Version 2.0.1",
       "enterprise_ready": "Prêt pour l'Entreprise",
       "offline_deployment": "Déploiement Hors Ligne"
     },
@@ -1780,7 +1859,7 @@
       "multilingual": "Support Multilingue",
       "multilingual_desc": "Capacités multilingues intégrées avec traduction avancée et traitement interlangues.",
       "enterprise_security": "Sécurité Entreprise",
-      "enterprise_security_desc": "Sécurité multicouche avec contrôle d'accès basé sur les rôles, détection des menaces, stockage chiffré des identifiants et conformité complète."
+      "enterprise_security_desc": "Contrôle d'accès par rôles, authentification multifacteur, stockage chiffré des identifiants et pistes d'audit : des contrôles qui soutiennent votre programme de sécurité et de conformité."
     },
     "capabilities": {
       "title": "Capacités Principales",
@@ -1856,7 +1935,7 @@
       }
     },
     "security": {
-      "title": "Sécurité et Conformité",
+      "title": "Sécurité et contrôles",
       "advanced_auth": "Authentification Avancée",
       "advanced_auth_items": {
         "jwt": "Authentification par token JWT",
@@ -1878,23 +1957,23 @@
       },
       "threat_detection": "Détection et Surveillance des Menaces",
       "threat_detection_items": {
-        "ai_detection": "Algorithmes de détection de lutte IA",
+        "ai_detection": "Limitation du nombre de tentatives de connexion",
         "suspicious_activity": "Surveillance des activités suspectes",
-        "real_time_analysis": "Analyse des événements de sécurité en temps réel",
-        "incident_response": "Réponse automatisée aux incidents"
+        "real_time_analysis": "Journalisation des événements de sécurité",
+        "incident_response": "Piste d’audit signée pour les auditeurs"
       },
-      "compliance": "Conformité et Standards",
+      "compliance": "Aide à la conformité",
       "compliance_items": {
-        "regulations": "Conformité GDPR, CCPA, HIPAA, SOX",
-        "standards": "PCI DSS, ISO 27001, SOC 2",
-        "banking_regs": "Réglementations bancaires (Basel III, MiFID II)",
-        "automated_reporting": "Rapports de conformité automatisés"
+        "regulations": "Contrôles qui soutiennent vos obligations de protection des données",
+        "standards": "Contrôle d’accès, chiffrement et journalisation à rattacher à votre propre référentiel",
+        "banking_regs": "Durées de conservation que vous définissez",
+        "automated_reporting": "Export des données d’audit et de conformité"
       }
     },
     "deployment": {
       "title": "Options de Déploiement",
       "offline_package": "Package Entreprise Hors Ligne",
-      "offline_package_desc": "Solution de déploiement autonome complète avec toutes les dépendances incluses.",
+      "offline_package_desc": "Paquet de déploiement autonome. L’installation télécharge les images de conteneurs ; la plateforme fonctionne ensuite sans Internet.",
       "offline_features": {
         "self_contained": "Package de déploiement autonome",
         "pre_configured": "Environnement pré-configuré",
@@ -1994,13 +2073,13 @@
       },
       "support": "Support",
       "support_links": {
-        "contact": "Contact",
+        "contact": "E-mail : contact@raghim.com",
         "security": "Sécurité",
         "best_practices": "Meilleures Pratiques",
         "technical_support": "Technical Support",
         "enterprise_support": "Enterprise Support"
       },
-      "copyright": "© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.0",
+      "copyright": "© 2026 Raghim SARL. Tous droits réservés. Plateforme d'agents IA entreprise v2.0.1",
       "brand": "Raghim AI Enterprise Agent Platform"
     },
     "deployment_guide": {
@@ -2022,14 +2101,15 @@
         "troubleshooting": "Dépannage",
         "optional_services": "Optional Services",
         "licensing": "Licence et activation",
-        "network": "Réseau et connecteurs"
+        "network": "Réseau et connecteurs",
+        "upgrade": "Mise à niveau"
       },
       "prerequisites": {
         "title": "Prérequis",
         "system_requirements": "Exigences Système",
         "software_requirements": "Exigences Logiciels",
         "items": {
-          "os": "OS : Linux (Ubuntu 18.04+, CentOS 7+, Alpine 3.10+)",
+          "os": "OS : Linux 64 bits avec Docker (Ubuntu ou Debian récent recommandé)",
           "ram": "RAM: 16GB minimum, 32GB+ recommended",
           "storage": "Stockage : 100 Go+ d'espace disque libre (images de l'application environ 30 Go ; l'image vLLM et les poids du modèle, 8 à 50 Go selon le modèle, en plus)",
           "cpu": "CPU : 4 cœurs minimum, 8 cœurs recommandés",
@@ -2038,8 +2118,8 @@
         "software": {
           "docker": "Docker : 20.10+",
           "compose": "Docker Compose : 2.0+",
-          "python": "Python : 3.7+ (pour l'installeur)",
-          "git": "Git : Dernière version"
+          "python": "Outils : bash, openssl, curl et python3 (utilisés par les scripts d’installation et de mise à niveau)",
+          "git": "Accès au registre : le serveur doit pouvoir joindre Docker Hub pour télécharger les images à l’installation et à la mise à niveau"
         }
       },
       "architecture": {
@@ -2049,9 +2129,9 @@
           "external": {
             "title": "Couche d'Accès Externe",
             "items": {
-              "tls": "• Chiffrement HTTPS/TLS 1.3",
-              "ip": "• Liste blanche d'IP et limitation de débit",
-              "ddos": "• Protection DDoS et pare-feu",
+              "tls": "• Chiffrement HTTPS/TLS",
+              "ip": "• Limitation du débit",
+              "ddos": "• Pare-feu (votre infrastructure)",
               "cors": "• Configuration CORS",
               "vpn": "• Restrictions de domaine des widgets",
               "geo": "• Analyse antivirus des fichiers téléversés"
@@ -2077,7 +2157,7 @@
               "suspicious": "• Surveillance des activités suspectes",
               "client_encryption": "• Stockage chiffré des identifiants",
               "zero_knowledge": "• Protection contre l'injection de prompt",
-              "pii": "• Détection et anonymisation des PII",
+              "pii": "• Détection et masquage des données personnelles",
               "banking": "• Traitement de documents bancaires"
             }
           },
@@ -2088,14 +2168,15 @@
               "policies": "• Politiques de sécurité de base de données",
               "isolation": "• Isolation des données multi-locataires",
               "backup": "• Sauvegarde et restauration automatisées",
-              "audit": "• Journalisation d'audit et conformité",
+              "audit": "• Journal d’audit signé",
               "retention": "• Politiques de rétention des données",
-              "regulatory": "• Conformité réglementaire (GDPR, HIPAA)",
+              "regulatory": "• Contrôles d’appui à vos travaux de conformité",
               "monitoring": "• Surveillance des événements de sécurité"
             }
           },
           "compliance": {
-            "title": "Conformité et Standards"
+            "title": "Appui à la conformité",
+            "note": "Des contrôles qui appuient votre programme de conformité. Aucune certification n’est revendiquée."
           }
         },
         "overview": {
@@ -2126,6 +2207,11 @@
             "desc": "Pour les environnements CI/CD ou non surveillés, définissez votre configuration via des variables d'environnement avant l'exécution — le même script ignore les invites interactives lorsqu'il détecte un shell non interactif.",
             "warning_label": "Avertissement :",
             "warning": "Le déploiement non interactif génère tout de même des secrets aléatoires forts, mais vérifiez le fichier .env résultant avant d'exposer le déploiement au trafic de production."
+          },
+          "weights": {
+            "title": "Charger les poids du modèle (serveurs avec GPU)",
+            "desc": "Le programme d’installation ne télécharge jamais de modèle, et le serveur de modèles ne démarre pas sans eux. Créez d’abord .env, vérifiez-y VLLM_MODEL, puis copiez ce modèle au format du cache Hugging Face dans le volume vllm_models. Faites de même pour VLLM_TRAINING_MODEL si vous entraînez des modèles. Le modèle d’embedding est déjà intégré à l’image applicative.",
+            "note": "Si votre modèle ne renvoie pas de texte de raisonnement séparé, définissez VLLM_REASONING_PARSER= (vide) dans .env, sinon les réponses sont vides."
           }
         }
       },
@@ -2143,7 +2229,7 @@
             },
             "ssh": {
               "title": "Démarrer le service d'inférence auto-hébergé",
-              "desc": "Le service de modèle de langage auto-hébergé est un profil optionnel du même pack de déploiement — aucun téléchargement séparé ni script manuel requis."
+              "desc": "./install.sh détecte un GPU NVIDIA et démarre le serveur de modèles, une fois les poids chargés. Pour le démarrer manuellement :"
             }
           }
         },
@@ -2198,7 +2284,7 @@
           },
           "generated": "Généré",
           "required": "Requis",
-          "true": "true",
+          "true": "selon la détection du GPU",
           "empty": "Vide"
         },
         "models": {
@@ -2228,6 +2314,9 @@
           },
           "chromadb": {
             "label": "pgvector :"
+          },
+          "worker": {
+            "label": "État du worker :"
           }
         }
       },
@@ -2262,10 +2351,10 @@
         "db": {
           "title": "Connexion Base de Données",
           "symptoms": "Erreurs de connexion à la base de données",
-          "status": "Vérifiez l'état du conteneur PostgreSQL",
+          "status": "Vérifiez l'état du conteneur PostgreSQL : docker logs raghim-postgres",
           "credentials": "Vérifiez les identifiants de la base",
           "network": "Vérifiez la connectivité réseau",
-          "logs": "Consultez les journaux de la base de données"
+          "logs": "Consultez les journaux de la base de données : docker ps | grep raghim-postgres"
         }
       },
       "licensing": {
@@ -2284,11 +2373,23 @@
       },
       "network": {
         "title": "Réseau et connecteurs",
-        "intro": "La version auto-hébergée n'a besoin d'aucune connexion internet. L'application tourne sur un réseau Docker interne sans route vers l'extérieur, et les adresses extérieures sont aussi refusées dans le code.",
+        "intro": "La version auto-hébergée ne nécessite aucune connexion à Internet en fonctionnement. L’installation et la mise à niveau nécessitent l’accès à Docker Hub pour télécharger les images, et sur les serveurs GPU utilisant apt, le programme peut installer le NVIDIA Container Toolkit. L’application fonctionne sur un réseau Docker interne sans route vers l’extérieur, et le code refuse aussi les adresses externes.",
         "egress": "Pendant l'installation, l'installateur demande si l'application doit joindre d'autres systèmes (connecteurs, pages web publiques, ou services de votre réseau comme une base de données, un serveur mail, le SSO ou un serveur GPU séparé). La réponse est enregistrée dans EGRESS_NETWORK du fichier .env.",
         "connectors": "Les connecteurs (Google, Microsoft, Slack, WhatsApp) sont désactivés par défaut. Un administrateur de l'organisation active chacun dans les paramètres de sécurité et choisit s'il est visible par tous les membres ou seulement par les administrateurs. Ils utilisent les clés d'application de votre organisation, jamais celles de Raghim.",
         "public_web": "L'accès au web public (import de pages web et de sitemaps publics, envoi de webhooks vers des adresses publiques) est un interrupteur séparé, désactivé par défaut. Chaque changement de ces interrupteurs est enregistré dans le journal d'audit.",
         "tls": "Par défaut, HTTPS utilise un certificat créé sur votre serveur (TLS_MODE=internal). Utilisez TLS_MODE=custom pour votre propre certificat, ou TLS_MODE=auto pour Let’s Encrypt si le serveur est joignable depuis internet."
+      },
+      "upgrade": {
+        "title": "Mise à niveau",
+        "desc": "Sauvegardez la base de données, puis lancez le script de mise à niveau depuis le dossier de la version avec la version voulue. Il télécharge les nouvelles images, redémarre la pile et attend le backend ; les migrations de base de données s’exécutent au démarrage."
+      },
+      "manual": {
+        "title": "Commandes Compose manuelles",
+        "desc": "Installez avec ./install.sh. Au quotidien, lancez ces commandes depuis le dossier de la version. Sur un serveur GPU, ajoutez -f docker-compose/docker-compose.gpu.yml --profile gpu ; si EGRESS_NETWORK=true, ajoutez -f docker-compose/docker-compose.connectors.yml à toute commande up."
+      },
+      "connectors": {
+        "title": "Connecteurs",
+        "desc": "Les connecteurs s’exécutent dans le backend ; il n’y a pas de conteneurs de connecteurs séparés. Les réglages se font dans l’application. En cas d’échec d’un connecteur, consultez les journaux du backend et du worker."
       }
     },
     "security_guide": {
@@ -2309,7 +2410,7 @@
         "architecture": "Architecture de Sécurité",
         "advanced_security": "Sécurité Avancée",
         "compliance": "Conformité et Standards",
-        "security_certifications": "Tests de Sécurité"
+        "security_certifications": "Rester protégé"
       },
       "authentication": {
         "title": "Authentification",
@@ -2318,9 +2419,9 @@
           "title": "Authentification par jeton JWT",
           "items": {
             "secure": "Authentification basée sur jeton sécurisée",
-            "expiration": "Expiration de jeton configurable",
+            "expiration": "Les sessions durent 60 minutes par défaut ; chaque organisation peut fixer sa propre durée",
             "refresh": "Prise en charge des jetons d'actualisation",
-            "revocation": "Capacités de révocation de jeton"
+            "revocation": "La déconnexion révoque le jeton"
           }
         },
         "mfa": {
@@ -2329,7 +2430,8 @@
             "totp": "Prise en charge MFA basée sur TOTP",
             "sms": "Options de vérification par SMS",
             "email": "Codes de récupération de secours",
-            "hardware": "Compatibilité des jetons matériels"
+            "hardware": "Compatibilité des jetons matériels",
+            "require": "Les organisations peuvent imposer la MFA"
           }
         },
         "sso": {
@@ -2363,26 +2465,34 @@
           "manager": "Responsable de Département : Accès au niveau du département",
           "lead": "Chef d'Équipe : Gestion d'équipe",
           "member": "Membre : Accès utilisateur de base"
+        },
+        "roles": {
+          "owner": "Propriétaire : organisation, membres et facturation ; désigne les auditeurs",
+          "admin": "Administrateur : membres, widgets, collections et tableau de bord du support",
+          "member": "Membre : travaille avec les collections de documents",
+          "widget": "Créateur de widgets : gère les widgets de chat",
+          "viewer": "Observateur : aucun droit de gestion",
+          "auditor": "Auditeur : une permission distincte, accordée uniquement par le propriétaire, pour lire et exporter le journal d’audit de l’organisation et les conversations archivées du personnel. Un rôle seul, même administrateur, ne donne pas cet accès.",
+          "title": "Rôles dans l’organisation"
         }
       },
       "encryption": {
         "title": "Chiffrement des Données",
-        "subtitle": "Chiffrement complet pour la protection des données au repos et en transit.",
+        "subtitle": "Comment les identifiants et le trafic sont protégés, et ce que vous devez protéger vous-même.",
         "rest": {
           "title": "Données au Repos",
           "items": {
             "aes": "Stockage chiffré des identifiants et secrets sensibles",
-            "storage": "Aucun secret en clair au repos",
-            "keymgmt": "Gestion sécurisée des clés",
+            "storage": "Les secrets du serveur sont en clair dans .env et secrets/ : restreignez-en l’accès",
+            "keymgmt": "Les documents et la base de données ne sont pas chiffrés par l’application : utilisez le chiffrement de disque",
             "hsm": "Clés de chiffrement dédiées par catégorie de secret"
           }
         },
         "transit": {
           "title": "Données en Transit",
           "items": {
-            "tls": "Chiffrement TLS 1.3",
-            "https": "Application de HTTPS",
-            "pinning": "Épinglage de certificats",
+            "tls": "TLS via le proxy inverse intégré (TLS_MODE : internal, custom ou auto)",
+            "https": "TLS_MODE=off sert en HTTP simple : à utiliser uniquement derrière votre propre terminaison TLS",
             "api": "Communication API sécurisée"
           }
         },
@@ -2416,7 +2526,7 @@
           "whitelist": "Liste blanche IP : Restreindre l'accès à des plages IP spécifiques",
           "geo": "Restrictions Géographiques : Bloquer l'accès depuis certains pays",
           "vpn": "Détection VPN : Détecter et bloquer le trafic VPN",
-          "rate": "<strong>Limitation de débit :</strong> Prévenir les abus et attaques DDoS",
+          "rate": "Limitation du débit : limite les tentatives de connexion et les requêtes des widgets contre les abus",
           "widget": "<strong>Restrictions de domaine des widgets :</strong> Limiter les widgets intégrables aux domaines approuvés"
         },
         "cors": {
@@ -2425,7 +2535,7 @@
       },
       "audit": {
         "title": "Journalisation d'Audit",
-        "subtitle": "Journalisation et surveillance complètes pour la conformité de sécurité.",
+        "subtitle": "Un journal d’audit signé et vérifiable.",
         "security_events": {
           "title": "Événements de Sécurité",
           "items": {
@@ -2461,6 +2571,27 @@
             "trails": "Pistes d'audit d'accès",
             "regulatory": "Conformité réglementaire"
           }
+        },
+        "trail": {
+          "integrity": {
+            "chain": "Les entrées sont signées avec AUDIT_HMAC_KEY et chaînées",
+            "verify": "La chaîne est vérifiée chaque jour",
+            "copy": "Seconde copie facultative hors du serveur, proposée à l’installation",
+            "siem": "Les événements peuvent être envoyés à votre SIEM par webhook (Admin > Paramètres système)",
+            "title": "Intégrité"
+          },
+          "content": {
+            "events": "Connexions, changements de droits et de configuration, accès aux données et appels d’outils",
+            "refs": "Les entrées de chat contiennent des références (documents, modèle, empreintes), pas le texte des messages",
+            "mask": "Les valeurs sensibles sont masquées dans les journaux et les dossiers de décision",
+            "title": "Ce qui est enregistré"
+          },
+          "access": {
+            "auditor": "L’export du journal de l’organisation et les conversations archivées exigent la permission d’auditeur",
+            "chats": "Les conversations du personnel sont archivées 7 ans par défaut (réglable)",
+            "logs": "Les entrées de conformité et d’accès aux données sont conservées 7 ans, les événements de sécurité 1 an, les événements système 90 jours",
+            "title": "Accès et conservation"
+          }
         }
       },
       "architecture": {
@@ -2470,9 +2601,9 @@
           "external": {
             "title": "Couche d'Accès Externe",
             "items": {
-              "tls": "• Chiffrement HTTPS/TLS 1.3",
-              "ip": "• Liste blanche d'IP et limitation de débit",
-              "ddos": "• Protection DDoS et pare-feu",
+              "tls": "• Chiffrement HTTPS/TLS",
+              "ip": "• Limitation du débit",
+              "ddos": "• Pare-feu (votre infrastructure)",
               "cors": "• Configuration CORS",
               "vpn": "• Restrictions de domaine des widgets",
               "geo": "• Analyse antivirus des fichiers téléversés"
@@ -2498,7 +2629,7 @@
               "suspicious": "• Surveillance des activités suspectes",
               "client_encryption": "• Stockage chiffré des identifiants",
               "zero_knowledge": "• Protection contre l'injection de prompt",
-              "pii": "• Détection et anonymisation des PII",
+              "pii": "• Détection et masquage des données personnelles",
               "banking": "• Traitement de documents bancaires"
             }
           },
@@ -2509,14 +2640,15 @@
               "policies": "• Politiques de sécurité de base de données",
               "isolation": "• Isolation des données multi-locataires",
               "backup": "• Sauvegarde et restauration automatisées",
-              "audit": "• Journalisation d'audit et conformité",
+              "audit": "• Journal d’audit signé",
               "retention": "• Politiques de rétention des données",
-              "regulatory": "• Conformité réglementaire (GDPR, HIPAA)",
+              "regulatory": "• Contrôles d’appui à vos travaux de conformité",
               "monitoring": "• Surveillance des événements de sécurité"
             }
           },
           "compliance": {
-            "title": "Conformité et Standards"
+            "title": "Appui à la conformité",
+            "note": "Des contrôles qui appuient votre programme de conformité. Aucune certification n’est revendiquée."
           }
         },
         "overview": {
@@ -2524,8 +2656,8 @@
           "external": "Couche d'Accès Externe : Sécurité réseau, protection DDoS et contrôles d'accès",
           "auth": "<strong>Authentification et autorisation :</strong> Authentification multifacteur, RBAC et confiance des appareils",
           "app": "<strong>Sécurité applicative :</strong> Détection des menaces, chiffrement des identifiants et protection des données personnelles",
-          "data": "Protection des Données : Chiffrement au repos, audit et conformité",
-          "compliance": "Standards de Conformité : Conformité réglementaire et normes industrielles"
+          "data": "Protection des données : chiffrement des secrets, journal d’audit signé et conservation",
+          "compliance": "Appui à la conformité : des contrôles qui appuient vos propres travaux de conformité"
         }
       },
       "advanced": {
@@ -2552,7 +2684,7 @@
         "banking": {
           "title": "Traitement de documents bancaires et financiers",
           "items": {
-            "client": "Détection automatisée des données personnelles avant indexation",
+            "client": "Analyse des données personnelles avant indexation, avec une règle par collection : allow (par défaut), warn ou block",
             "zero": "Flux de traitement basés sur des modèles de documents",
             "anonymized": "Stockage de données anonymisées",
             "privacy": "Prise en charge de l'intégration de flux réglementés"
@@ -2570,37 +2702,17 @@
       },
       "compliance": {
         "title": "Conformité et Standards",
-        "subtitle": "Cadre de conformité complet pour les industries réglementées.",
-        "matrix": {
-          "title": "Matrice de Conformité Réglementaire",
-          "headers": {
-            "standard": "Standard",
-            "coverage": "Couverture",
-            "features": "Fonctionnalités",
-            "status": "Statut"
-          },
-          "values": {
-            "full": "Complet"
-          },
-          "features": {
-            "gdpr": "Anonymisation des données, gestion du consentement, droit à l'oubli",
-            "ccpa": "Droits des consommateurs, mécanismes d'opt-out, transparence des données",
-            "hipaa": "Chiffrement des données de santé, contrôles d'accès, pistes d'audit",
-            "sox": "Contrôles des rapports financiers, journalisation d'audit, intégrité des données",
-            "pci": "Protection des données de paiement, sécurité réseau, surveillance",
-            "iso": "Gestion de la sécurité de l'information, évaluation des risques"
-          },
-          "status": {
-            "compliant": "✅ Conforme"
-          }
-        },
+        "subtitle": "Des contrôles qui appuient vos travaux de conformité. Nous ne revendiquons aucune certification ni audit tiers ; la validation de votre déploiement vous revient.",
         "retention": {
-          "block": "# Politiques de rétention configurables\n- Les durées de rétention sont configurables par organisation\n- La rétention par défaut basée sur le consentement est de courte durée (heures, pas années)\n- Données documentaires : selon la politique de l'organisation\n- Fichiers de traitement temporaires : purgés automatiquement\n- Données personnelles : selon l'accord de consentement\n- Données bancaires : selon les exigences réglementaires"
+          "block": "# Conservation\n- Conversations archivées du personnel : 7 ans par défaut, réglable par organisation\n- Journal d’audit : jusqu’à 7 ans selon le type d’événement\n- Conservation liée au consentement : courte par défaut (heures, pas années)\n- Fichiers de traitement temporaires : purgés automatiquement"
+        },
+        "pii": {
+          "block": "# Documents : analysés avant indexation\n- Numéros de carte, IBAN, codes bancaires\n- Numéros d’identité nationale et de passeport\n- Règle par collection : allow (par défaut), warn ou block\n- Les documents ne sont pas anonymisés\n\n# Requêtes au modèle (LLM_PII_MASK_ENABLED, activé par défaut)\n- Numéros de carte, IBAN et d’identité, adresses e-mail, téléphones\n- Les noms et adresses ne sont pas masqués"
         }
       },
       "testing": {
-        "title": "Tests et Certifications de Sécurité",
-        "subtitle": "Validation et procédures de test de sécurité complètes.",
+        "title": "Sécuriser votre déploiement",
+        "subtitle": "Une installation auto-hébergée est exploitée et surveillée par vous. Raghim n’y a pas accès.",
         "pen": {
           "title": "Tests d'Intrusion",
           "items": {
@@ -2615,8 +2727,7 @@
           "items": {
             "realtime": "Détection des menaces en temps réel",
             "correlation": "Corrélation des événements de sécurité",
-            "response": "Réponse automatisée aux incidents",
-            "alwayson": "Surveillance 24/7"
+            "response": "Réponse automatisée aux incidents"
           }
         },
         "vuln": {
@@ -2639,9 +2750,6 @@
         },
         "banking_financial": {
           "title": "Conformité Bancaire et Financière",
-          "basel": "Bâle III : Gestion des risques et adéquation des fonds propres",
-          "mifid": "MiFID II : Instruments financiers et transparence des marchés",
-          "fatca": "FATCA : Conformité fiscale des comptes étrangers",
           "amlkvc": "AML/KYC : Lutte contre le blanchiment et connaissance du client"
         },
         "pii": {
@@ -2651,6 +2759,13 @@
         "retention": {
           "title": "Rétention des Données et Gouvernance",
           "block": "# Politiques de rétention configurables\n- Données utilisateurs : 7 ans (configurable)\n- Journaux d'audit : 3 ans (minimum réglementaire)\n- Données documentaires : Selon la politique de l'organisation\n- Fichiers temporaires : 30 jours\n- Données PII : Selon l'accord de consentement\n- Données bancaires : Selon les exigences réglementaires"
+        },
+        "operator": {
+          "upgrade": "Passez aux nouvelles versions",
+          "backup": "Sauvegardez la base de données et gardez une copie hors du serveur",
+          "disk": "Chiffrez le disque et restreignez l’accès à .env",
+          "monitor": "Surveillez les journaux et les alertes d’audit",
+          "test": "Menez vos propres tests de sécurité avant la mise en production"
         }
       }
     },
@@ -2726,8 +2841,8 @@
       },
       "automation": {
         "title": "Workflow Automation & MCP Integration",
-        "subtitle": "The platform includes a built-in workflow automation layer and Model Context Protocol (MCP) support for connecting external tools and systems.",
-        "connectors": "Workflow Connector Configuration",
+        "subtitle": "Connectez des outils et systèmes externes aux flux d'agents grâce aux connecteurs et au Model Context Protocol (MCP).",
+        "connectors": "Connecteurs",
         "mcp": "MCP Tool Integration",
         "agent_flows": "Agent Flow Triggers"
       }
@@ -2767,7 +2882,7 @@
         "docker_compose": "Docker Compose :",
         "docker_compose_value": "2.0+",
         "python": "Python :",
-        "python_value": "3.7+",
+        "python_value": "python3 (utilisé par le script de mise à niveau)",
         "git": "Git :",
         "git_value": "Dernière version",
         "gpu": "GPU / VRAM:",
@@ -2777,15 +2892,17 @@
       },
       "installation": {
         "title": "Installation",
-        "subtitle": "Déployez Raghim AI Entreprise en utilisant le package hors ligne.",
+        "subtitle": "Déployez Raghim AI Enterprise avec le paquet de version. Le serveur a besoin d’Internet pendant l’installation pour télécharger les images de conteneurs ; l’application fonctionne ensuite sans.",
         "download": "Télécharger le Package",
         "download_desc": "Après activation de votre licence, téléchargez le dernier paquet sur downloads.raghim.com :",
         "run_installer": "Exécuter l'installateur",
-        "run_installer_desc": "Exécutez install.sh, qui détecte automatiquement votre configuration réseau, génère un .env sécurisé et démarre la pile.",
+        "run_installer_desc": "Exécutez <code>install.sh</code>, qui détecte votre configuration réseau, génère un fichier <code>.env</code> avec des secrets et démarre les services.",
         "note_label": "Remarque :",
         "note": "install.sh détecte automatiquement votre configuration réseau et génère un fichier .env sécurisé automatiquement — aucune modification manuelle requise pour un déploiement par défaut.",
         "verify": "Vérifier l'Installation",
-        "verify_desc": "Vérifiez que tous les services fonctionnent correctement."
+        "verify_desc": "Vérifiez que tous les services fonctionnent correctement.",
+        "weights_label": "Chargez les poids du modèle :",
+        "weights": "Raghim ne télécharge jamais le modèle de langage. Placez les poids du modèle indiqué dans <code>VLLM_MODEL</code> (dans <code>.env</code>) dans le volume Docker <code>vllm_models</code> avant le démarrage du serveur de modèle. L’installateur indique le nom complet du volume si les poids sont absents."
       },
       "configuration": {
         "title": "Configuration",
@@ -2877,7 +2994,22 @@
         "cache_password_default": "Généré",
         "gpu_enabled_desc": "Activer l'accélération GPU",
         "frontend_url_desc": "URL d'accès Frontend",
-        "api_url_desc": "URL de l'API Backend"
+        "api_url_desc": "URL de l'API Backend",
+        "gpu_enabled_default": "Selon la détection du GPU",
+        "vllm_model_default": "Écrit dans .env par l’installateur",
+        "embedding_default": "Intégré",
+        "empty": "Vide",
+        "generated": "Généré",
+        "compose_default": "Défini dans le fichier compose",
+        "training_model_desc": "Modèle de base pour l’entraînement ; ses poids doivent être dans le volume vllm_models",
+        "sso_domains_desc": "Domaines de messagerie autorisés à se connecter par SSO. Vide, tout compte de votre fournisseur d’identité est accepté ; renseignez-le.",
+        "step_up_desc": "Demander un code de récupération lors d’une connexion par mot de passe depuis un appareil ou une adresse IP inconnus",
+        "pii_mask_desc": "Masquer les numéros de carte, IBAN, identifiants nationaux, e-mails et téléphones dans les requêtes envoyées au modèle (les noms ne sont pas couverts)",
+        "audit_key_desc": "Clé qui signe les entrées d’audit. Obligatoire ; conservez-la en lieu sûr.",
+        "audit_host_dir_desc": "Dossier du serveur, idéalement monté depuis une autre machine, pour une seconde copie de la chaîne d’audit. Demandé par l’installateur.",
+        "audit_dir_desc": "Mettre /app/audit_chain_copy pour écrire la seconde copie dans ce dossier",
+        "audit_url_desc": "Ou une adresse web de votre réseau qui reçoit la seconde copie",
+        "webhook_hosts_desc": "Hôtes internes que les webhooks peuvent appeler, par exemple votre SIEM (séparés par des virgules)"
       },
       "database": {
         "title": "Configuration Base de Données",
@@ -2895,7 +3027,8 @@
         "title": "Configuration Sécurité",
         "subtitle": "Configurez les paramètres de sécurité et les contrôles d'accès.",
         "auth_settings": "Paramètres Authentification",
-        "access_control": "Contrôle d'Accès"
+        "access_control": "Contrôle d'Accès",
+        "access_note": "Restreignez l’accès par adresse IP sur votre pare-feu ou proxy inverse. Les limites de débit et seuils d’abus des widgets se règlent par variables d’environnement."
       },
       "performance": {
         "title": "Optimisation Performance",
@@ -3178,6 +3311,38 @@
         "enterprise_community": "Communauté utilisateurs Entreprise",
         "best_practices": "Partage de bonnes pratiques",
         "feature_requests": "Demandes de fonctionnalités"
+      },
+      "r201": {
+        "curl": "Tester depuis le serveur : curl -k https://<app-domain>/api/health",
+        "connectors": {
+          "logs": "Consultez les journaux : docker compose -f docker-compose/docker-compose.yml --env-file .env logs --tail=100 backend worker",
+          "egress": "Définissez EGRESS_NETWORK=true dans .env et relancez ./install.sh pour ouvrir une route vers l’extérieur",
+          "admin": "Vérifiez qu’un administrateur de l’organisation a activé le connecteur dans les paramètres de sécurité",
+          "title": "Échecs de connecteurs",
+          "symptoms": "Symptômes : les flux utilisant des connecteurs externes échouent, expirent ou renvoient des erreurs"
+        },
+        "vllm_ps": "Vérifiez que le conteneur vLLM fonctionne : docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps",
+        "smaller": "Utilisez un VLLM_MODEL plus petit",
+        "clogs": "Consultez les journaux : docker compose -f docker-compose/docker-compose.yml --env-file .env logs",
+        "cver": "Vérifiez la version de Docker Compose : docker compose version",
+        "hub": "Vérifiez que le serveur peut joindre Docker Hub (requis à l’installation et à la mise à niveau, pas en fonctionnement)",
+        "pull": "Relancez docker compose -f docker-compose/docker-compose.yml --env-file .env pull",
+        "relogin": "Reconnectez-vous (les sessions ne sont pas renouvelées)",
+        "timeout": "Vérifiez la durée de session de l’organisation",
+        "sso": "Vérifiez SSO_ENABLED=true dans .env et que le domaine de l’utilisateur figure dans SSO_ALLOWED_EMAIL_DOMAINS (vide, tout compte de votre fournisseur d’identité est accepté)",
+        "cuda": "Vérifiez le support GPU de Docker : docker run --rm --gpus all nvidia/cuda:12.0.0-base-ubuntu22.04 nvidia-smi",
+        "gpups": "Vérifiez que le profil GPU fonctionne : docker compose -f docker-compose/docker-compose.yml -f docker-compose/docker-compose.gpu.yml --env-file .env --profile gpu ps",
+        "vllm": {
+          "logs": "Lisez le journal : docker logs raghim-vllm --tail 50",
+          "weights": "Modèle introuvable : chargez les poids de VLLM_MODEL dans le volume vllm_models (guide de déploiement)",
+          "title": "Le serveur de modèles redémarre en boucle",
+          "symptoms": "Symptômes : le conteneur raghim-vllm redémarre et le backend ne devient jamais opérationnel"
+        },
+        "tools": {
+          "backup": "Sauvegarde manuelle",
+          "export": "Exporter une sauvegarde",
+          "logs": "Journaux des services"
+        }
       }
     },
     "examples": {
@@ -3446,7 +3611,7 @@
           "log_analysis_label": "Analyse des Logs :",
           "log_analysis": "Révision et analyse régulières des logs",
           "worker_label": "Worker monitoring:",
-          "worker": "Surveillez le conteneur raghim-worker en plus des services principaux — les échecs de traitement des documents apparaissent ici en premier",
+          "worker": "Surveillez le conteneur raghim-worker en plus des services principaux — les échecs de traitement des documents apparaissent ici en premier : docker logs raghim-worker",
           "connector_label": "Connector service health:",
           "connector": "Periodically verify all connector service containers are running; failures here cause agent flow tool calls to fail silently"
         },
@@ -3472,7 +3637,8 @@
           "security_alerts": "Tentatives de connexion échouées, activité suspecte",
           "performance_alerts_label": "Alertes de Performance :",
           "performance_alerts": "Seuils de temps de réponse"
-        }
+        },
+        "audit_trail": "Piste d’audit : le propriétaire de l’organisation désigne des auditeurs, qui la consultent et l’exportent sous Administration"
       }
     }
   }

@@ -127,7 +127,7 @@
                                     <tr>
                                         <td><code>GPU_ENABLED</code></td>
                                         <td data-translate="configuration.environment.gpu_enabled_desc">Enable GPU acceleration</td>
-                                        <td>true</td>
+                                        <td data-translate="configuration.environment.gpu_enabled_default">Set by GPU detection</td>
                                     </tr>
                                     <tr>
                                         <td><code>LLM_PROVIDER</code></td>
@@ -142,7 +142,7 @@
                                     <tr>
                                         <td><code>VLLM_MODEL</code></td>
                                         <td>Model name served by your vLLM instance</td>
-                                        <td><code>&lt;self-hosted-model-default&gt;</code></td>
+                                        <td data-translate="configuration.environment.vllm_model_default">Written to .env by the installer</td>
                                     </tr>
                                     <tr>
                                         <td><code>EGRESS_NETWORK</code></td>
@@ -157,7 +157,7 @@
                                     <tr>
                                         <td><code>EMBEDDING_MODEL</code></td>
                                         <td>Multilingual embedding model (bundled in image)</td>
-                                        <td><code>&lt;multilingual-embedding-default&gt;</code></td>
+                                        <td data-translate="configuration.environment.embedding_default">Bundled</td>
                                     </tr>
                                     <tr>
                                         <td><code>ALLOWED_ORIGINS</code></td>
@@ -176,8 +176,8 @@
                                     </tr>
                                     <tr>
                                         <td><code>ENABLE_API_DOCS</code></td>
-                                        <td>Expose OpenAPI docs at /docs and /redoc. Disable in production.</td>
-                                        <td><code>true</code></td>
+                                        <td>Expose OpenAPI docs at /docs and /redoc. Keep off in production.</td>
+                                        <td><code>false</code></td>
                                     </tr>
                                     <tr>
                                         <td><code>RUN_MIGRATIONS_ON_STARTUP</code></td>
@@ -199,7 +199,52 @@
                                         <td data-translate="configuration.environment.api_url_desc">Backend API URL</td>
                                         <td>https://&lt;api-domain&gt;</td>
                                     </tr>
-                                </tbody>
+                                <tr>
+<td><code>VLLM_TRAINING_MODEL</code></td>
+<td data-translate="configuration.environment.training_model_desc">Base model used for training; its weights must be in the <code>vllm_models</code> volume</td>
+<td data-translate="configuration.environment.compose_default">Set in the compose file</td>
+</tr>
+<tr>
+<td><code>SSO_ALLOWED_EMAIL_DOMAINS</code></td>
+<td data-translate="configuration.environment.sso_domains_desc">Email domains allowed to sign in with SSO. <strong>Empty allows every account at your identity provider</strong>; set it.</td>
+<td data-translate="configuration.environment.empty">Empty</td>
+</tr>
+<tr>
+<td><code>LOGIN_DEVICE_STEP_UP</code></td>
+<td data-translate="configuration.environment.step_up_desc">Ask for a recovery code on a password sign-in from an unknown device or IP address</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>LLM_PII_MASK_ENABLED</code></td>
+<td data-translate="configuration.environment.pii_mask_desc">Mask card, IBAN, national ID, email and phone values in requests sent to the model (names are not covered)</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>AUDIT_HMAC_KEY</code></td>
+<td data-translate="configuration.environment.audit_key_desc">Key that signs audit entries. Required; keep it safe.</td>
+<td data-translate="configuration.environment.generated">Generated</td>
+</tr>
+<tr>
+<td><code>AUDIT_CHAIN_COPY_HOST_DIR</code></td>
+<td data-translate="configuration.environment.audit_host_dir_desc">Folder on the host, ideally mounted from another machine, for a second copy of the audit chain. Asked by the installer.</td>
+<td data-translate="configuration.environment.empty">Empty</td>
+</tr>
+<tr>
+<td><code>AUDIT_CHAIN_HEAD_DIR</code></td>
+<td data-translate="configuration.environment.audit_dir_desc">Set to <code>/app/audit_chain_copy</code> to write the second copy into that folder</td>
+<td data-translate="configuration.environment.empty">Empty</td>
+</tr>
+<tr>
+<td><code>AUDIT_CHAIN_HEAD_URL</code></td>
+<td data-translate="configuration.environment.audit_url_desc">Or a web address on your network that receives the second copy</td>
+<td data-translate="configuration.environment.empty">Empty</td>
+</tr>
+<tr>
+<td><code>WEBHOOK_ALLOWED_HOSTS</code></td>
+<td data-translate="configuration.environment.webhook_hosts_desc">Internal hosts that webhooks may call, such as your SIEM (comma-separated)</td>
+<td data-translate="configuration.environment.empty">Empty</td>
+</tr>
+</tbody>
                             </table>
                         </div>
 
@@ -250,10 +295,9 @@ REDIS_PASSWORD=secure_password</code></pre>
                             <div class="code-block">
                                 <pre><code># vLLM — self-hosted inference (data stays on your infrastructure)
 VLLM_BASE_URL=http://vllm:8000
-VLLM_MODEL=&lt;self-hosted-model-default&gt;
+VLLM_MODEL=&lt;model-name&gt;   # weights must already be in the vllm_models volume
 
-# Embeddings (multilingual model bundled in image)
-EMBEDDING_MODEL=&lt;multilingual-embedding-default&gt;</code></pre>
+# The embedding model is bundled in the image; no setting is needed</code></pre>
                             </div>
                         </div>
 
@@ -261,7 +305,7 @@ EMBEDDING_MODEL=&lt;multilingual-embedding-default&gt;</code></pre>
                             <h3 data-translate="configuration.ai_models.performance_settings">Model Server Settings</h3>
                             <div class="code-block">
                                 <pre><code># Context length and GPU memory share of the model server
-VLLM_MAX_MODEL_LEN=&lt;context-length&gt;
+VLLM_MAX_MODEL_LEN=12288
 VLLM_GPU_MEMORY_UTILIZATION=0.90
 VLLM_TENSOR_PARALLEL_SIZE=1   # number of GPUs the model is split across</code></pre>
                             </div>
@@ -283,13 +327,15 @@ SSO_ENABLED=false
 SSO_OIDC_DISCOVERY_URL=https://idp.example.com/.well-known/openid-configuration
 SSO_CLIENT_ID=your-client-id
 SSO_CLIENT_SECRET=your-client-secret
-SSO_PROVIDER_NAME=SSO</code></pre>
+SSO_PROVIDER_NAME=SSO
+# Empty allows every account at your identity provider
+SSO_ALLOWED_EMAIL_DOMAINS=yourcompany.com</code></pre>
                             </div>
                         </div>
 
                         <div class="integration-section">
                             <h3 data-translate="configuration.security.access_control">CORS &amp; Cookie Configuration</h3>
-                            <p>IP whitelisting is managed per-user through the application (not an environment variable). Widget-specific rate limits and abuse thresholds are configurable via environment variables.</p>
+                            <p data-translate="configuration.security.access_note">Restrict access by IP address at your firewall or reverse proxy. Widget rate limits and abuse thresholds are configurable with environment variables.</p>
                             <div class="code-block">
                                 <pre><code># CORS — restrict to your actual domains
 ALLOWED_ORIGINS=https://your-app-domain.com,https://your-api-domain.com
@@ -372,7 +418,7 @@ LOG_LEVEL=INFO</code></pre>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

@@ -110,40 +110,29 @@
     this.token = token;
   }
 
-  async request(endpoint, options = {}) {
-    const response = await fetch(`${this.apiUrl}${endpoint}`, {
-      headers: {
-        'Authorization': `Bearer ${this.token}`,
-        'Content-Type': 'application/json',
-        ...options.headers
-      },
-      ...options
-    });
-    return response.json();
-  }
-
-  async uploadDocument(file) {
+  async uploadDocument(file, collectionName) {
     const formData = new FormData();
-    formData.append('file', file);
-    
-    const response = await fetch(`${this.apiUrl}/documents/upload`, {
+    formData.append('files', file);
+    formData.append('collection_name', collectionName);
+
+    const response = await fetch(`${this.apiUrl}/documents/upload/background`, {
       method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${this.token}`
-      },
+      headers: { 'Authorization': `Bearer ${this.token}` },
       body: formData
     });
-    return response.json();
+    return response.json();  // includes task_id
   }
 
-  async sendQuery(message, collectionId) {
-    return this.request('/chat', {
+  async sendQuery(message, collections) {
+    const response = await fetch(`${this.apiUrl}/chat/agentic`, {
       method: 'POST',
-      body: JSON.stringify({
-        message,
-        collection_id: collectionId
-      })
+      headers: {
+        'Authorization': `Bearer ${this.token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message, collections })
     });
+    return response.json();
   }
 }</code></pre>
                             </div>
@@ -157,17 +146,12 @@
 const client = new RaghimAIClient('https://&lt;your-domain&gt;/api', 'your-jwt-token');
 
 // Upload document
-const fileInput = document.getElementById('file-input');
-const file = fileInput.files[0];
-const uploadResult = await client.uploadDocument(file);
+const file = document.getElementById('file-input').files[0];
+const upload = await client.uploadDocument(file, 'my-docs');
 
-// Send query
-const response = await client.sendQuery(
-  'What is this document about?',
-  uploadResult.collection_id
-);
-
-console.log(response.message);</code></pre>
+// Send query (once processing has finished)
+const answer = await client.sendQuery('What is this document about?', ['my-docs']);
+console.log(answer.response, answer.sources);</code></pre>
                             </div>
                         </div>
                     </section>
@@ -180,43 +164,33 @@ console.log(response.message);</code></pre>
                             <h3 data-translate="examples.python.python_client">Python Client</h3>
                             <div class="code-block">
                                 <pre><code>import requests
-import json
 
 class RaghimAIClient:
     def __init__(self, api_url, token):
         self.api_url = api_url
-        self.token = token
-        self.headers = {
-            'Authorization': f'Bearer {token}',
-            'Content-Type': 'application/json'
-        }
+        self.headers = {'Authorization': f'Bearer {token}'}
 
-    def upload_document(self, file_path):
+    def upload_document(self, file_path, collection_name):
         with open(file_path, 'rb') as f:
-            files = {'file': f}
-            headers = {'Authorization': f'Bearer {self.token}'}
             response = requests.post(
-                f'{self.api_url}/documents/upload',
-                files=files,
-                headers=headers
+                f'{self.api_url}/documents/upload/background',
+                files={'files': f},
+                data={'collection_name': collection_name},
+                headers=self.headers
             )
         return response.json()
 
-    def send_query(self, message, collection_id):
-        data = {
-            'message': message,
-            'collection_id': collection_id
-        }
-        response = requests.post(
-            f'{self.api_url}/chat',
-            json=data,
+    def upload_status(self, task_id):
+        response = requests.get(
+            f'{self.api_url}/documents/upload/status/{task_id}',
             headers=self.headers
         )
         return response.json()
 
-    def get_documents(self):
-        response = requests.get(
-            f'{self.api_url}/documents',
+    def send_query(self, message, collections):
+        response = requests.post(
+            f'{self.api_url}/chat/agentic',
+            json={'message': message, 'collections': collections},
             headers=self.headers
         )
         return response.json()</code></pre>
@@ -230,20 +204,12 @@ class RaghimAIClient:
 client = RaghimAIClient('https://&lt;your-domain&gt;/api', 'your-jwt-token')
 
 # Upload document
-result = client.upload_document('document.pdf')
-print(f"Document uploaded: {result['documentId']}")
+upload = client.upload_document('document.pdf', 'my-docs')
+print(client.upload_status(upload['task_id']))
 
-# Send query
-response = client.send_query(
-    'Summarize this document',
-    result['collection_id']
-)
-print(f"AI Response: {response['message']}")
-
-# List documents
-documents = client.get_documents()
-for doc in documents:
-    print(f"Document: {doc['name']}")</code></pre>
+# Send query (once processing has finished)
+answer = client.send_query('Summarize this document', ['my-docs'])
+print(answer['response'])</code></pre>
                             </div>
                         </div>
                     </section>
@@ -255,13 +221,10 @@ for doc in documents:
                         <div class="integration-section">
                             <h3 data-translate="examples.curl.authentication">Authentication</h3>
                             <div class="code-block">
-                                <pre><code># Login to get token
-curl -X POST https://&lt;your-domain&gt;/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "username": "your-username",
-    "password": "your-password"
-  }'</code></pre>
+                                <pre><code># Login to get token (form fields, not JSON)
+curl -X POST https://&lt;your-domain&gt;/api/token \
+  -d "username=your-username" \
+  -d "password=your-password"</code></pre>
                             </div>
                         </div>
 
@@ -269,9 +232,10 @@ curl -X POST https://&lt;your-domain&gt;/api/auth/login \
                             <h3 data-translate="examples.curl.document_upload">Document Upload</h3>
                             <div class="code-block">
                                 <pre><code># Upload document
-curl -X POST https://&lt;your-domain&gt;/api/documents/upload \
+curl -X POST https://&lt;your-domain&gt;/api/documents/upload/background \
   -H "Authorization: Bearer YOUR_JWT_TOKEN" \
-  -F "file=@document.pdf"</code></pre>
+  -F "files=@document.pdf" \
+  -F "collection_name=my-docs"</code></pre>
                             </div>
                         </div>
 
@@ -279,12 +243,12 @@ curl -X POST https://&lt;your-domain&gt;/api/documents/upload \
                             <h3 data-translate="examples.curl.send_query">Send Query</h3>
                             <div class="code-block">
                                 <pre><code># Send AI query
-curl -X POST https://&lt;your-domain&gt;/api/chat \
+curl -X POST https://&lt;your-domain&gt;/api/chat/agentic \
   -H "Authorization: Bearer YOUR_JWT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "message": "What is this document about?",
-    "collection_id": "your-collection-id"
+    "collections": ["my-docs"]
   }'</code></pre>
                             </div>
                         </div>
@@ -296,16 +260,16 @@ curl -X POST https://&lt;your-domain&gt;/api/chat \
 
                         <div class="integration-section">
                             <h3 data-translate="examples.widget.basic_widget">Basic Widget</h3>
-                            <p>Each widget is generated from the Admin → Widgets interface, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page as-is — no separate initialization script is required.</p>
+                            <p>Each widget is generated from the Connections → Website chat page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page as-is — no separate initialization script is required.</p>
                             <div class="code-block">
-                                <pre><code>&lt;!-- Illustrative only: paste the generated snippet from Admin -&gt; Widgets -&gt; Embed Code --&gt;
+                                <pre><code>&lt;!-- Illustrative only: paste the generated snippet from Connections -&gt; Website chat -&gt; Get Code --&gt;
 &lt;!-- note: "Actual markup is versioned per deployment profile" --&gt;</code></pre>
                             </div>
                         </div>
 
                         <div class="integration-section">
                             <h3 data-translate="examples.widget.custom_styled_widget">Custom Styled Widget</h3>
-                            <p>Theme, position, colors, and font are configured in the Admin → Widgets interface and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</p>
+                            <p>Theme, position, colors, and font are configured in the Connections → Website chat page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</p>
                         </div>
                     </section>
 
@@ -398,7 +362,7 @@ curl -X POST https://&lt;your-domain&gt;/api/voice/&lt;synthesis-operation&gt; \
 curl -X GET https://&lt;your-domain&gt;/api/mcp-tools/&lt;list-operation&gt; \
   -H "Authorization: Bearer YOUR_JWT_TOKEN"</code></pre>
                             </div>
-                            <p>MCP tools are invoked within agent flows — they are not called directly via the public REST API. Configure MCP servers through <strong>Admin → MCP Tools</strong> and reference them in flow node configurations.</p>
+                            <p>MCP tools are invoked within agent flows — they are not called directly via the public REST API. Configure MCP servers through <strong>Connections → Connectors</strong> and reference them in flow node configurations.</p>
                         </div>
                     </section>
                 </div>
@@ -431,7 +395,7 @@ curl -X GET https://&lt;your-domain&gt;/api/mcp-tools/&lt;list-operation&gt; \
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

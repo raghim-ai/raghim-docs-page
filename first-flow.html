@@ -78,13 +78,14 @@
             <div class="info-box"><strong>Flows in one line:</strong> a flow is a saved sequence of steps your agent runs automatically, for example <em>Start, search your documents, write the answer, End</em>.</div>
 
             <section class="integration-section"><h2>1. Pick a starting point</h2>
-            <p>Open <strong>Flows</strong> and choose <strong>New from template</strong>. Good first choices:</p>
+            <p>Open <strong>Autopilots</strong> in the top bar. The quickest start is to describe what you want under <strong>What should run on autopilot?</strong> and click <strong>Build it</strong>, or to use one of the ready-made autopilots. The builder shows what still needs to be set up, lets you change the steps by chatting, test it, and then <strong>Turn on</strong>.</p>
+            <p>To build on the canvas instead, open <strong>Diagrams</strong> and choose <strong>New from template</strong> from the More (&#8942;) menu. Good first choices:</p>
             <ul>
-              <li><strong>Knowledge assistant:</strong> Start, document search, answer, End. Ideal for an internal wiki or HR questions.</li>
-              <li><strong>Data analyst:</strong> Start, database query, answer, End. For tables and summaries without documents.</li>
-              <li><strong>Blank:</strong> only Start and End, for building from scratch.</li>
+              <li><strong>Knowledge Assistant:</strong> Start, document search, answer, End. Ideal for an internal wiki or HR questions.</li>
+              <li><strong>Data Analyst:</strong> Start, database query, answer, End. For tables and summaries without documents.</li>
+              <li><strong>Blank Canvas:</strong> only Start and End, for building from scratch.</li>
             </ul>
-            <p>Prefer to describe it? Use <strong>Generate flow draft</strong> from the More (&#8942;) menu, write what you want in a sentence or two, and click <strong>Generate</strong>. The draft is saved but not live, so you can review it first.</p></section>
+            <p>The <strong>Runs</strong> page lists what your flows have done.</p></section>
 
             <section class="integration-section"><h2>2. Adjust the steps</h2>
             <p>Use <strong>+ Tool</strong> to add things the flow can do (document search, SQL, MCP tools) and <strong>+ Logic</strong> for guardrails and decisions. Click a step to set it up. For a document search step, you must select the collections it may use. A flow needs exactly one <strong>Start</strong> node, and every step must be connected.</p></section>
@@ -93,8 +94,8 @@
             <p>Save the flow, then send a test message in <strong>Preview</strong>. You will see the agent's reply and can open each step's output to see what it did. Fix anything odd before deploying.</p></section>
 
             <section class="integration-section"><h2>4. Deploy</h2>
-            <p>Click <strong>Deploy</strong> (you must save first). Once deployed, the Agent and your widgets use this flow. You can also turn on failure alerts, which email you if the flow fails repeatedly, and share a flow with your organization.</p>
-            <div class="info-box"><strong>Safe by design:</strong> editing and drafting never make a flow live. Only a person pressing Deploy does, including when you build flows from an AI assistant over <a href="mcp-setup.html">MCP</a>.</div></section>
+            <p>On the canvas, click <strong>Deploy</strong> (you must save first). Once deployed, the flow is the default for your chat. To let it receive messages from channels, start it as well. You can also turn on failure alerts, which email you if the flow fails repeatedly, and share a flow with your organization.</p>
+            <div class="info-box"><strong>Safe by design:</strong> editing and drafting never make a flow live. Only a person pressing Deploy or Turn on does, including when you build flows from an AI assistant over <a href="mcp-setup.html">MCP</a>.</div></section>
 
             <section class="integration-section"><h2>Next</h2>
             <p>Run flows from code or an AI assistant: <a href="mcp-setup.html">MCP Setup</a> and the <a href="api-quickstart.html">API Quickstart</a>.</p></section>
@@ -129,7 +130,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>

@@ -115,7 +115,7 @@
                                 <ul>
                                     <li><strong data-translate="quick_start.prerequisites.docker">Docker:</strong> <span data-translate="quick_start.prerequisites.docker_value">20.10+</span></li>
                                     <li><strong data-translate="quick_start.prerequisites.docker_compose">Docker Compose:</strong> <span data-translate="quick_start.prerequisites.docker_compose_value">2.0+</span></li>
-                                    <li><strong data-translate="quick_start.prerequisites.python">Python:</strong> <span data-translate="quick_start.prerequisites.python_value">3.10+</span></li>
+                                    <li><strong data-translate="quick_start.prerequisites.python">Python:</strong> <span data-translate="quick_start.prerequisites.python_value">python3 (used by the upgrade script)</span></li>
                                     <li><strong data-translate="quick_start.prerequisites.git">Git:</strong> <span data-translate="quick_start.prerequisites.git_value">Latest version</span></li>
                                 </ul>
                             </div>
@@ -124,7 +124,7 @@
 
                     <section id="installation">
                         <h2 data-translate="quick_start.installation.title">Installation</h2>
-                        <p data-translate="quick_start.installation.subtitle">Deploy Raghim AI Enterprise using the offline package.</p>
+                        <p data-translate="quick_start.installation.subtitle">Deploy Raghim AI Enterprise using the release package. The server needs internet access during installation to pull the container images; the application then runs without it.</p>
 
                         <div class="deployment-steps">
                             <div class="step">
@@ -132,7 +132,7 @@
                                 <div class="step-content">
                                     <h3 data-translate="quick_start.installation.download">Download Package</h3>
                                     <p data-translate="quick_start.installation.download_desc">After activating your license, download the latest package from downloads.raghim.com:</p>
-                                    <p class="latest-download"><a class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.0.zip">Download raghim-enterprise-2.0.0.zip</a><br><small data-latest-sha256></small></p>
+                                    <p class="latest-download"><a class="btn btn-primary" data-latest-download href="https://downloads.raghim.com/enterprise/raghim-enterprise-2.0.1.zip">Download raghim-enterprise-2.0.1.zip</a><br><small data-latest-sha256></small></p>
                                     <div class="code-block">
                                         <pre><code># Extract the package
 unzip raghim-enterprise-&lt;version&gt;.zip
@@ -145,13 +145,25 @@ cd raghim-enterprise-&lt;version&gt;</code></pre>
                                 <div class="step-number">2</div>
                                 <div class="step-content">
                                     <h3 data-translate="quick_start.installation.run_installer">Run the Installer</h3>
-                                    <p data-translate="quick_start.installation.run_installer_desc">Run <code>install.sh</code>, which auto-detects your network configuration, generates a secure <code>.env</code>, and starts the stack.</p>
+                                    <p data-translate="quick_start.installation.run_installer_desc">Run <code>install.sh</code>, which detects your network configuration, generates a <code>.env</code> with secrets, and starts the stack.</p>
                                     <div class="code-block">
                                         <pre><code>./install.sh</code></pre>
                                     </div>
                                     <div class="info-box">
                                         <strong data-translate="quick_start.installation.note_label">Note:</strong> <span data-translate="quick_start.installation.note"><code>install.sh</code> auto-detects your network configuration and generates a secure <code>.env</code> file automatically — no manual editing required for a default deployment.</span>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="info-box">
+                                <strong data-translate="quick_start.installation.weights_label">Load the model weights:</strong> <span data-translate="quick_start.installation.weights">Raghim never downloads the language model. Put the weights of the model named in <code>VLLM_MODEL</code> (in <code>.env</code>) into the <code>vllm_models</code> Docker volume before the model server starts. The installer tells you the full volume name if the weights are missing.</span>
+                                <div class="code-block">
+                                    <pre><code># On a machine with internet access
+HF_HOME="$PWD/hf" hf download &lt;your VLLM_MODEL&gt;
+
+# Copy the hf folder to the server, then
+docker run --rm -v &lt;vllm_models volume&gt;:/cache -v "$PWD/hf:/src:ro" alpine cp -a /src/. /cache/
+./install.sh</code></pre>
                                 </div>
                             </div>
 
@@ -263,11 +275,11 @@ Password: &lt;generated at deployment time — see your .env / secrets output&gt
                         <p>Run these copy-tested checks after initial setup:</p>
                         <div class="code-block">
                             <pre><code># 1) Containers and health
-docker compose ps
+docker compose -f docker-compose/docker-compose.yml --env-file .env ps
 curl -s https://&lt;api-domain&gt;/&lt;health-endpoint&gt;
 
 # 2) Model server reachable from the backend
-docker compose exec backend sh -c 'curl -s $VLLM_BASE_URL/v1/models'
+docker compose -f docker-compose/docker-compose.yml --env-file .env exec backend sh -c 'curl -s $VLLM_BASE_URL/v1/models'
 
 # 3) Frontend reachability
 curl -I https://&lt;app-domain&gt;</code></pre>
@@ -338,7 +350,7 @@ curl -I https://&lt;app-domain&gt;</code></pre>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.0</p>
+                <p data-translate="footer.copyright">&copy; 2026 Raghim SARL. All rights reserved. Enterprise Agent Platform v2.0.1</p>
             </div>
         </div>
     </footer>
