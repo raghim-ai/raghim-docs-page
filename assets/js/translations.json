@@ -272,7 +272,7 @@
       },
       "header": {
         "title": "Deployment Guide",
-        "subtitle": "Complete guide for deploying Raghim AI Enterprise Agent Platform"
+        "subtitle": "Enterprise guide for deploying Raghim AI Enterprise Agent Platform"
       },
       "toc": {
         "title": "Table of Contents",
@@ -534,11 +534,11 @@
         },
         "db": {
           "title": "Database Connection",
-          "symptoms": "Database connection errors",
-          "status": "Check PostgreSQL container status",
-          "credentials": "Verify database credentials",
-          "network": "Check network connectivity",
-          "logs": "Review database logs"
+          "symptoms": "Database connection errors or vector search failures",
+          "status": "Check PostgreSQL container status: docker logs raghim-postgres",
+          "credentials": "Verify database credentials in .env",
+          "network": "Check network connectivity between containers",
+          "logs": "Review database logs: docker ps | grep raghim-postgres"
         }
       },
       "licensing": {
@@ -552,7 +552,7 @@
         },
         "get": {
           "title": "Getting a License",
-          "desc": "Activate or purchase a license at <a href=\"https://www.raghim.com/login\">raghim.com</a>, or contact <a href=\"mailto:sales@raghim.com\">sales@raghim.com</a>. The admin dashboard shows your current license status and remaining trial/grace time at any point."
+          "desc": "Activate or purchase a license at raghim.com, or contact sales@raghim.com. The admin dashboard shows your current license status and remaining trial/grace time at any point."
         }
       },
       "network": {
@@ -622,9 +622,9 @@
           "title": "Single Sign-On (SSO)",
           "items": {
             "saml": "SAML 2.0 integration",
-            "oauth": "OAuth 2.0 support",
+            "oauth": "OpenID Connect (OIDC) / OAuth 2.0",
             "ldap": "LDAP/Active Directory",
-            "custom": "Custom SSO providers"
+            "custom": "OIDC-compatible identity providers (Okta, Azure AD, Google Workspace, etc.)"
           }
         },
         "session": {
@@ -711,7 +711,7 @@
           "geo": "Geographic Restrictions: Block access from certain countries",
           "vpn": "VPN Detection: Detect and block VPN traffic",
           "rate": "Rate Limiting: limits sign-in attempts and widget requests to curb abuse",
-          "widget": "<strong>Widget Domain Restrictions:</strong> Restrict embeddable widgets to approved domains"
+          "widget": "Widget Domain Restrictions: Restrict embeddable widgets to approved domains"
         },
         "cors": {
           "title": "CORS Configuration"
@@ -798,7 +798,7 @@
             "items": {
               "jwt": "• JWT Token Authentication",
               "mfa": "• Multi-Factor Authentication (MFA)",
-              "sso": "• Single Sign-On (SSO)",
+              "sso": "• SSO via OpenID Connect (OIDC)",
               "rbac": "• Role-Based Access Control (RBAC)",
               "rls": "• Device Recognition & Trust",
               "session": "• Session Management"
@@ -838,8 +838,8 @@
         "overview": {
           "title": "Security Layer Overview",
           "external": "External Access Layer: Network security, DDoS protection, and access controls",
-          "auth": "<strong>Authentication & Authorization:</strong> Multi-factor authentication, RBAC, and device trust",
-          "app": "<strong>Application Security:</strong> Threat detection, credential encryption, and PII protection",
+          "auth": "Authentication & Authorization: Multi-factor authentication, RBAC, and device trust",
+          "app": "Application Security: Threat detection, credential encryption, and PII protection",
           "data": "Data Protection: Secret encryption, signed audit logging and retention",
           "compliance": "Compliance Support: Controls that support your own compliance work"
         }
@@ -949,7 +949,7 @@
       },
       "header": {
         "title": "Integration Guide",
-        "subtitle": "Complete integration guide for Raghim AI Enterprise Agent Platform"
+        "subtitle": "Enterprise integration guide for Raghim AI Enterprise Agent Platform"
       },
       "toc": {
         "title": "Integration Topics",
@@ -1018,6 +1018,22 @@
         "connectors": "Connectors",
         "mcp": "MCP Tool Integration",
         "agent_flows": "Agent Flow Triggers"
+      },
+      "widget": {
+        "generated": "Each widget is generated from the Widgets page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page — no separate script initialization required.",
+        "theme": "Widget theme, position, and color options are configured on the Widgets page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed."
+      },
+      "connectors": {
+        "setup": "Connectors are set up on the Connectors page. They include OAuth-based connections to third-party cloud storage and SaaS data sources, whose actions can be used in agent flows."
+      },
+      "mcp": {
+        "add": "Add MCP servers via the Connectors page. Each server exposes a set of callable tools available within flow nodes."
+      },
+      "databases": {
+        "sql": "Connect SQL databases (PostgreSQL, MySQL, Oracle) to enable natural-language-to-SQL query flows within the agent engine."
+      },
+      "flows": {
+        "triggers": "Agent flows can be triggered by a webhook call, on a schedule, or by incoming events. Flows support conditional branching, human approval steps, and multi-step tool execution."
       }
     },
     "quick_start": {
@@ -1069,19 +1085,19 @@
         "download": "Download Package",
         "download_desc": "After activating your license, download the latest package from downloads.raghim.com:",
         "run_installer": "Run the Installer",
-        "run_installer_desc": "Run <code>install.sh</code>, which detects your network configuration, generates a <code>.env</code> with secrets, and starts the stack.",
+        "run_installer_desc": "Run install.sh, which detects your network configuration, generates a .env with secrets, and starts the stack.",
         "note_label": "Note:",
         "note": "install.sh auto-detects your network configuration and generates a secure .env file automatically — no manual editing required for a default deployment.",
         "verify": "Verify Installation",
         "verify_desc": "Check that all services are running correctly.",
         "weights_label": "Load the model weights:",
-        "weights": "Raghim never downloads the language model. Put the weights of the model named in <code>VLLM_MODEL</code> (in <code>.env</code>) into the <code>vllm_models</code> Docker volume before the model server starts. The installer tells you the full volume name if the weights are missing."
+        "weights": "Raghim never downloads the language model. Put the weights of the model named in VLLM_MODEL (in .env) into the vllm_models Docker volume before the model server starts. The installer tells you the full volume name if the weights are missing."
       },
       "configuration": {
         "title": "Configuration",
         "subtitle": "Configure your Raghim AI Enterprise system for your environment.",
         "env_vars": "Environment Variables",
-        "admin_setup": "Admin User Setup",
+        "admin_setup": "Default Administrator Account",
         "admin_setup_desc": "A default administrator account is created automatically during first boot. A random password is generated at deployment time and written to your environment configuration and a local secrets file — it is never a fixed default."
       },
       "first_steps": {
@@ -1139,7 +1155,7 @@
       },
       "header": {
         "title": "Configuration Guide",
-        "subtitle": "Complete configuration guide for Raghim AI Enterprise Agent Platform"
+        "subtitle": "Enterprise configuration guide for Raghim AI Enterprise Agent Platform"
       },
       "toc": {
         "title": "Configuration Topics",
@@ -1182,7 +1198,8 @@
         "audit_host_dir_desc": "Folder on the host, ideally mounted from another machine, for a second copy of the audit chain. Asked by the installer.",
         "audit_dir_desc": "Set to /app/audit_chain_copy to write the second copy into that folder",
         "audit_url_desc": "Or a web address on your network that receives the second copy",
-        "webhook_hosts_desc": "Internal hosts that webhooks may call, such as your SIEM (comma-separated)"
+        "webhook_hosts_desc": "Internal hosts that webhooks may call, such as your SIEM (comma-separated)",
+        "api_docs_desc": "Expose OpenAPI docs at /docs and /redoc. Keep off in production."
       },
       "database": {
         "title": "Database Configuration",
@@ -1200,13 +1217,13 @@
         "title": "Security Configuration",
         "subtitle": "Configure security settings and access controls.",
         "auth_settings": "Authentication Settings",
-        "access_control": "Access Control",
+        "access_control": "CORS & Cookie Configuration",
         "access_note": "Restrict access by IP address at your firewall or reverse proxy. Widget rate limits and abuse thresholds are configurable with environment variables."
       },
       "performance": {
         "title": "Performance Tuning",
         "subtitle": "Optimize system performance for your environment.",
-        "resource_allocation": "Resource Allocation",
+        "resource_allocation": "Resource Allocation (Docker Compose)",
         "optimization_settings": "Optimization Settings"
       }
     },
@@ -1217,7 +1234,7 @@
       },
       "header": {
         "title": "API Reference",
-        "subtitle": "Complete API documentation for Raghim AI Enterprise Agent Platform"
+        "subtitle": "Enterprise API documentation for Raghim AI Enterprise Agent Platform"
       },
       "toc": {
         "title": "API Endpoints",
@@ -1418,7 +1435,7 @@
         "docker_compose_fails": "Docker Compose Fails",
         "docker_compose_fails_symptoms": "Symptoms: Containers fail to start or exit immediately",
         "image_loading_failed": "Image Pull Failed",
-        "image_loading_failed_symptoms": "<strong>Symptoms:</strong> install.sh or docker compose up fails while pulling container images",
+        "image_loading_failed_symptoms": "Symptoms: install.sh or docker compose up fails while pulling container images",
         "environment_configuration": "Environment Configuration",
         "environment_configuration_symptoms": "Symptoms: Services start but behave unexpectedly"
       },
@@ -1428,8 +1445,8 @@
         "postgresql_connection_failed_symptoms": "Symptoms: Database connection errors in logs",
         "redis_connection_issues": "Redis Connection Issues",
         "redis_connection_issues_symptoms": "Symptoms: Cache operations failing",
-        "pgvector_issues": "pgvector Issues",
-        "pgvector_issues_symptoms": "Symptoms: Vector search not working"
+        "pgvector_issues": "pgvector / Vector Search Issues",
+        "pgvector_issues_symptoms": "Symptoms: Vector search not working or returning no results"
       },
       "gpu_issues": {
         "title": "GPU Issues",
@@ -1438,7 +1455,7 @@
         "gpu_memory_issues": "GPU Memory Issues",
         "gpu_memory_issues_symptoms": "Symptoms: CUDA out of memory errors",
         "external_gpu_connection": "Self-Hosted Inference Service Not Starting",
-        "external_gpu_connection_symptoms": "<strong>Symptoms:</strong> Self-hosted LLM service not accessible after enabling the GPU profile"
+        "external_gpu_connection_symptoms": "Symptoms: Self-hosted LLM service not accessible after enabling the GPU profile"
       },
       "authentication_issues": {
         "title": "Authentication Issues",
@@ -1561,7 +1578,9 @@
         "title": "Widget Integration",
         "subtitle": "Embed Raghim AI widgets in your applications.",
         "basic_widget": "Basic Widget",
-        "custom_styled_widget": "Custom Styled Widget"
+        "custom_styled_widget": "Custom Styled Widget",
+        "generated": "Each widget is generated from the Connections → Website chat page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page as-is — no separate initialization script is required.",
+        "theme": "Theme, position, colors, and font are configured in the Connections → Website chat page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed."
       },
       "webhook": {
         "title": "Webhook Examples",
@@ -1585,6 +1604,9 @@
         "title": "MCP Tool Examples",
         "subtitle": "Illustrative examples for working with Model Context Protocol tools configured in your deployment.",
         "list": "List Available MCP Tools (cURL)"
+      },
+      "mcp": {
+        "note": "MCP tools are invoked within agent flows — they are not called directly via the public REST API. Configure MCP servers through Connections → Connectors and reference them in flow node configurations."
       }
     },
     "best_practices": {
@@ -1784,7 +1806,7 @@
           "log_analysis_label": "Log Analysis:",
           "log_analysis": "Regular log review and analysis",
           "worker_label": "Worker monitoring:",
-          "worker": "Monitor the raghim-worker container alongside core services — document processing failures surface here first",
+          "worker": "Monitor the raghim-worker container alongside core services — document processing failures surface here first: docker logs raghim-worker",
           "connector_label": "Connector service health:",
           "connector": "Periodically verify all connector service containers are running; failures here cause agent flow tool calls to fail silently"
         },
@@ -1812,6 +1834,14 @@
           "performance_alerts": "Response time thresholds"
         },
         "audit_trail": "Audit trail: the organisation owner names Auditors, who review and export it under Administration"
+      }
+    },
+    "common": {
+      "download_package": "Download raghim-enterprise-2.0.1.zip"
+    },
+    "index": {
+      "security": {
+        "controls_title": "Security and controls"
       }
     }
   },
@@ -2088,7 +2118,7 @@
       },
       "header": {
         "title": "Guide de Déploiement",
-        "subtitle": "Guide complet pour déployer le Plateforme d'agents IA entreprise Raghim AI"
+        "subtitle": "Guide entreprise de déploiement de la plateforme d’agents IA Raghim AI"
       },
       "toc": {
         "title": "Table des Matières",
@@ -2310,7 +2340,7 @@
             "label": "API Backend :"
           },
           "health": {
-            "label": "Contrôle d'État :"
+            "label": "Contrôle d’état :"
           },
           "chromadb": {
             "label": "pgvector :"
@@ -2350,10 +2380,10 @@
         },
         "db": {
           "title": "Connexion Base de Données",
-          "symptoms": "Erreurs de connexion à la base de données",
-          "status": "Vérifiez l'état du conteneur PostgreSQL : docker logs raghim-postgres",
-          "credentials": "Vérifiez les identifiants de la base",
-          "network": "Vérifiez la connectivité réseau",
+          "symptoms": "Erreurs de connexion à la base de données ou échecs de la recherche vectorielle",
+          "status": "Vérifiez l’état du conteneur PostgreSQL : docker logs raghim-postgres",
+          "credentials": "Vérifiez les identifiants de la base de données dans .env",
+          "network": "Vérifiez la connectivité réseau entre les conteneurs",
           "logs": "Consultez les journaux de la base de données : docker ps | grep raghim-postgres"
         }
       },
@@ -2368,7 +2398,7 @@
         },
         "get": {
           "title": "Obtenir une licence",
-          "desc": "Activez ou achetez une licence sur <a href=\"https://www.raghim.com/login\">raghim.com</a>, ou contactez <a href=\"mailto:sales@raghim.com\">sales@raghim.com</a>. Le tableau de bord administrateur affiche à tout moment votre statut de licence actuel et le temps d'essai/grâce restant."
+          "desc": "Activez ou achetez une licence sur raghim.com, ou contactez sales@raghim.com. Le tableau de bord administrateur affiche à tout moment l’état de votre licence et le temps d’essai ou de grâce restant."
         }
       },
       "network": {
@@ -2438,9 +2468,9 @@
           "title": "Single Sign-On (SSO)",
           "items": {
             "saml": "Intégration SAML 2.0",
-            "oauth": "Support OAuth 2.0",
+            "oauth": "OpenID Connect (OIDC) / OAuth 2.0",
             "ldap": "LDAP/Active Directory",
-            "custom": "Fournisseurs SSO personnalisés"
+            "custom": "Fournisseurs d’identité compatibles OIDC (Okta, Azure AD, Google Workspace, etc.)"
           }
         },
         "session": {
@@ -2527,7 +2557,7 @@
           "geo": "Restrictions Géographiques : Bloquer l'accès depuis certains pays",
           "vpn": "Détection VPN : Détecter et bloquer le trafic VPN",
           "rate": "Limitation du débit : limite les tentatives de connexion et les requêtes des widgets contre les abus",
-          "widget": "<strong>Restrictions de domaine des widgets :</strong> Limiter les widgets intégrables aux domaines approuvés"
+          "widget": "Restrictions de domaine des widgets : limiter les widgets intégrables aux domaines approuvés"
         },
         "cors": {
           "title": "Configuration CORS"
@@ -2614,7 +2644,7 @@
             "items": {
               "jwt": "• Authentification par jeton JWT",
               "mfa": "• Authentification multi-facteurs (MFA)",
-              "sso": "• Single Sign-On (SSO)",
+              "sso": "• SSO via OpenID Connect (OIDC)",
               "rbac": "• Contrôle d'accès basé sur les rôles (RBAC)",
               "rls": "• Reconnaissance et confiance des appareils",
               "session": "• Gestion de session"
@@ -2654,8 +2684,8 @@
         "overview": {
           "title": "Aperçu de la Couche de Sécurité",
           "external": "Couche d'Accès Externe : Sécurité réseau, protection DDoS et contrôles d'accès",
-          "auth": "<strong>Authentification et autorisation :</strong> Authentification multifacteur, RBAC et confiance des appareils",
-          "app": "<strong>Sécurité applicative :</strong> Détection des menaces, chiffrement des identifiants et protection des données personnelles",
+          "auth": "Authentification et autorisation : authentification multifacteur, RBAC et confiance des appareils",
+          "app": "Sécurité applicative : détection des menaces, chiffrement des identifiants et protection des données personnelles",
           "data": "Protection des données : chiffrement des secrets, journal d’audit signé et conservation",
           "compliance": "Appui à la conformité : des contrôles qui appuient vos propres travaux de conformité"
         }
@@ -2704,10 +2734,12 @@
         "title": "Conformité et Standards",
         "subtitle": "Des contrôles qui appuient vos travaux de conformité. Nous ne revendiquons aucune certification ni audit tiers ; la validation de votre déploiement vous revient.",
         "retention": {
-          "block": "# Conservation\n- Conversations archivées du personnel : 7 ans par défaut, réglable par organisation\n- Journal d’audit : jusqu’à 7 ans selon le type d’événement\n- Conservation liée au consentement : courte par défaut (heures, pas années)\n- Fichiers de traitement temporaires : purgés automatiquement"
+          "block": "# Conservation\n- Conversations archivées du personnel : 7 ans par défaut, réglable par organisation\n- Journal d’audit : jusqu’à 7 ans selon le type d’événement\n- Conservation liée au consentement : courte par défaut (heures, pas années)\n- Fichiers de traitement temporaires : purgés automatiquement",
+          "title": "Conservation et gouvernance des données"
         },
         "pii": {
-          "block": "# Documents : analysés avant indexation\n- Numéros de carte, IBAN, codes bancaires\n- Numéros d’identité nationale et de passeport\n- Règle par collection : allow (par défaut), warn ou block\n- Les documents ne sont pas anonymisés\n\n# Requêtes au modèle (LLM_PII_MASK_ENABLED, activé par défaut)\n- Numéros de carte, IBAN et d’identité, adresses e-mail, téléphones\n- Les noms et adresses ne sont pas masqués"
+          "block": "# Documents : analysés avant indexation\n- Numéros de carte, IBAN, codes bancaires\n- Numéros d’identité nationale et de passeport\n- Règle par collection : allow (par défaut), warn ou block\n- Les documents ne sont pas anonymisés\n\n# Requêtes au modèle (LLM_PII_MASK_ENABLED, activé par défaut)\n- Numéros de carte, IBAN et d’identité, adresses e-mail, téléphones\n- Les noms et adresses ne sont pas masqués",
+          "title": "Détection et traitement des données personnelles"
         }
       },
       "testing": {
@@ -2776,7 +2808,7 @@
       },
       "header": {
         "title": "Guide d'Intégration",
-        "subtitle": "Guide d'intégration complet pour le Plateforme d'agents IA entreprise Raghim AI"
+        "subtitle": "Guide d’intégration entreprise de la plateforme d’agents IA Raghim AI"
       },
       "toc": {
         "title": "Sujets d'Intégration",
@@ -2845,6 +2877,22 @@
         "connectors": "Connecteurs",
         "mcp": "MCP Tool Integration",
         "agent_flows": "Agent Flow Triggers"
+      },
+      "widget": {
+        "generated": "Chaque widget est généré depuis la page Widgets, qui produit un extrait d’intégration autonome lié à la configuration de ce widget. Collez-le dans votre page — aucune initialisation de script séparée n’est nécessaire.",
+        "theme": "Le thème, la position et les couleurs du widget se configurent sur la page Widgets et sont intégrés à l’extrait généré — aucune configuration JavaScript côté client n’est nécessaire."
+      },
+      "connectors": {
+        "setup": "Les connecteurs se configurent sur la page Connectors. Ils comprennent des connexions OAuth à des services de stockage cloud et des sources de données SaaS tiers, dont les actions sont utilisables dans les flux d’agents."
+      },
+      "mcp": {
+        "add": "Ajoutez des serveurs MCP depuis la page Connectors. Chaque serveur expose un ensemble d’outils appelables dans les nœuds de flux."
+      },
+      "databases": {
+        "sql": "Connectez des bases SQL (PostgreSQL, MySQL, Oracle) pour exécuter des flux de requêtes en langage naturel vers SQL dans le moteur d’agents."
+      },
+      "flows": {
+        "triggers": "Les flux d’agents peuvent être déclenchés par un appel webhook, selon une planification ou par des événements entrants. Ils prennent en charge les branches conditionnelles, les étapes d’approbation humaine et l’exécution d’outils en plusieurs étapes."
       }
     },
     "quick_start": {
@@ -2896,19 +2944,19 @@
         "download": "Télécharger le Package",
         "download_desc": "Après activation de votre licence, téléchargez le dernier paquet sur downloads.raghim.com :",
         "run_installer": "Exécuter l'installateur",
-        "run_installer_desc": "Exécutez <code>install.sh</code>, qui détecte votre configuration réseau, génère un fichier <code>.env</code> avec des secrets et démarre les services.",
+        "run_installer_desc": "Exécutez install.sh, qui détecte votre configuration réseau, génère un fichier .env avec des secrets et démarre les services.",
         "note_label": "Remarque :",
         "note": "install.sh détecte automatiquement votre configuration réseau et génère un fichier .env sécurisé automatiquement — aucune modification manuelle requise pour un déploiement par défaut.",
         "verify": "Vérifier l'Installation",
         "verify_desc": "Vérifiez que tous les services fonctionnent correctement.",
         "weights_label": "Chargez les poids du modèle :",
-        "weights": "Raghim ne télécharge jamais le modèle de langage. Placez les poids du modèle indiqué dans <code>VLLM_MODEL</code> (dans <code>.env</code>) dans le volume Docker <code>vllm_models</code> avant le démarrage du serveur de modèle. L’installateur indique le nom complet du volume si les poids sont absents."
+        "weights": "Raghim ne télécharge jamais le modèle de langage. Placez les poids du modèle indiqué dans VLLM_MODEL (dans .env) dans le volume Docker vllm_models avant le démarrage du serveur de modèle. L’installateur indique le nom complet du volume si les poids sont absents."
       },
       "configuration": {
         "title": "Configuration",
         "subtitle": "Configurez votre système Raghim AI Entreprise pour votre environnement.",
         "env_vars": "Variables d'Environnement",
-        "admin_setup": "Configuration Utilisateur Admin",
+        "admin_setup": "Compte administrateur par défaut",
         "admin_setup_desc": "Un compte administrateur par défaut est créé automatiquement au premier démarrage. Un mot de passe aléatoire est généré au moment du déploiement et écrit dans votre configuration d'environnement et un fichier de secrets local — ce n'est jamais une valeur fixe par défaut."
       },
       "first_steps": {
@@ -2966,7 +3014,7 @@
       },
       "header": {
         "title": "Guide de Configuration",
-        "subtitle": "Guide de configuration complet pour le Plateforme d'agents IA entreprise Raghim AI"
+        "subtitle": "Guide de configuration entreprise de la plateforme d’agents IA Raghim AI"
       },
       "toc": {
         "title": "Sujets de Configuration",
@@ -3009,7 +3057,8 @@
         "audit_host_dir_desc": "Dossier du serveur, idéalement monté depuis une autre machine, pour une seconde copie de la chaîne d’audit. Demandé par l’installateur.",
         "audit_dir_desc": "Mettre /app/audit_chain_copy pour écrire la seconde copie dans ce dossier",
         "audit_url_desc": "Ou une adresse web de votre réseau qui reçoit la seconde copie",
-        "webhook_hosts_desc": "Hôtes internes que les webhooks peuvent appeler, par exemple votre SIEM (séparés par des virgules)"
+        "webhook_hosts_desc": "Hôtes internes que les webhooks peuvent appeler, par exemple votre SIEM (séparés par des virgules)",
+        "api_docs_desc": "Expose la documentation OpenAPI sur /docs et /redoc. À laisser désactivé en production."
       },
       "database": {
         "title": "Configuration Base de Données",
@@ -3027,13 +3076,13 @@
         "title": "Configuration Sécurité",
         "subtitle": "Configurez les paramètres de sécurité et les contrôles d'accès.",
         "auth_settings": "Paramètres Authentification",
-        "access_control": "Contrôle d'Accès",
+        "access_control": "Configuration CORS et cookies",
         "access_note": "Restreignez l’accès par adresse IP sur votre pare-feu ou proxy inverse. Les limites de débit et seuils d’abus des widgets se règlent par variables d’environnement."
       },
       "performance": {
         "title": "Optimisation Performance",
         "subtitle": "Optimisez les performances système pour votre environnement.",
-        "resource_allocation": "Allocation Ressources",
+        "resource_allocation": "Allocation des ressources (Docker Compose)",
         "optimization_settings": "Paramètres Optimisation"
       }
     },
@@ -3044,7 +3093,7 @@
       },
       "header": {
         "title": "Référence API",
-        "subtitle": "Documentation API complète pour le Plateforme d'agents IA entreprise Raghim AI"
+        "subtitle": "Documentation de l’API entreprise de la plateforme d’agents IA Raghim AI"
       },
       "toc": {
         "title": "Endpoints API",
@@ -3245,7 +3294,7 @@
         "docker_compose_fails": "Docker Compose Échoue",
         "docker_compose_fails_symptoms": "Symptômes : Les conteneurs échouent au démarrage ou se ferment immédiatement",
         "image_loading_failed": "Échec du téléchargement de l'image",
-        "image_loading_failed_symptoms": "<strong>Symptômes :</strong> install.sh ou docker compose up échoue lors du téléchargement des images de conteneurs",
+        "image_loading_failed_symptoms": "Symptômes : install.sh ou docker compose up échoue lors du téléchargement des images de conteneurs",
         "environment_configuration": "Configuration Environnement",
         "environment_configuration_symptoms": "Symptômes : Les services démarrent mais se comportent de manière inattendue"
       },
@@ -3255,8 +3304,8 @@
         "postgresql_connection_failed_symptoms": "Symptômes : Erreurs de connexion base de données dans les logs",
         "redis_connection_issues": "Problèmes Connexion Redis",
         "redis_connection_issues_symptoms": "Symptômes : Les opérations de cache échouent",
-        "pgvector_issues": "Problèmes pgvector",
-        "pgvector_issues_symptoms": "Symptômes : La recherche vectorielle ne fonctionne pas"
+        "pgvector_issues": "Problèmes pgvector / recherche vectorielle",
+        "pgvector_issues_symptoms": "Symptômes : la recherche vectorielle ne fonctionne pas ou ne renvoie aucun résultat"
       },
       "gpu_issues": {
         "title": "Problèmes GPU",
@@ -3265,7 +3314,7 @@
         "gpu_memory_issues": "Problèmes Mémoire GPU",
         "gpu_memory_issues_symptoms": "Symptômes : Erreurs CUDA mémoire insuffisante",
         "external_gpu_connection": "Le service d'inférence auto-hébergé ne démarre pas",
-        "external_gpu_connection_symptoms": "<strong>Symptômes :</strong> Service LLM auto-hébergé inaccessible après activation du profil GPU"
+        "external_gpu_connection_symptoms": "Symptômes : service LLM auto-hébergé inaccessible après activation du profil GPU"
       },
       "authentication_issues": {
         "title": "Problèmes d'Authentification",
@@ -3388,7 +3437,9 @@
         "title": "Intégration Widget",
         "subtitle": "Intégrez les widgets Raghim AI dans vos applications.",
         "basic_widget": "Widget Basique",
-        "custom_styled_widget": "Widget Style Personnalisé"
+        "custom_styled_widget": "Widget Style Personnalisé",
+        "generated": "Chaque widget est généré depuis la page Connections → Website chat, qui produit un extrait d’intégration autonome lié à la configuration de ce widget. Collez-le tel quel dans votre page — aucun script d’initialisation séparé n’est nécessaire.",
+        "theme": "Le thème, la position, les couleurs et la police se configurent sur la page Connections → Website chat et sont intégrés à l’extrait généré — aucune configuration JavaScript côté client n’est nécessaire."
       },
       "webhook": {
         "title": "Exemples Webhook",
@@ -3412,6 +3463,9 @@
         "title": "MCP Tool Examples",
         "subtitle": "Illustrative examples for working with Model Context Protocol tools configured in your deployment.",
         "list": "List Available MCP Tools (cURL)"
+      },
+      "mcp": {
+        "note": "Les outils MCP sont appelés au sein des flux d’agents, et non directement via l’API REST publique. Configurez les serveurs MCP dans Connections → Connectors et référencez-les dans la configuration des nœuds de flux."
       }
     },
     "best_practices": {
@@ -3639,6 +3693,14 @@
           "performance_alerts": "Seuils de temps de réponse"
         },
         "audit_trail": "Piste d’audit : le propriétaire de l’organisation désigne des auditeurs, qui la consultent et l’exportent sous Administration"
+      }
+    },
+    "common": {
+      "download_package": "Télécharger raghim-enterprise-2.0.1.zip"
+    },
+    "index": {
+      "security": {
+        "controls_title": "Sécurité et contrôles"
       }
     }
   }

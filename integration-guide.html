@@ -149,7 +149,7 @@
 
                         <div class="integration-section">
                             <h3 data-translate="integration_guide.widget_embedding.basic">Basic Widget Embedding</h3>
-                            <p>Each widget is generated from the <strong>Widgets</strong> page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page — no separate script initialization required.</p>
+                            <p data-translate="integration_guide.widget.generated">Each widget is generated from the <strong>Widgets</strong> page, which produces a self-contained embed snippet keyed to that widget's configuration. Paste the generated snippet into your page — no separate script initialization required.</p>
                             <div class="code-block">
                                 <pre><code>&lt;!-- Illustrative only: generated snippet from Widgets -&gt; Embed Code --&gt;
 &lt;!-- note: "Actual markup and options are versioned per deployment profile" --&gt;</code></pre>
@@ -158,7 +158,7 @@
 
                         <div class="integration-section">
                             <h3 data-translate="integration_guide.widget_embedding.custom_styling">Custom Styling</h3>
-                            <p>Widget theme, position, and color options are configured on the <strong>Widgets</strong> page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</p>
+                            <p data-translate="integration_guide.widget.theme">Widget theme, position, and color options are configured on the <strong>Widgets</strong> page and are baked into the generated embed snippet — no client-side JavaScript configuration is needed.</p>
                         </div>
                     </section>
 
@@ -200,7 +200,7 @@ curl https://&lt;your-domain&gt;/api/&lt;collection-operation&gt; \
 
                         <div class="integration-section">
                             <h3 data-translate="integration_guide.automation.connectors">Connectors</h3>
-                            <p>Connectors are set up on the <strong>Connectors</strong> page. They include OAuth-based connections to third-party cloud storage and SaaS data sources, whose actions can be used in agent flows.</p>
+                            <p data-translate="integration_guide.connectors.setup">Connectors are set up on the <strong>Connectors</strong> page. They include OAuth-based connections to third-party cloud storage and SaaS data sources, whose actions can be used in agent flows.</p>
                         </div>
 
                         <div class="integration-section">
@@ -209,11 +209,11 @@ curl https://&lt;your-domain&gt;/api/&lt;collection-operation&gt; \
                             <div class="api-categories">
                                 <div class="api-category">
                                     <h4>MCP Server Configuration</h4>
-                                    <p>Add MCP servers via the <strong>Connectors</strong> page. Each server exposes a set of callable tools available within flow nodes.</p>
+                                    <p data-translate="integration_guide.mcp.add">Add MCP servers via the <strong>Connectors</strong> page. Each server exposes a set of callable tools available within flow nodes.</p>
                                 </div>
                                 <div class="api-category">
                                     <h4>SQL Database Connector</h4>
-                                    <p>Connect SQL databases (PostgreSQL, MySQL, Oracle) to enable natural-language-to-SQL query flows within the agent engine.</p>
+                                    <p data-translate="integration_guide.databases.sql">Connect SQL databases (PostgreSQL, MySQL, Oracle) to enable natural-language-to-SQL query flows within the agent engine.</p>
                                 </div>
                                 <div class="api-category">
                                     <h4>Tool Allowlisting</h4>
@@ -224,7 +224,7 @@ curl https://&lt;your-domain&gt;/api/&lt;collection-operation&gt; \
 
                         <div class="integration-section">
                             <h3 data-translate="integration_guide.automation.agent_flows">Agent Flow Triggers</h3>
-                            <p>Agent flows can be triggered by a webhook call, on a schedule, or by incoming events. Flows support conditional branching, human approval steps, and multi-step tool execution.</p>
+                            <p data-translate="integration_guide.flows.triggers">Agent flows can be triggered by a webhook call, on a schedule, or by incoming events. Flows support conditional branching, human approval steps, and multi-step tool execution.</p>
                             <div class="code-block">
                                 <pre><code># Trigger an agent flow by webhook (illustrative)
 # The flow's trigger token in the URL authorizes the call: keep it secret
