@@ -29,10 +29,10 @@
     <header class="header">
         <nav class="navbar">
             <div class="nav-container">
-                <div class="nav-brand">
+                <a class="nav-brand" href="index.html">
                     <img src="assets/images/logo192.png" alt="Raghim AI Logo" class="logo">
-                    <span data-translate="text.index.t2" class="brand-text">raghim <small>docs</small></span>
-                </div>
+                    <span data-translate="text.index.t2" class="brand-text">Raghim <small>docs</small></span>
+                </a>
                 <div class="nav-menu" id="nav-menu">
                     <a href="index.html" class="nav-link active" data-translate="nav.home">Home</a>
                     <div class="nav-group">
@@ -82,7 +82,7 @@
                 <p data-translate="home.lead">Ask questions about your documents, build flows, or run Raghim on your own servers.</p>
             </div>
             <div>
-                <button type="button" class="home-search" data-open-search><span data-translate="ui.search">Search the docs</span></button>
+                <div class="doc-search"><input type="search" class="home-search" placeholder="Search the docs" aria-label="Search documentation" autocomplete="off"><div hidden></div></div>
                 <div class="home-chips"><a href="quick-start.html"><span data-translate="home.chip0">Install on your server</span></a><a href="using-raghim.html"><span data-translate="home.chip1">Upload and ask</span></a><a href="mcp-setup.html"><span data-translate="home.chip2">Connect Claude</span></a><a href="deployment-guide.html#upgrade"><span data-translate="home.chip3">Upgrade</span></a></div>
             </div>
         </div>

@@ -1,13 +1,11 @@
 (function () {
-  var box = document.getElementById('doc-search');
-  if (!box) return;
-  var out = document.getElementById('doc-search-results'), index = null;
+  var index = null;
   function load() {
     if (index) return Promise.resolve(index);
     return fetch('/assets/search-index' + (document.documentElement.lang === 'fr' ? '.fr' : '') + '.json').then(function (r) { return r.json(); }).then(function (j) { return (index = j); });
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function run() {
+  function run(box, out) {
     var q = box.value.toLowerCase().split(/\s+/).filter(Boolean);
     if (!q.length) { out.hidden = true; return; }
     load().then(function (idx) {
@@ -29,11 +27,20 @@
       out.hidden = false;
     });
   }
-  box.addEventListener('input', run);
-  box.addEventListener('focus', run);
-  box.addEventListener('keydown', function (e) { if (e.key === 'Escape') { out.hidden = true; box.blur(); } });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.doc-search')) out.hidden = true; });
+  document.querySelectorAll('.doc-search').forEach(function (wrap) {
+    var box = wrap.querySelector('input'), out = wrap.lastElementChild;
+    function go() { run(box, out); }
+    box.addEventListener('input', go);
+    box.addEventListener('focus', go);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { out.hidden = true; box.blur(); }
+      var first = out.querySelector('a');
+      if (e.key === 'Enter' && first && !out.hidden) location.href = first.href;
+    });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) out.hidden = true; });
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); box.focus(); }
+    var box = document.getElementById('doc-search');
+    if (box && e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); box.focus(); }
   });
 })();

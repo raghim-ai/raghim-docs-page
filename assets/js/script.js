@@ -349,6 +349,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     const box = document.getElementById('doc-search');
     if (box && UI['ui.search']) box.placeholder = UI['ui.search'];
+    const homeBox = document.querySelector('.home-search');
+    if (homeBox && UI['ui.search']) homeBox.placeholder = 'Rechercher dans la documentation';
 
     const main = document.querySelector('main');
     if (!main || main.classList.contains('home') || !main.querySelector('.page-header')) return;

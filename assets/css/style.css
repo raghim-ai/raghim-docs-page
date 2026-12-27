@@ -1957,14 +1957,14 @@ html {
 .doc-search { position: relative; }
 .doc-search input { width: 12rem; padding: .45rem .75rem; border: 1px solid var(--border-color); border-radius: 6px; font: inherit; font-size: .9rem; }
 .doc-search input:focus { outline: 2px solid var(--primary-color); outline-offset: 1px; }
-#doc-search-results { position: absolute; top: calc(100% + .4rem); right: 0; width: 22rem; max-width: 90vw; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 6px; box-shadow: var(--shadow-md); z-index: 60; text-align: left; }
-#doc-search-results[hidden] { display: none; }
-#doc-search-results a { display: block; padding: .6rem 1rem; text-decoration: none; color: var(--text-primary); border-bottom: 1px solid var(--border-color); }
-#doc-search-results a:last-child { border-bottom: 0; }
-#doc-search-results a:hover { background: rgba(25,118,210,.06); }
-#doc-search-results span { display: block; font-size: .8rem; color: var(--text-secondary); }
-#doc-search-results p { padding: .75rem 1rem; margin: 0; color: var(--text-secondary); }
-@media (max-width: 768px) { .doc-search input { width: 85vw; } #doc-search-results { left: 50%; right: auto; transform: translateX(-50%); } }
+.doc-search > div { position: absolute; top: calc(100% + .4rem); right: 0; width: 22rem; max-width: 90vw; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 6px; box-shadow: var(--shadow-md); z-index: 60; text-align: left; }
+.doc-search > div[hidden] { display: none; }
+.doc-search > div a { display: block; padding: .6rem 1rem; text-decoration: none; color: var(--text-primary); border-bottom: 1px solid var(--border-color); }
+.doc-search > div a:last-child { border-bottom: 0; }
+.doc-search > div a:hover { background: rgba(25,118,210,.06); }
+.doc-search > div span { display: block; font-size: .8rem; color: var(--text-secondary); }
+.doc-search > div p { padding: .75rem 1rem; margin: 0; color: var(--text-secondary); }
+@media (max-width: 768px) { .doc-search input { width: 85vw; } .doc-search > div { left: 50%; right: auto; transform: translateX(-50%); } }
 
 /* Mobile fixes */
 html, body { overflow-x: hidden; }
@@ -2093,7 +2093,7 @@ html,body{overflow-x:clip}
  .nav-menu .nav-group-btn::after{display:none}.nav-group{text-align:left}
  .nav-sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 10px;min-width:0}.nav-sub a{padding:10px}
  .doc-search{order:-1;margin:0 0 8px}.doc-search input{width:100%;background:#fff;color:var(--text-primary);border-color:#9aa2ad}.doc-search input::placeholder{color:#646b76}
- #doc-search-results{position:static;transform:none;width:100%}
+ .doc-search > div{position:static;transform:none;width:100%}
  .language-switcher{margin:12px 0 0;align-self:flex-start;border-color:#c9ced5;color:#22272e}.language-switcher button[aria-pressed="true"]{background:var(--ink);color:#fff}}
 @media (max-width:899px){.docs-shell{grid-template-columns:minmax(0,1fr)}.docs-side{display:none}.docs-article{padding:0 40px 28px}.docs-bar{margin:0 -40px 20px}.home{padding:30px 28px}.home-intro{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media (max-width:599px){:root{--hdr:52px}.brand-text small{display:none}.home{padding:22px 16px}.home h1,.docs-article .page-header h1{font-size:28px}.home-paths,.home-fix > div{grid-template-columns:minmax(0,1fr)}
@@ -2134,3 +2134,10 @@ body,.docs-article p,.docs-article li,.docs-article td{font-size:16px}
  .docs-article td{border:0;padding:2px 0;text-align:left}
  .docs-article td:first-child{font-weight:600}
  .docs-article td:nth-child(n+3)[data-label]::before{content:attr(data-label) ": ";font-weight:600}}
+.nav-brand{display:flex;align-items:center;text-decoration:none}
+.home .doc-search input.home-search{width:100%;height:54px;background:#fff;color:var(--text-primary);border:1.5px solid #9aa2ad;border-radius:12px;font-size:16px;cursor:text}
+.home .doc-search input.home-search::placeholder{color:var(--text-secondary)}
+.home .doc-search > div{left:0;right:0;width:auto;max-width:none;transform:none;max-height:60vh;overflow-y:auto}
+/* Large screens: a wider column with gently larger text */
+@media (min-width:1200px){.docs-article{max-width:960px}
+ .docs-article p,.docs-article li,.docs-article td{font-size:clamp(16px,8px + .5vw,18px)}}
