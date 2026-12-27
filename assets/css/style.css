@@ -2141,3 +2141,6 @@ body,.docs-article p,.docs-article li,.docs-article td{font-size:16px}
 /* Large screens: a wider column with gently larger text */
 @media (min-width:1200px){.docs-article{max-width:960px}
  .docs-article p,.docs-article li,.docs-article td{font-size:clamp(16px,8px + .5vw,18px)}}
+/* The homepage has its own search field */
+body:has(main.home) .header .doc-search,body:has(main.home) .header .search-btn{display:none}
+body:has(main.home) .header .language-switcher{margin-left:auto}

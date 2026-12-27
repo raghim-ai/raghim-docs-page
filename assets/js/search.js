@@ -40,7 +40,7 @@
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) out.hidden = true; });
   });
   document.addEventListener('keydown', function (e) {
-    var box = document.getElementById('doc-search');
+    var box = document.querySelector('.home-search') || document.getElementById('doc-search');
     if (box && e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); box.focus(); }
   });
 })();
